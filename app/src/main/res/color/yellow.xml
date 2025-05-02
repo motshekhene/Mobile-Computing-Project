@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <color name="your_color">#FF4081</color>
+    <color name="your_text_color">#FFFFFF</color>
+</selector>
