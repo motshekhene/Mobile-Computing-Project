@@ -2,6 +2,8 @@
 <resources>
     <array name="preloaded_fonts" translatable="false">
         <item>@font/amaranth</item>
+        <item>@font/atomic_age</item>
+        <item>@font/bowlby_one</item>
         <item>@font/cherry_cream_soda</item>
     </array>
 </resources>
