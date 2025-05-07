@@ -8,87 +8,54 @@
     tools:context=".LogInPage">
 
     <ImageView
+        android:id="@+id/imageView2"
+        android:layout_width="529dp"
+        android:layout_height="837dp"
+        app:srcCompat="@drawable/untitled_design__2_"
+        tools:layout_editor_absoluteX="-59dp"
+        tools:layout_editor_absoluteY="-6dp" />
+
+    <ImageView
         android:id="@+id/imageView4"
         android:layout_width="197dp"
         android:layout_height="165dp"
-        app:srcCompat="@drawable/sharp_account_circle_24"
-        tools:layout_editor_absoluteX="93dp"
-        tools:layout_editor_absoluteY="92dp"
-        tools:srcCompat="@drawable/sharp_account_circle_24" />
+        tools:layout_editor_absoluteX="107dp"
+        tools:layout_editor_absoluteY="95dp"
+        tools:srcCompat="@tools:sample/avatars" />
 
     <EditText
-        android:id="@+id/edtEmail"
-        style="@style/Widget.AppCompat.AutoCompleteTextView"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="40dp"
-        android:ems="10"
-        android:inputType="text"
-        android:shadowColor="#F44336"
-        android:text="Email"
-        android:textColorLink="#F44336"
-        app:layout_constraintBottom_toTopOf="@+id/edtPassword"
-        tools:layout_editor_absoluteX="100dp" />
-
-    <EditText
-        android:id="@+id/edtPassword"
+        android:id="@+id/editTextText"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:ems="10"
         android:inputType="text"
-        android:text="Password"
-        android:textColorLink="#F44336"
+        android:text="Name"
         tools:layout_editor_absoluteX="100dp"
-        tools:layout_editor_absoluteY="525dp" />
+        tools:layout_editor_absoluteY="326dp" />
+
+    <EditText
+        android:id="@+id/editTextText2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:ems="10"
+        android:inputType="text"
+        android:text="Name"
+        tools:layout_editor_absoluteX="100dp"
+        tools:layout_editor_absoluteY="418dp" />
 
     <Button
-        android:id="@+id/buttonLogIn"
-        style="@style/Widget.Material3.Button.ElevatedButton"
-        android:layout_width="128dp"
-        android:layout_height="49dp"
-        android:text="Log In"
-        android:textColorLink="#F44336"
-        android:typeface="normal"
-        android:visibility="visible"
-        tools:layout_editor_absoluteX="141dp"
-        tools:layout_editor_absoluteY="610dp" />
+        android:id="@+id/button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Button"
+        tools:layout_editor_absoluteX="149dp"
+        tools:layout_editor_absoluteY="509dp" />
 
     <RadioGroup
-        android:layout_width="224dp"
-        android:layout_height="31dp"
+        android:layout_width="166dp"
+        android:layout_height="28dp"
         android:orientation="horizontal"
-        app:layout_constraintBottom_toTopOf="@+id/edtEmail"
-        app:layout_constraintTop_toBottomOf="@+id/imageView4"
-        tools:layout_editor_absoluteX="93dp">
-
-        <RadioButton
-            android:id="@+id/rbStaff"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="Staff"
-            android:textCursorDrawable="@android:drawable/button_onoff_indicator_off" />
-
-        <RadioButton
-            android:id="@+id/radioButton2"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="Customer"
-            android:textCursorDrawable="@android:drawable/button_onoff_indicator_off" />
-
-    </RadioGroup>
-
-    <TextView
-        android:id="@+id/textView2"
-        android:layout_width="102dp"
-        android:layout_height="50dp"
-        android:fontFamily="@font/amaranth"
-        android:text="Log In"
-        android:textColor="#9C27B0"
-        android:textSize="34sp"
-        android:textStyle="bold"
-        tools:layout_editor_absoluteX="141dp"
-        tools:layout_editor_absoluteY="267dp" />
+        tools:layout_editor_absoluteX="107dp"
+        tools:layout_editor_absoluteY="285dp" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
