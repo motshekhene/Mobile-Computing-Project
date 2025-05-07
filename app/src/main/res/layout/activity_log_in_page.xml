@@ -13,42 +13,72 @@
         android:layout_height="165dp"
         app:srcCompat="@drawable/background"
         tools:layout_editor_absoluteX="107dp"
-        tools:layout_editor_absoluteY="95dp"
+        tools:layout_editor_absoluteY="153dp"
         tools:srcCompat="@drawable/background" />
 
     <EditText
-        android:id="@+id/editTextText"
+        android:id="@+id/edtEmail"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginBottom="40dp"
         android:ems="10"
         android:inputType="text"
-        android:text="Name"
-        tools:layout_editor_absoluteX="100dp"
-        tools:layout_editor_absoluteY="326dp" />
+        android:text="Email"
+        app:layout_constraintBottom_toTopOf="@+id/edtPassword"
+        tools:layout_editor_absoluteX="100dp" />
 
     <EditText
-        android:id="@+id/editTextText2"
+        android:id="@+id/edtPassword"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:ems="10"
         android:inputType="text"
-        android:text="Name"
+        android:text="Password"
         tools:layout_editor_absoluteX="100dp"
-        tools:layout_editor_absoluteY="418dp" />
+        tools:layout_editor_absoluteY="525dp" />
 
     <Button
-        android:id="@+id/button"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Button"
-        tools:layout_editor_absoluteX="149dp"
-        tools:layout_editor_absoluteY="509dp" />
+        android:id="@+id/buttonLogIn"
+        android:layout_width="128dp"
+        android:layout_height="49dp"
+        android:text="Log In"
+        tools:layout_editor_absoluteX="141dp"
+        tools:layout_editor_absoluteY="610dp" />
 
     <RadioGroup
-        android:layout_width="166dp"
-        android:layout_height="28dp"
+        android:layout_width="224dp"
+        android:layout_height="31dp"
         android:orientation="horizontal"
-        tools:layout_editor_absoluteX="107dp"
-        tools:layout_editor_absoluteY="285dp" />
+        app:layout_constraintBottom_toTopOf="@+id/edtEmail"
+        app:layout_constraintTop_toBottomOf="@+id/imageView4"
+        tools:layout_editor_absoluteX="93dp">
+
+        <RadioButton
+            android:id="@+id/rbStaff"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Staff" />
+
+        <RadioButton
+            android:id="@+id/radioButton2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Customer" />
+
+    </RadioGroup>
+
+    <TextView
+        android:id="@+id/textView2"
+        android:layout_width="102dp"
+        android:layout_height="50dp"
+        android:fontFamily="@font/amaranth"
+        android:text="Log In"
+        android:textColor="#9C27B0"
+        android:textSize="34sp"
+        android:textStyle="bold"
+        tools:layout_editor_absoluteX="154dp"
+        tools:layout_editor_absoluteY="86dp" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
