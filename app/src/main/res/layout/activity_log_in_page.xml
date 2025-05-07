@@ -11,19 +11,22 @@
         android:id="@+id/imageView4"
         android:layout_width="197dp"
         android:layout_height="165dp"
-        app:srcCompat="@drawable/background"
-        tools:layout_editor_absoluteX="107dp"
-        tools:layout_editor_absoluteY="153dp"
-        tools:srcCompat="@drawable/background" />
+        app:srcCompat="@drawable/sharp_account_circle_24"
+        tools:layout_editor_absoluteX="93dp"
+        tools:layout_editor_absoluteY="92dp"
+        tools:srcCompat="@drawable/sharp_account_circle_24" />
 
     <EditText
         android:id="@+id/edtEmail"
+        style="@style/Widget.AppCompat.AutoCompleteTextView"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginBottom="40dp"
         android:ems="10"
         android:inputType="text"
+        android:shadowColor="#F44336"
         android:text="Email"
+        android:textColorLink="#F44336"
         app:layout_constraintBottom_toTopOf="@+id/edtPassword"
         tools:layout_editor_absoluteX="100dp" />
 
@@ -34,14 +37,19 @@
         android:ems="10"
         android:inputType="text"
         android:text="Password"
+        android:textColorLink="#F44336"
         tools:layout_editor_absoluteX="100dp"
         tools:layout_editor_absoluteY="525dp" />
 
     <Button
         android:id="@+id/buttonLogIn"
+        style="@style/Widget.Material3.Button.ElevatedButton"
         android:layout_width="128dp"
         android:layout_height="49dp"
         android:text="Log In"
+        android:textColorLink="#F44336"
+        android:typeface="normal"
+        android:visibility="visible"
         tools:layout_editor_absoluteX="141dp"
         tools:layout_editor_absoluteY="610dp" />
 
@@ -58,14 +66,16 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Staff" />
+            android:text="Staff"
+            android:textCursorDrawable="@android:drawable/button_onoff_indicator_off" />
 
         <RadioButton
             android:id="@+id/radioButton2"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Customer" />
+            android:text="Customer"
+            android:textCursorDrawable="@android:drawable/button_onoff_indicator_off" />
 
     </RadioGroup>
 
@@ -78,7 +88,7 @@
         android:textColor="#9C27B0"
         android:textSize="34sp"
         android:textStyle="bold"
-        tools:layout_editor_absoluteX="154dp"
-        tools:layout_editor_absoluteY="86dp" />
+        tools:layout_editor_absoluteX="141dp"
+        tools:layout_editor_absoluteY="267dp" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
