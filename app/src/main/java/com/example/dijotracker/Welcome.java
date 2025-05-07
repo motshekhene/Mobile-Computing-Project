@@ -25,7 +25,7 @@ public class Welcome extends AppCompatActivity {
             return insets;
         });
 
-            super.onCreate(savedInstanceState);
+
             setContentView(R.layout.activity_main);
 
             new Handler().postDelayed(new Runnable(){
@@ -36,6 +36,6 @@ public class Welcome extends AppCompatActivity {
                     startActivity(i);
 
                 }
-            },4000);
+            },3000);
         }
     }
