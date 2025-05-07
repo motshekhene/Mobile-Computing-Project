@@ -13,19 +13,18 @@
         android:layout_height="165dp"
         app:srcCompat="@drawable/background"
         tools:layout_editor_absoluteX="107dp"
-        tools:layout_editor_absoluteY="153dp"
-        tools:srcCompat="@drawable/background" />
+        tools:layout_editor_absoluteY="171dp"
+        tools:srcCompat="@drawable/sharp_account_circle_24" />
 
     <EditText
         android:id="@+id/edtEmail"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="40dp"
         android:ems="10"
         android:inputType="text"
         android:text="Email"
-        app:layout_constraintBottom_toTopOf="@+id/edtPassword"
-        tools:layout_editor_absoluteX="100dp" />
+        tools:layout_editor_absoluteX="100dp"
+        tools:layout_editor_absoluteY="428dp" />
 
     <EditText
         android:id="@+id/edtPassword"
@@ -35,7 +34,7 @@
         android:inputType="text"
         android:text="Password"
         tools:layout_editor_absoluteX="100dp"
-        tools:layout_editor_absoluteY="525dp" />
+        tools:layout_editor_absoluteY="504dp" />
 
     <Button
         android:id="@+id/buttonLogIn"
@@ -43,15 +42,14 @@
         android:layout_height="49dp"
         android:text="Log In"
         tools:layout_editor_absoluteX="141dp"
-        tools:layout_editor_absoluteY="610dp" />
+        tools:layout_editor_absoluteY="575dp" />
 
     <RadioGroup
         android:layout_width="224dp"
         android:layout_height="31dp"
         android:orientation="horizontal"
-        app:layout_constraintBottom_toTopOf="@+id/edtEmail"
-        app:layout_constraintTop_toBottomOf="@+id/imageView4"
-        tools:layout_editor_absoluteX="93dp">
+        tools:layout_editor_absoluteX="93dp"
+        tools:layout_editor_absoluteY="366dp">
 
         <RadioButton
             android:id="@+id/rbStaff"
@@ -71,14 +69,14 @@
 
     <TextView
         android:id="@+id/textView2"
-        android:layout_width="102dp"
-        android:layout_height="50dp"
+        android:layout_width="164dp"
+        android:layout_height="73dp"
         android:fontFamily="@font/amaranth"
-        android:text="Log In"
+        android:text="Log in"
         android:textColor="#9C27B0"
-        android:textSize="34sp"
+        android:textSize="60sp"
         android:textStyle="bold"
-        tools:layout_editor_absoluteX="154dp"
-        tools:layout_editor_absoluteY="86dp" />
+        tools:layout_editor_absoluteX="123dp"
+        tools:layout_editor_absoluteY="56dp" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
