@@ -11,9 +11,10 @@
         android:id="@+id/imageView4"
         android:layout_width="197dp"
         android:layout_height="165dp"
+        app:srcCompat="@drawable/background"
         tools:layout_editor_absoluteX="107dp"
         tools:layout_editor_absoluteY="95dp"
-        tools:srcCompat="@tools:sample/avatars" />
+        tools:srcCompat="@drawable/background" />
 
     <EditText
         android:id="@+id/editTextText"
