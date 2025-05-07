@@ -14,7 +14,8 @@
         android:layout_height="48dp"
         android:layout_marginBottom="31dp"
         android:drawableStart="@drawable/baseline_attach_email_24"
-        android:drawablePadding="12dp"
+        android:background="@drawable/edit_box_edits"
+        android:drawablePadding="10dp"
         android:ems="10"
         android:hint="Email"
         android:inputType="text"
@@ -25,9 +26,10 @@
 
     <EditText
         android:id="@+id/edtPassword"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_width="214dp"
+        android:layout_height="52dp"
         android:layout_marginBottom="38dp"
+        android:background="@drawable/edit_box_edits"
         android:drawableStart="@drawable/lock"
         android:drawablePadding="12dp"
         android:ems="10"
@@ -112,6 +114,7 @@
         android:text="Forgot password?"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.497"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/Caption" />
 

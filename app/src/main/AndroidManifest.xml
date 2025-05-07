@@ -12,7 +12,9 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.DijoTracker"
         tools:targetApi="31">
-
+        <activity
+            android:name=".SignUp"
+            android:exported="false" />
         <!--
              TODO: Before you run your application, you need a Google Maps API key.
 
@@ -24,13 +26,9 @@
              project's local.properties file (e.g. MAPS_API_KEY=Aiza...), and replace the
              "YOUR_API_KEY" string in this file with "${MAPS_API_KEY}".
         -->
-
-
-
         <activity
             android:name=".LogInPage"
             android:exported="false" />
-
         <activity
             android:name=".Welcome"
             android:exported="true">
