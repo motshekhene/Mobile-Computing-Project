@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:backgroundTintMode="add"
-    tools:context=".MainActivity">
+    tools:context=".Page">
 
     <ImageView
         android:id="@+id/imageView3"
@@ -14,7 +14,8 @@
         android:layout_height="wrap_content"
         android:src="@drawable/untitled_design__1_"
         tools:layout_editor_absoluteX="0dp"
-        tools:layout_editor_absoluteY="0dp" />
+        tools:layout_editor_absoluteY="0dp"
+        tools:ignore="MissingConstraints" />
 
     <TextView
         android:id="@+id/textView"
@@ -25,5 +26,6 @@
         android:textColor="@color/white"
         android:textSize="20sp"
         tools:layout_editor_absoluteX="33dp"
-        tools:layout_editor_absoluteY="626dp" />
+        tools:layout_editor_absoluteY="626dp"
+        tools:ignore="MissingConstraints" />
 </androidx.constraintlayout.widget.ConstraintLayout>
