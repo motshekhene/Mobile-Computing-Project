@@ -24,6 +24,7 @@ public class Page extends AppCompatActivity {
             return insets;
         });
         Button btnLogIn = findViewById(R.id.btnLogIn);
+        Button btnSignUp=findViewById(R.id.btnSignUp);
 
         btnLogIn.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -32,5 +33,16 @@ public class Page extends AppCompatActivity {
                 startActivity(i);
             }
         });
+
+       ;
+
+        btnSignUp.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent i = new Intent(Page.this,SignUp.class);
+                startActivity(i);
+            }
+        });
+
     }
 }
