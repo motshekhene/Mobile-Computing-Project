@@ -10,11 +10,13 @@
     <EditText
         android:id="@+id/edtEmail"
         style="@style/Widget.AppCompat.AutoCompleteTextView"
-        android:layout_width="210dp"
-        android:layout_height="48dp"
-        android:layout_marginBottom="31dp"
-        android:drawableStart="@drawable/baseline_attach_email_24"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="75dp"
+        android:layout_marginEnd="75dp"
+        android:layout_marginBottom="26dp"
         android:background="@drawable/edit_box_edits"
+        android:drawableStart="@drawable/baseline_attach_email_24"
         android:drawablePadding="10dp"
         android:ems="10"
         android:hint="Email"
@@ -26,41 +28,43 @@
 
     <EditText
         android:id="@+id/edtPassword"
-        android:layout_width="214dp"
-        android:layout_height="52dp"
-        android:layout_marginBottom="38dp"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="75dp"
+        android:layout_marginEnd="75dp"
+        android:layout_marginBottom="203dp"
         android:background="@drawable/edit_box_edits"
         android:drawableStart="@drawable/lock"
         android:drawablePadding="12dp"
         android:ems="10"
         android:hint="Password"
         android:inputType="text"
-        app:layout_constraintBottom_toTopOf="@+id/btnLogIn1"
-        app:layout_constraintStart_toStartOf="@+id/edtEmail"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/edtEmail" />
 
     <Button
         android:id="@+id/btnLogIn1"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginEnd="38dp"
-        android:layout_marginBottom="98dp"
+        android:layout_marginBottom="49dp"
         android:backgroundTint="@color/design_default_color_secondary"
         android:text="Continue"
         app:icon="@drawable/baseline_arrow_forward_ios_24"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="@+id/edtPassword"
-        app:layout_constraintTop_toBottomOf="@+id/edtPassword" />
+        app:layout_constraintBottom_toTopOf="@+id/btnForgot1"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/txtRole1" />
 
     <RadioGroup
         android:id="@+id/radioGroup"
         android:layout_width="232dp"
-        android:layout_height="40dp"
-        android:layout_marginBottom="32dp"
+        android:layout_height="0dp"
+        android:layout_marginBottom="18dp"
         android:orientation="horizontal"
         app:layout_constraintBottom_toTopOf="@+id/edtEmail"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintStart_toStartOf="@+id/edtEmail"
         app:layout_constraintTop_toBottomOf="@+id/imageView2">
 
         <RadioButton
@@ -83,13 +87,13 @@
         android:layout_width="127dp"
         android:layout_height="0dp"
         android:layout_marginTop="51dp"
-        android:layout_marginBottom="542dp"
+        android:layout_marginBottom="168dp"
         android:fontFamily="@font/bowlby_one"
         android:text="Log-in"
         android:textColor="@color/design_default_color_secondary"
         android:textSize="34sp"
         android:textStyle="bold"
-        app:layout_constraintBottom_toTopOf="@+id/btnForgot1"
+        app:layout_constraintBottom_toTopOf="@+id/txtRole1"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
@@ -97,38 +101,49 @@
     <ImageView
         android:id="@+id/imageView2"
         android:layout_width="230dp"
-        android:layout_height="174dp"
-        android:layout_marginBottom="32dp"
+        android:layout_height="0dp"
+        android:layout_marginBottom="84dp"
         android:src="@drawable/profile"
         app:layout_constraintBottom_toTopOf="@+id/radioGroup"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/Caption" />
+        app:layout_constraintTop_toBottomOf="@+id/btnBack" />
 
     <Button
         android:id="@+id/btnForgot1"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="39dp"
+        android:layout_marginBottom="38dp"
         android:backgroundTint="@color/design_default_color_secondary"
         android:text="Forgot password?"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.497"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/Caption" />
+        app:layout_constraintTop_toBottomOf="@+id/btnLogIn1" />
 
     <TextView
         android:id="@+id/txtRole1"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="58dp"
-        android:layout_marginEnd="58dp"
-        android:layout_marginBottom="8dp"
+        android:layout_marginBottom="259dp"
         android:text="Select role:"
         android:textStyle="bold"
-        app:layout_constraintBottom_toTopOf="@+id/radioGroup"
-        app:layout_constraintEnd_toEndOf="@+id/btnForgot1"
-        app:layout_constraintStart_toStartOf="@+id/edtEmail" />
+        app:layout_constraintBottom_toTopOf="@+id/btnLogIn1"
+        app:layout_constraintEnd_toEndOf="@+id/radioGroup"
+        app:layout_constraintStart_toStartOf="@+id/radioGroup"
+        app:layout_constraintTop_toBottomOf="@+id/Caption" />
+
+    <Button
+        android:id="@+id/btnBack"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="2dp"
+        android:layout_marginBottom="96dp"
+        android:backgroundTint="@color/design_default_color_secondary"
+        android:text="Back"
+        app:icon="@drawable/baseline_arrow_circle_left_24"
+        app:layout_constraintBottom_toTopOf="@+id/imageView2"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
