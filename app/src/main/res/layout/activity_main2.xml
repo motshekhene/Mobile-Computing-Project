@@ -9,12 +9,14 @@
 
     <ImageView
         android:id="@+id/imageView"
-        android:layout_width="466dp"
-        android:layout_height="761dp"
-        android:background="#03A9F4"
-        app:layout_constraintBaseline_toBaselineOf="parent"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_wrapBehaviorInParent="included"
         app:srcCompat="@drawable/untitled_design__1_"
-        tools:layout_editor_absoluteX="-28dp" />
+        tools:ignore="MissingConstraints" />
 
     <Button
         android:id="@+id/btnLogIn"
