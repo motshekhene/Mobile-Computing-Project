@@ -12,48 +12,44 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
-        android:layout_marginEnd="41dp"
-        android:layout_marginBottom="10dp"
         android:text="Sign Up"
         android:textStyle="bold"
-        app:layout_constraintBottom_toTopOf="@+id/imageView4"
-        app:layout_constraintEnd_toEndOf="@+id/imageView4"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
     <ImageView
         android:id="@+id/imageView4"
         android:layout_width="138dp"
-        android:layout_height="0dp"
-        android:layout_marginTop="45dp"
-        android:layout_marginBottom="558dp"
+        android:layout_height="83dp"
+        android:layout_marginTop="31dp"
+        android:layout_marginBottom="45dp"
         android:src="@drawable/profile"
         android:textStyle="bold"
-        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintBottom_toBottomOf="@+id/edtFName"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/CaptionSU" />
+        app:layout_constraintTop_toBottomOf="@+id/btnBack2" />
 
     <EditText
         android:id="@+id/edtFName"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="15dp"
+        android:layout_marginTop="173dp"
         android:ems="10"
         android:hint="First Name(s)"
         android:inputType="text|textPersonName"
-        app:layout_constraintBottom_toTopOf="@+id/edtSurname"
         app:layout_constraintEnd_toEndOf="@+id/imageView4"
-        app:layout_constraintTop_toBottomOf="@+id/imageView4" />
+        app:layout_constraintTop_toTopOf="parent" />
 
     <EditText
         android:id="@+id/edtSurname"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="11dp"
+        android:layout_marginTop="15dp"
         android:ems="10"
         android:hint="Surname"
         android:inputType="text"
-        app:layout_constraintBottom_toTopOf="@+id/editTextText5"
         app:layout_constraintStart_toStartOf="@+id/edtFName"
         app:layout_constraintTop_toBottomOf="@+id/edtFName" />
 
@@ -61,100 +57,69 @@
         android:id="@+id/editTextText5"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="41dp"
         android:ems="10"
         android:hint="Username"
         android:inputType="text"
-        app:layout_constraintBottom_toTopOf="@+id/genderGroup"
         app:layout_constraintStart_toStartOf="@+id/edtSurname"
         app:layout_constraintTop_toBottomOf="@+id/edtSurname" />
-
-    <RadioGroup
-        android:id="@+id/genderGroup"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="3dp"
-        android:layout_marginBottom="27dp"
-        android:orientation="horizontal"
-        app:layout_constraintBottom_toTopOf="@+id/edtPhone"
-        app:layout_constraintStart_toStartOf="@+id/editTextText5"
-        app:layout_constraintTop_toBottomOf="@+id/editTextText5">
-
-        <RadioButton
-            android:id="@+id/radioButtonMale"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Male" />
-
-        <RadioButton
-            android:id="@+id/radioButtonFemale"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Female" />
-
-        <RadioButton
-            android:id="@+id/radioButtonOther"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Other" />
-    </RadioGroup>
 
     <EditText
         android:id="@+id/edtPhone"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="14dp"
+        android:layout_marginTop="16dp"
         android:ems="10"
         android:hint="Phone Number"
         android:inputType="phone"
-        app:layout_constraintBottom_toTopOf="@+id/edtAge"
-        app:layout_constraintStart_toStartOf="@+id/genderGroup"
-        app:layout_constraintTop_toBottomOf="@+id/genderGroup" />
+        app:layout_constraintStart_toStartOf="@+id/edtAge"
+        app:layout_constraintTop_toBottomOf="@+id/edtAge" />
 
     <EditText
         android:id="@+id/edtAge"
-        android:layout_width="wrap_content"
+        android:layout_width="85dp"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="104dp"
+        android:layout_marginStart="65dp"
+        android:layout_marginTop="50dp"
         android:ems="10"
         android:hint="Age"
         android:inputType="number"
-        app:layout_constraintBottom_toTopOf="@+id/btnContinue"
-        app:layout_constraintStart_toStartOf="@+id/edtPhone"
-        app:layout_constraintTop_toBottomOf="@+id/edtPhone" />
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/editTextText5" />
 
     <Button
         android:id="@+id/btnContinue"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginEnd="4dp"
-        android:layout_marginBottom="7dp"
+        android:layout_marginEnd="5dp"
+        android:layout_marginBottom="6dp"
         android:backgroundTint="@color/design_default_color_secondary"
         android:text="Continue"
         app:icon="@drawable/baseline_arrow_forward_ios_24"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/edtAge" />
-
-    <TextView
-        android:id="@+id/txtGender1"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="7dp"
-        android:layout_marginTop="10dp"
-        android:text="Gender:"
-        android:textStyle="bold"
-        app:layout_constraintStart_toStartOf="@+id/editTextText5"
-        app:layout_constraintTop_toBottomOf="@+id/editTextText5" />
+        app:layout_constraintEnd_toEndOf="parent" />
 
     <Button
         android:id="@+id/btnBack2"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginStart="9dp"
+        android:layout_marginTop="11dp"
         android:backgroundTint="@color/design_default_color_secondary"
         android:text="Back"
         app:icon="@drawable/baseline_arrow_circle_left_24"
-        tools:layout_editor_absoluteX="9dp"
-        tools:layout_editor_absoluteY="11dp" />
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <Spinner
+        android:id="@+id/spnGender1"
+        android:layout_width="0dp"
+        android:layout_height="23dp"
+        android:layout_marginTop="60dp"
+        android:layout_marginEnd="17dp"
+        android:layout_marginBottom="57dp"
+        app:layout_constraintBottom_toBottomOf="@+id/edtAge"
+        app:layout_constraintEnd_toEndOf="@+id/editTextText5"
+        app:layout_constraintStart_toStartOf="@+id/edtAge"
+        app:layout_constraintTop_toTopOf="@+id/editTextText5" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
