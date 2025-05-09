@@ -25,13 +25,13 @@ public class Welcome extends AppCompatActivity {
 
         TextView textView = findViewById(R.id.textView);
 
-        // Start animation to show text letter by letter
+
         String text = textView.getText().toString();
-        textView.setText(""); // Clear the text initially
+        textView.setText("");
 
         ValueAnimator animator = ValueAnimator.ofInt(0, text.length());
-        animator.setDuration(3000); // 3 seconds for the animation duration
-        animator.setInterpolator(input -> input); // Linear interpolation (smooth effect)
+        animator.setDuration(4000);
+        animator.setInterpolator(input -> input);
 
         animator.addUpdateListener(animation -> {
             int currentIndex = (int) animation.getAnimatedValue();
