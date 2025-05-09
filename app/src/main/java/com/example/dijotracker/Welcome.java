@@ -30,7 +30,7 @@ public class Welcome extends AppCompatActivity {
         textView.setText("");
 
         ValueAnimator animator = ValueAnimator.ofInt(0, text.length());
-        animator.setDuration(4000);
+        animator.setDuration(3000);
         animator.setInterpolator(input -> input);
 
         animator.addUpdateListener(animation -> {
@@ -44,6 +44,6 @@ public class Welcome extends AppCompatActivity {
             Intent i = new Intent(Welcome.this, Page.class);
             startActivity(i);
             finish();
-        }, 3000);
+        }, 4000);
     }
 }
