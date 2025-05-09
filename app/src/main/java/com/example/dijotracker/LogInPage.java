@@ -2,11 +2,9 @@ package com.example.dijotracker;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.text.Editable;
-import android.text.TextWatcher;
 import android.view.View;
 import android.widget.Button;
-import android.widget.EditText;
+import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -15,6 +13,8 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 public class LogInPage extends AppCompatActivity {
+
+    private Object txtSignup1;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -26,16 +26,22 @@ public class LogInPage extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
-Button btnBack=findViewById(R.id.btnBack);
-        btnBack.setOnClickListener(new View.OnClickListener() {
+//    Button btnBack=findViewById(R.id.btnBack);
+//        btnBack.setOnClickListener(new View.OnClickListener() {
+//            @Override
+//            public void onClick(View view) {
+//                Intent i = new Intent(LogInPage.this,Page.class);
+//                startActivity(i);
+//            }
+//        });
+        TextView txtSignup1=findViewById(R.id.txtSignUp1);
+        txtSignup1.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent i = new Intent(LogInPage.this,Page.class);
+                Intent i = new Intent(LogInPage.this,SignUp.class);
                 startActivity(i);
             }
         });
-
-
             }
 
 }

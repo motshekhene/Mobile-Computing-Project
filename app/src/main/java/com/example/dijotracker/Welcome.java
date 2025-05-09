@@ -41,9 +41,9 @@ public class Welcome extends AppCompatActivity {
         animator.start();
 
         new Handler().postDelayed(() -> {
-            Intent i = new Intent(Welcome.this, Page.class);
+            Intent i = new Intent(Welcome.this, LogInPage.class);
             startActivity(i);
             finish();
-        }, 4000);
+        }, 8000);
     }
 }

@@ -33,7 +33,7 @@ public class SignUp extends AppCompatActivity {
 
         Button btnBack2 = findViewById(R.id.btnBack2);
         btnBack2.setOnClickListener(view -> {
-            Intent i = new Intent(SignUp.this, Page.class);
+            Intent i = new Intent(SignUp.this, LogInPage.class);
             startActivity(i);
         });
 
