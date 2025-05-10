@@ -19,9 +19,10 @@
         <ImageView
             android:id="@+id/imageView2"
             android:layout_width="wrap_content"
-            android:layout_height="221dp"
+            android:layout_height="197dp"
+            android:scaleType="fitXY"
+            android:src="@drawable/untitled_design"
             android:visibility="visible"
-            tools:src="@drawable/untitled_design"
             tools:visibility="visible" />
 
         <TextView
@@ -71,7 +72,7 @@
             android:drawableTint="#4CAF50"
             android:ems="10"
             android:hint="Password"
-            android:inputType="text"
+            android:inputType="textPassword"
             android:padding="10dp" />
 
         <Space
@@ -86,8 +87,9 @@
 
         <Button
             android:id="@+id/button5"
-            android:layout_width="150dp"
+            android:layout_width="wrap_content"
             android:layout_height="45dp"
+            android:rotationX="6"
             android:text="Continue"
             app:icon="@drawable/baseline_arrow_forward_ios_24" />
 
@@ -95,6 +97,7 @@
             android:id="@+id/imageView5"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:scaleType="fitXY"
             android:src="@drawable/bottombg" />
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>
