@@ -28,17 +28,17 @@
             android:backgroundTint="#673AB7"
             app:layout_constraintEnd_toStartOf="@+id/textView4"
             tools:ignore="MissingConstraints,SpeakableTextPresentCheck"
-            tools:layout_editor_absoluteY="15dp" />
+            tools:layout_editor_absoluteY="23dp" />
 
         <Button
             android:id="@+id/btnRest1"
             android:layout_width="65dp"
             android:layout_height="65dp"
-            android:layout_marginEnd="10dp"
+            android:layout_marginEnd="12dp"
             android:background="@drawable/restaurant_icon"
             app:layout_constraintEnd_toStartOf="@+id/textView5"
             tools:ignore="MissingConstraints,SpeakableTextPresentCheck"
-            tools:layout_editor_absoluteY="8dp" />
+            tools:layout_editor_absoluteY="15dp" />
 
         <TextView
             android:id="@+id/textView5"
@@ -68,44 +68,21 @@
             android:text="Account"
             android:textSize="16sp"
             android:textStyle="bold"
-            app:layout_constraintBaseline_toBaselineOf="@+id/button3"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.0"
-            app:layout_constraintStart_toEndOf="@+id/button3" />
+            app:layout_constraintHorizontal_bias="1.0"
+            app:layout_constraintStart_toEndOf="@+id/button3"
+            tools:layout_editor_absoluteY="40dp" />
 
         <TextView
             android:id="@+id/textView4"
             android:layout_width="45dp"
             android:layout_height="45dp"
-            android:layout_marginEnd="25dp"
+            android:layout_marginEnd="20dp"
             android:text="View Orders"
             android:textSize="16sp"
             android:textStyle="bold"
             app:layout_constraintEnd_toStartOf="@+id/btnRest1"
-            tools:layout_editor_absoluteY="23dp" />
+            tools:layout_editor_absoluteY="35dp" />
     </androidx.constraintlayout.widget.ConstraintLayout>
-
-    <ImageView
-        android:id="@+id/imageView7"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:layout_marginStart="16dp"
-        android:layout_marginEnd="99dp"
-        app:layout_constraintEnd_toStartOf="@+id/imageView8"
-        app:layout_constraintStart_toStartOf="parent"
-        app:srcCompat="@drawable/background"
-        tools:ignore="MissingConstraints"
-        tools:layout_editor_absoluteY="50dp" />
-
-    <ImageView
-        android:id="@+id/imageView8"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:layout_marginEnd="105dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@+id/imageView7"
-        app:srcCompat="@drawable/restaurant_icon"
-        tools:ignore="MissingConstraints"
-        tools:layout_editor_absoluteY="48dp" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
