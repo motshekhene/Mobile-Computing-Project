@@ -83,10 +83,11 @@
             android:id="@+id/txtSignUp1"
             android:layout_width="match_parent"
             android:layout_height="29dp"
+            android:textStyle="bold"
             android:text="Don't have an account? Sign Up." />
 
         <Button
-            android:id="@+id/button5"
+            android:id="@+id/btnContinue1"
             android:layout_width="wrap_content"
             android:layout_height="45dp"
             android:rotationX="6"

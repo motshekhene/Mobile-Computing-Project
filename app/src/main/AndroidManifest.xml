@@ -13,35 +13,25 @@
         android:theme="@style/Theme.DijoTracker"
         tools:targetApi="31">
 
-        <!-- ✅ AdMob App ID (sample value, replace with your real App ID before publishing) -->
+        <!-- ✅ AdMob App ID -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
             android:value="ca-app-pub-3940256099942544~3347511713" />
 
-        <activity
-            android:name=".SignUp"
-            android:exported="false" />
+        <!-- ✅ Activities -->
+        <activity android:name=".CustomerPage" android:exported="true" />
 
-        <activity
-            android:name=".LogInPage"
-            android:exported="false" />
+        <activity android:name=".SignUp" android:exported="false" />
+        <activity android:name=".LogInPage" android:exported="false" />
+        <activity android:name=".Page" android:exported="true" />
+        <activity android:name=".PasswordCreation" android:exported="true" />
 
-        <activity
-            android:name=".Welcome"
-            android:exported="true">
+        <activity android:name=".Welcome" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-
-        <activity
-            android:name=".Page"
-            android:exported="true" />
-
-        <activity
-            android:name=".PasswordCreation"
-            android:exported="true" />
 
         <meta-data
             android:name="preloaded_fonts"
