@@ -17,7 +17,8 @@
             android:layout_width="50dp"
             android:layout_height="50dp"
             android:background="@drawable/view_orders"
-            tools:layout_editor_absoluteX="31dp"
+            android:backgroundTint="#48A94B"
+            tools:layout_editor_absoluteX="49dp"
             tools:layout_editor_absoluteY="31dp" />
 
         <Button
@@ -25,7 +26,7 @@
             android:layout_width="45dp"
             android:layout_height="45dp"
             android:background="@drawable/restaurant_icon"
-            tools:layout_editor_absoluteX="95dp"
+            tools:layout_editor_absoluteX="187dp"
             tools:layout_editor_absoluteY="31dp" />
 
         <TextView
@@ -35,15 +36,15 @@
             android:text="Restaurants"
             android:textSize="20sp"
             android:textStyle="bold"
-            tools:layout_editor_absoluteX="95dp"
-            tools:layout_editor_absoluteY="79dp" />
+            tools:layout_editor_absoluteX="187dp"
+            tools:layout_editor_absoluteY="76dp" />
 
         <Button
             android:id="@+id/button3"
             android:layout_width="45dp"
             android:layout_height="45dp"
             android:background="@drawable/acc_icon1"
-            tools:layout_editor_absoluteX="166dp"
+            tools:layout_editor_absoluteX="326dp"
             tools:layout_editor_absoluteY="31dp" />
 
         <TextView
@@ -53,8 +54,8 @@
             android:text="Account"
             android:textSize="20sp"
             android:textStyle="bold"
-            tools:layout_editor_absoluteX="167dp"
-            tools:layout_editor_absoluteY="87dp" />
+            tools:layout_editor_absoluteX="325dp"
+            tools:layout_editor_absoluteY="81dp" />
 
         <TextView
             android:id="@+id/textView4"
@@ -63,8 +64,8 @@
             android:text="View Orders"
             android:textSize="20sp"
             android:textStyle="bold"
-            tools:layout_editor_absoluteX="31dp"
-            tools:layout_editor_absoluteY="69dp" />
+            tools:layout_editor_absoluteX="55dp"
+            tools:layout_editor_absoluteY="81dp" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 
     <Button
