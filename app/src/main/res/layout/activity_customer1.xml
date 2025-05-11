@@ -2,32 +2,33 @@
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
-             android:layout_height="match_parent">
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content">
 
     <androidx.constraintlayout.widget.ConstraintLayout
-        android:layout_width="418dp"
+        android:id="@+id/small"
+        android:layout_width="match_parent"
         android:layout_height="130dp"
-        android:background="@color/material_dynamic_neutral_variant95"
-        tools:layout_editor_absoluteX="-4dp"
-        tools:layout_editor_absoluteY="594dp">
+        android:background="@color/design_default_color_secondary"
+        app:layout_constraintEnd_toEndOf="parent"
+        tools:layout_editor_absoluteY="602dp">
 
         <Button
             android:id="@+id/button"
-            android:layout_width="50dp"
-            android:layout_height="50dp"
+            android:layout_width="80dp"
+            android:layout_height="80dp"
             android:background="@drawable/view_orders"
             android:backgroundTint="#48A94B"
-            tools:layout_editor_absoluteX="49dp"
-            tools:layout_editor_absoluteY="31dp" />
+            tools:layout_editor_absoluteX="5dp"
+            tools:layout_editor_absoluteY="0dp" />
 
         <Button
             android:id="@+id/button2"
-            android:layout_width="45dp"
-            android:layout_height="45dp"
+            android:layout_width="65dp"
+            android:layout_height="65dp"
             android:background="@drawable/restaurant_icon"
-            tools:layout_editor_absoluteX="187dp"
-            tools:layout_editor_absoluteY="31dp" />
+            tools:layout_editor_absoluteX="144dp"
+            tools:layout_editor_absoluteY="8dp" />
 
         <TextView
             android:id="@+id/textView5"
@@ -36,16 +37,17 @@
             android:text="Restaurants"
             android:textSize="20sp"
             android:textStyle="bold"
-            tools:layout_editor_absoluteX="187dp"
-            tools:layout_editor_absoluteY="76dp" />
+            tools:layout_editor_absoluteX="219dp"
+            tools:layout_editor_absoluteY="23dp" />
 
         <Button
             android:id="@+id/button3"
-            android:layout_width="45dp"
-            android:layout_height="45dp"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
             android:background="@drawable/acc_icon1"
-            tools:layout_editor_absoluteX="326dp"
-            tools:layout_editor_absoluteY="31dp" />
+            app:rippleColor="#2196F3"
+            tools:layout_editor_absoluteX="275dp"
+            tools:layout_editor_absoluteY="16dp" />
 
         <TextView
             android:id="@+id/textView6"
@@ -54,8 +56,8 @@
             android:text="Account"
             android:textSize="20sp"
             android:textStyle="bold"
-            tools:layout_editor_absoluteX="325dp"
-            tools:layout_editor_absoluteY="81dp" />
+            tools:layout_editor_absoluteX="350dp"
+            tools:layout_editor_absoluteY="28dp" />
 
         <TextView
             android:id="@+id/textView4"
@@ -64,16 +66,178 @@
             android:text="View Orders"
             android:textSize="20sp"
             android:textStyle="bold"
-            tools:layout_editor_absoluteX="55dp"
-            tools:layout_editor_absoluteY="81dp" />
+            tools:layout_editor_absoluteX="85dp"
+            tools:layout_editor_absoluteY="23dp" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <Button
-        android:id="@+id/button4"
+    <View
+        android:id="@+id/divider2"
+        android:layout_width="409dp"
+        android:layout_height="1dp"
+        android:background="?android:attr/listDivider"
+        tools:layout_editor_absoluteX="10dp"
+        tools:layout_editor_absoluteY="217dp" />
+
+    <View
+        android:id="@+id/divider3"
+        android:layout_width="409dp"
+        android:layout_height="1dp"
+        android:background="?android:attr/listDivider"
+        tools:layout_editor_absoluteX="1dp"
+        tools:layout_editor_absoluteY="399dp" />
+
+    <ImageView
+        android:id="@+id/imageView6"
+        android:layout_width="100dp"
+        android:layout_height="100dp"
+        tools:layout_editor_absoluteX="17dp"
+        tools:layout_editor_absoluteY="221dp"
+        tools:srcCompat="@tools:sample/backgrounds/scenic" />
+
+    <View
+        android:id="@+id/divider4"
+        android:layout_width="1dp"
+        android:layout_height="550dp"
+        android:background="?android:attr/listDivider"
+        tools:layout_editor_absoluteX="198dp"
+        tools:layout_editor_absoluteY="55dp" />
+
+    <ImageView
+        android:id="@+id/imageView7"
+        android:layout_width="100dp"
+        android:layout_height="100dp"
+        app:srcCompat="@drawable/background"
+        tools:layout_editor_absoluteX="16dp"
+        tools:layout_editor_absoluteY="55dp" />
+
+    <ImageView
+        android:id="@+id/imageView8"
+        android:layout_width="100dp"
+        android:layout_height="100dp"
+        app:srcCompat="@drawable/restaurant_icon"
+        tools:layout_editor_absoluteX="206dp"
+        tools:layout_editor_absoluteY="48dp" />
+
+    <View
+        android:id="@+id/divider5"
+        android:layout_width="409dp"
+        android:layout_height="1dp"
+        android:background="?android:attr/listDivider"
+        tools:layout_editor_absoluteX="1dp"
+        tools:layout_editor_absoluteY="47dp" />
+
+    <ImageView
+        android:id="@+id/imageView9"
+        android:layout_width="100dp"
+        android:layout_height="100dp"
+        app:srcCompat="@drawable/background"
+        tools:layout_editor_absoluteX="221dp"
+        tools:layout_editor_absoluteY="221dp" />
+
+    <TextView
+        android:id="@+id/textView3"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Button"
-        tools:layout_editor_absoluteX="142dp"
-        tools:layout_editor_absoluteY="157dp" />
+        android:text="restaurent1"
+        android:textStyle="bold"
+        tools:layout_editor_absoluteX="16dp"
+        tools:layout_editor_absoluteY="155dp" />
+
+    <TextView
+        android:id="@+id/textView7"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="restaurant2"
+        android:textStyle="bold"
+        tools:layout_editor_absoluteX="206dp"
+        tools:layout_editor_absoluteY="156dp" />
+
+    <TextView
+        android:id="@+id/textView8"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="TextView"
+        tools:layout_editor_absoluteX="206dp"
+        tools:layout_editor_absoluteY="321dp" />
+
+    <TextView
+        android:id="@+id/textView9"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="TextView"
+        tools:layout_editor_absoluteX="17dp"
+        tools:layout_editor_absoluteY="332dp" />
+
+    <TextView
+        android:id="@+id/textView10"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="TextView"
+        tools:layout_editor_absoluteX="221dp"
+        tools:layout_editor_absoluteY="523dp" />
+
+    <TextView
+        android:id="@+id/textView11"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="TextView"
+        tools:layout_editor_absoluteX="17dp"
+        tools:layout_editor_absoluteY="523dp" />
+
+    <ImageView
+        android:id="@+id/imageView10"
+        android:layout_width="100dp"
+        android:layout_height="100dp"
+        tools:layout_editor_absoluteY="407dp"
+        tools:srcCompat="@tools:sample/avatars" />
+
+    <ImageView
+        android:id="@+id/imageView11"
+        android:layout_width="100dp"
+        android:layout_height="100dp"
+        app:srcCompat="@drawable/baseline_brightness_1_24"
+        tools:layout_editor_absoluteX="216dp"
+        tools:layout_editor_absoluteY="407dp" />
+
+    <RatingBar
+        android:id="@+id/ratingBar"
+        android:layout_width="198dp"
+        android:layout_height="40dp"
+        tools:layout_editor_absoluteX="5dp"
+        tools:layout_editor_absoluteY="360dp" />
+
+    <RatingBar
+        android:id="@+id/ratingBar3"
+        android:layout_width="198dp"
+        android:layout_height="40dp"
+        tools:layout_editor_absoluteX="203dp"
+        tools:layout_editor_absoluteY="351dp" />
+
+    <RatingBar
+        android:id="@+id/ratingBar4"
+        android:layout_width="198dp"
+        android:layout_height="40dp"
+        tools:layout_editor_absoluteY="175dp" />
+
+    <RatingBar
+        android:id="@+id/ratingBar5"
+        android:layout_width="198dp"
+        android:layout_height="40dp"
+        tools:layout_editor_absoluteX="205dp"
+        tools:layout_editor_absoluteY="174dp" />
+
+    <RatingBar
+        android:id="@+id/ratingBar6"
+        android:layout_width="198dp"
+        android:layout_height="40dp"
+        tools:layout_editor_absoluteX="0dp"
+        tools:layout_editor_absoluteY="541dp" />
+
+    <RatingBar
+        android:id="@+id/ratingBar7"
+        android:layout_width="198dp"
+        android:layout_height="40dp"
+        tools:layout_editor_absoluteX="206dp"
+        tools:layout_editor_absoluteY="541dp" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
