@@ -37,7 +37,7 @@
             android:layout_width="100dp"
             android:layout_height="100dp"
             app:srcCompat="@drawable/avatar"
-            android:scaleType="centerCrop"
+
             tools:layout_editor_absoluteX="277dp"
             tools:layout_editor_absoluteY="16dp" />
 
