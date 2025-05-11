@@ -44,6 +44,6 @@ public class Welcome extends AppCompatActivity {
             Intent i = new Intent(Welcome.this, LogInPage.class);
             startActivity(i);
             finish();
-        }, 8000);
+        }, 5000);
     }
 }
