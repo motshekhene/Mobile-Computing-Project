@@ -7,92 +7,92 @@
     android:layout_height="match_parent"
     tools:context=".Customer1Activity">
 
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/small"
-        android:layout_width="match_parent"
-        android:layout_height="100dp"
-        android:layout_marginBottom="4dp"
-        android:background="#00BCD4"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="1.0"
-        app:layout_constraintStart_toStartOf="parent"
-        tools:ignore="MissingConstraints">
-
-        <Button
-            android:id="@+id/button3"
-            android:layout_width="60dp"
-            android:layout_height="60dp"
-            android:background="@drawable/acc_icon1"
-            app:rippleColor="#2196F3"
-            tools:ignore="MissingConstraints,SpeakableTextPresentCheck"
-            tools:layout_editor_absoluteX="265dp"
-            tools:layout_editor_absoluteY="16dp" />
-
-        <TextView
-            android:id="@+id/textView6"
-            android:layout_width="0dp"
-            android:layout_height="45dp"
-            android:layout_marginEnd="16dp"
-            android:text="Account"
-            android:textSize="16sp"
-            android:textStyle="bold"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.0"
-            app:layout_constraintStart_toEndOf="@+id/button3"
-            tools:layout_editor_absoluteY="20dp" />
-
-        <Button
-            android:id="@+id/btnView1"
-            android:layout_width="70dp"
-            android:layout_height="70dp"
-            android:layout_marginEnd="20dp"
-            android:background="@drawable/view_orders"
-            android:backgroundTint="#673AB7"
-            app:layout_constraintEnd_toStartOf="@+id/textView4"
-            tools:ignore="MissingConstraints,SpeakableTextPresentCheck"
-            tools:layout_editor_absoluteY="6dp" />
-
-        <TextView
-            android:id="@+id/textView4"
-            android:layout_width="45dp"
-            android:layout_height="45dp"
-            android:layout_marginEnd="20dp"
-            android:text="View Orders"
-            android:textSize="16sp"
-            android:textStyle="bold"
-            app:layout_constraintEnd_toStartOf="@+id/btnRest1"
-            tools:layout_editor_absoluteY="20dp" />
-
-        <Button
-            android:id="@+id/btnRest1"
-            android:layout_width="65dp"
-            android:layout_height="65dp"
-            android:layout_marginEnd="46dp"
-            android:background="@drawable/restaurant_icon"
-            app:layout_constraintEnd_toEndOf="@+id/textView5"
-            tools:ignore="MissingConstraints,SpeakableTextPresentCheck"
-            tools:layout_editor_absoluteY="11dp" />
-
-        <TextView
-            android:id="@+id/textView5"
-            android:layout_width="45dp"
-            android:layout_height="45dp"
-            android:layout_marginEnd="68dp"
-            android:text="Restaurants"
-            android:textSize="14sp"
-            android:textStyle="bold"
-            app:layout_constraintEnd_toEndOf="@+id/button3"
-            tools:layout_editor_absoluteY="18dp" />
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
-
+    <!-- Top Content Area -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="640dp"
         android:layout_marginBottom="4dp"
-        app:layout_constraintBottom_toTopOf="@+id/small"
-        tools:layout_editor_absoluteX="0dp">
+        app:layout_constraintBottom_toTopOf="@+id/small" />
+
+    <!-- Bottom Navigation Bar -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/small"
+        android:layout_width="match_parent"
+        android:layout_height="100dp"
+        android:background="#00BCD4"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <!-- Account Button -->
+        <Button
+            android:id="@+id/button3"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:layout_marginTop="20dp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/acc_icon1"
+            android:contentDescription="Account"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <!-- Account Label -->
+        <TextView
+            android:id="@+id/textView6"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Account"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:layout_constraintTop_toBottomOf="@id/button3"
+            app:layout_constraintEnd_toEndOf="@id/button3" />
+
+        <!-- View Orders Button -->
+        <Button
+            android:id="@+id/btnView1"
+            android:layout_width="70dp"
+            android:layout_height="70dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/view_orders"
+            android:backgroundTint="#673AB7"
+            android:contentDescription="View Orders"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/textView4" />
+
+        <!-- View Orders Label -->
+        <TextView
+            android:id="@+id/textView4"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="View Orders"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:layout_constraintTop_toBottomOf="@id/btnView1"
+            app:layout_constraintStart_toStartOf="@id/btnView1" />
+
+        <!-- Restaurants Button -->
+        <Button
+            android:id="@+id/btnRest1"
+            android:layout_width="65dp"
+            android:layout_height="65dp"
+            android:layout_marginTop="15dp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/restaurant_icon"
+            android:contentDescription="Restaurants"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/textView5" />
+
+        <!-- Restaurants Label -->
+        <TextView
+            android:id="@+id/textView5"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Restaurants"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            app:layout_constraintTop_toBottomOf="@id/btnRest1"
+            app:layout_constraintStart_toStartOf="@id/btnRest1" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
