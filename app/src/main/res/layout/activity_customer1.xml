@@ -10,7 +10,7 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/small"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="100dp"
         android:layout_marginBottom="4dp"
         android:background="#00BCD4"
         app:layout_constraintBottom_toBottomOf="parent"
@@ -26,8 +26,8 @@
             android:background="@drawable/acc_icon1"
             app:rippleColor="#2196F3"
             tools:ignore="MissingConstraints,SpeakableTextPresentCheck"
-            tools:layout_editor_absoluteX="273dp"
-            tools:layout_editor_absoluteY="-4dp" />
+            tools:layout_editor_absoluteX="265dp"
+            tools:layout_editor_absoluteY="16dp" />
 
         <TextView
             android:id="@+id/textView6"
@@ -40,7 +40,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="0.0"
             app:layout_constraintStart_toEndOf="@+id/button3"
-            tools:layout_editor_absoluteY="11dp" />
+            tools:layout_editor_absoluteY="20dp" />
 
         <Button
             android:id="@+id/btnView1"
@@ -51,7 +51,7 @@
             android:backgroundTint="#673AB7"
             app:layout_constraintEnd_toStartOf="@+id/textView4"
             tools:ignore="MissingConstraints,SpeakableTextPresentCheck"
-            tools:layout_editor_absoluteY="3dp" />
+            tools:layout_editor_absoluteY="6dp" />
 
         <TextView
             android:id="@+id/textView4"
@@ -88,10 +88,11 @@
     </androidx.constraintlayout.widget.ConstraintLayout>
 
     <androidx.constraintlayout.widget.ConstraintLayout
-        android:layout_width="409dp"
-        android:layout_height="632dp"
-        tools:layout_editor_absoluteX="1dp"
-        tools:layout_editor_absoluteY="16dp">
+        android:layout_width="match_parent"
+        android:layout_height="640dp"
+        android:layout_marginBottom="4dp"
+        app:layout_constraintBottom_toTopOf="@+id/small"
+        tools:layout_editor_absoluteX="0dp">
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
