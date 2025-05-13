@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -11,19 +12,18 @@
         android:layout_width="409dp"
         android:layout_height="729dp"
         android:orientation="vertical"
+        app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
+        app:layout_constraintEnd_toEndOf="parent">
 
         <ImageView
             android:id="@+id/imageView2"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="197dp"
             android:scaleType="fitXY"
             android:src="@drawable/untitled_design"
-            android:visibility="visible"
-            tools:visibility="visible" />
+            android:visibility="visible" />
 
         <TextView
             android:id="@+id/textView2"
@@ -51,7 +51,7 @@
             android:layout_height="50dp"
             android:background="@drawable/edit_box_edits"
             android:drawableStart="@drawable/baseline_attach_email_24"
-            android:drawablePadding="12sp"
+            android:drawablePadding="12dp"
             android:drawableTint="#4CAF50"
             android:ems="10"
             android:hint="Email"
@@ -86,17 +86,50 @@
             android:textStyle="bold"
             android:text="Don't have an account? Sign Up." />
 
-        <Button
-            android:id="@+id/btnContinue1"
-            android:layout_width="wrap_content"
-            android:layout_height="48dp"
-            android:rotationX="6"
-            android:text="Continue"
-            app:icon="@drawable/baseline_arrow_forward_ios_24" />
+        <!-- Buttons in horizontal row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginTop="16dp"
+            android:weightSum="3">
+
+            <Button
+                android:id="@+id/btnContinue1"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:backgroundTint="#673AB7"
+                android:text="Continue"
+                android:textColor="#FFFFFF" />
+
+            <Button
+                android:id="@+id/button4"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="8dp"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:backgroundTint="#673AB7"
+                android:text="sign-in as customer"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp" />
+
+            <Button
+                android:id="@+id/button5"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:backgroundTint="#673AB7"
+                android:text="sign-in as Staff"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp" />
+        </LinearLayout>
 
         <ImageView
             android:id="@+id/imageView5"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:scaleType="fitXY"
             android:src="@drawable/bottombg" />

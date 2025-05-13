@@ -30,6 +30,7 @@ public class LogInPage extends AppCompatActivity {
         btnContinue1 = findViewById(R.id.btnContinue1);
         txtSignUp1 = findViewById(R.id.txtSignUp1);
 
+
         btnContinue1.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
