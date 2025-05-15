@@ -84,47 +84,47 @@
 
     <!-- Bottom Button Bar using ConstraintLayout + Horizontal Chain -->
     <Button
-        android:id="@+id/button12"
+        android:id="@+id/ViewOder2"
         android:layout_width="0dp"
         android:layout_height="72dp"
         android:layout_margin="12dp"
-        android:backgroundTint="#03A9F4"
+        android:backgroundTint="#CC00BCD4"
         android:padding="16dp"
         android:text="View Order"
         android:textColor="@color/black"
         android:textSize="14sp"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toStartOf="@id/button8"
+        app:layout_constraintEnd_toStartOf="@id/AddOrder"
         app:layout_constraintHorizontal_chainStyle="spread"
         app:layout_constraintStart_toStartOf="parent" />
 
     <Button
-        android:id="@+id/button8"
+        android:id="@+id/AddOrder"
         android:layout_width="0dp"
         android:layout_height="72dp"
         android:layout_margin="12dp"
-        android:backgroundTint="#03A9F4"
+        android:backgroundTint="#00BCD4"
         android:padding="16dp"
         android:text="Add Order"
         android:textColor="@color/black"
         android:textSize="16sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@id/button7"
-        app:layout_constraintStart_toEndOf="@id/button12" />
+        app:layout_constraintStart_toEndOf="@id/ViewOder2" />
 
     <Button
         android:id="@+id/button7"
         android:layout_width="0dp"
         android:layout_height="72dp"
         android:layout_margin="12dp"
-        android:backgroundTint="#03A9F4"
+        android:backgroundTint="#00BCD4"
         android:padding="16dp"
         android:text="Order Details"
         android:textColor="@color/black"
         android:textSize="14sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@id/button8" />
+        app:layout_constraintStart_toEndOf="@id/AddOrder" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
 
