@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#69009688"
+    android:background="#6700BCD4"
     tools:context=".MainActivity">
 
     <!-- Title -->
@@ -12,38 +12,51 @@
         android:id="@+id/textView3"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="32dp"
+        android:layout_marginTop="48dp"
         android:text="Order Status"
-        android:textColor="#FFFFFF"
-        android:textSize="28sp"
+        android:textColor="@color/black"
+        android:textSize="36sp"
         android:textStyle="italic"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        tools:textColor="@color/black" />
+        app:layout_constraintTop_toTopOf="parent" />
 
     <!-- Restaurant Image -->
-
-    <!-- Checkboxes -->
     <ImageView
         android:id="@+id/imageView6"
-        android:layout_width="120dp"
-        android:layout_height="120dp"
-        android:layout_marginTop="24dp"
+        android:layout_width="200dp"
+        android:layout_height="200dp"
+        android:layout_marginTop="32dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.109"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/textView3"
         app:srcCompat="@drawable/food2" />
 
+    <!-- Order ID Text -->
+    <TextView
+        android:id="@+id/textView21"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_marginTop="12dp"
+        android:text="order id"
+        android:textColor="@color/black"
+        android:textSize="16sp"
+        android:textStyle="bold|italic"
+        app:layout_constraintStart_toEndOf="@id/imageView6"
+        app:layout_constraintTop_toBottomOf="@id/imageView6" />
+
+    <!-- Checkboxes -->
     <CheckBox
         android:id="@+id/checkBox"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="32dp"
-        android:layout_marginTop="32dp"
+        android:layout_marginTop="40dp"
         android:text="Ready"
-        android:textColor="#FFFFFF"
+        android:textColor="@color/black"
+        android:textSize="22sp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/imageView6" />
 
@@ -51,9 +64,10 @@
         android:id="@+id/checkBox2"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
+        android:layout_marginTop="24dp"
         android:text="Preparing"
-        android:textColor="#FFFFFF"
+        android:textColor="@color/black"
+        android:textSize="22sp"
         app:layout_constraintStart_toStartOf="@id/checkBox"
         app:layout_constraintTop_toBottomOf="@id/checkBox" />
 
@@ -61,64 +75,56 @@
         android:id="@+id/checkBox3"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
+        android:layout_marginTop="24dp"
         android:text="Received"
-        android:textColor="#FFFFFF"
+        android:textColor="@color/black"
+        android:textSize="22sp"
         app:layout_constraintStart_toStartOf="@id/checkBox2"
         app:layout_constraintTop_toBottomOf="@id/checkBox2" />
 
-    <!-- Bottom Button Bar -->
-    <LinearLayout
-        android:id="@+id/buttonBar"
+    <!-- Bottom Button Bar using ConstraintLayout + Horizontal Chain -->
+    <Button
+        android:id="@+id/button12"
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:background="#8700796B"
-        android:gravity="center"
-        android:orientation="horizontal"
+        android:layout_height="72dp"
+        android:layout_margin="12dp"
+        android:backgroundTint="#03A9F4"
         android:padding="16dp"
-        android:weightSum="3"
+        android:text="View Order"
+        android:textColor="@color/black"
+        android:textSize="14sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/button8"
+        app:layout_constraintHorizontal_chainStyle="spread"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <Button
+        android:id="@+id/button8"
+        android:layout_width="0dp"
+        android:layout_height="72dp"
+        android:layout_margin="12dp"
+        android:backgroundTint="#03A9F4"
+        android:padding="16dp"
+        android:text="Add Order"
+        android:textColor="@color/black"
+        android:textSize="16sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/button7"
+        app:layout_constraintStart_toEndOf="@id/button12" />
+
+    <Button
+        android:id="@+id/button7"
+        android:layout_width="0dp"
+        android:layout_height="72dp"
+        android:layout_margin="12dp"
+        android:backgroundTint="#03A9F4"
+        android:padding="16dp"
+        android:text="Order Details"
+        android:textColor="@color/black"
+        android:textSize="14sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
-        app:layout_constraintStart_toStartOf="parent">
-
-        <Button
-            android:id="@+id/button12"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:backgroundTint="#00BCD4"
-            android:text="View Order"
-            android:textColor="#FFFFFF" />
-
-        <Button
-            android:id="@+id/button8"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
-            android:layout_marginEnd="8dp"
-            android:layout_weight="1"
-            android:backgroundTint="#00BCD4"
-            android:text="Add Order"
-            android:textColor="#FFFFFF" />
-
-        <Button
-            android:id="@+id/button7"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:backgroundTint="#00BCD4"
-            android:text="Order Details"
-            android:textColor="#FFFFFF" />
-    </LinearLayout>
-
-    <TextView
-        android:id="@+id/textView21"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="order id"
-        android:textStyle="bold|italic"
-        tools:layout_editor_absoluteX="187dp"
-        tools:layout_editor_absoluteY="136dp" />
+        app:layout_constraintStart_toEndOf="@id/button8" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
+
