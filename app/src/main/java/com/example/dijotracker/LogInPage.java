@@ -28,7 +28,7 @@ public class LogInPage extends AppCompatActivity {
         edtEmail = findViewById(R.id.edtEmail);
         edtPassword = findViewById(R.id.edtPassword);
         btnContinue1 = findViewById(R.id.btnContinue1);
-
+        txtSignUp1 = findViewById(R.id.txtSignUp1);
 
 
         btnContinue1.setOnClickListener(new View.OnClickListener() {
@@ -48,7 +48,7 @@ public class LogInPage extends AppCompatActivity {
                 }
             }
         });
-        txtSignUp1 = findViewById(R.id.txtSignUp1);
+
         txtSignUp1.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {

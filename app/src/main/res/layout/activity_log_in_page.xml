@@ -41,6 +41,39 @@
             android:textColor="@color/design_default_color_secondary"
             android:textSize="24sp" />
 
+        <!-- Label for role selection -->
+        <TextView
+            android:id="@+id/txtSelectRole"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Select role:"
+            android:textColor="@color/design_default_color_secondary"
+            android:textSize="16sp"
+            android:layout_marginTop="8dp" />
+
+        <!-- Radio group for user type selection -->
+        <RadioGroup
+            android:id="@+id/userTypeRadioGroup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="8dp">
+
+            <RadioButton
+                android:id="@+id/radioCustomer"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Customer"
+                android:checked="true" />
+
+            <RadioButton
+                android:id="@+id/radioStaff"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Staff" />
+        </RadioGroup>
+
         <Space
             android:layout_width="match_parent"
             android:layout_height="14dp" />
@@ -103,28 +136,6 @@
                 android:backgroundTint="#673AB7"
                 android:text="Continue"
                 android:textColor="#FFFFFF" />
-
-            <Button
-                android:id="@+id/button4"
-                android:layout_width="0dp"
-                android:layout_height="48dp"
-                android:layout_marginStart="8dp"
-                android:layout_marginEnd="8dp"
-                android:layout_weight="1"
-                android:backgroundTint="#673AB7"
-                android:text="sign-in as customer"
-                android:textColor="#FFFFFF"
-                android:textSize="12sp" />
-
-            <Button
-                android:id="@+id/button5"
-                android:layout_width="0dp"
-                android:layout_height="48dp"
-                android:layout_weight="1"
-                android:backgroundTint="#673AB7"
-                android:text="sign-in as Staff"
-                android:textColor="#FFFFFF"
-                android:textSize="12sp" />
         </LinearLayout>
 
         <ImageView
