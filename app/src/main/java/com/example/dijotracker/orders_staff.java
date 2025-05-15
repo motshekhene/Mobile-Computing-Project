@@ -12,14 +12,14 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-public class oders_staff extends AppCompatActivity {
+public class orders_staff extends AppCompatActivity {
 
     @SuppressLint("MissingInflatedId")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
-        setContentView(R.layout.activity_oders_staff);
+        setContentView(R.layout.activity_orders_staff);
 
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
@@ -32,7 +32,7 @@ public class oders_staff extends AppCompatActivity {
         AddOrder.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent i = new Intent(oders_staff.this, addodders_staff.class);
+                Intent i = new Intent(orders_staff.this, addodders_staff.class);
                 startActivity(i);
             }
         });

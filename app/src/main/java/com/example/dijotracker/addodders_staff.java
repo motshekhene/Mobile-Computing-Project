@@ -31,7 +31,7 @@ public class addodders_staff extends AppCompatActivity {
         Vieworder.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent i = new Intent(addodders_staff.this, oders_staff.class);
+                Intent i = new Intent(addodders_staff.this, orders_staff.class);
                 startActivity(i);
             }
         });

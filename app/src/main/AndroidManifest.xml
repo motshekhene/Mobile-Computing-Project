@@ -1,4 +1,3 @@
-<?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
@@ -20,11 +19,12 @@
 
         <!-- ✅ Activities -->
         <activity android:name=".CustomerPage" android:exported="true" />
-
         <activity android:name=".SignUp" android:exported="false" />
         <activity android:name=".LogInPage" android:exported="false" />
         <activity android:name=".Page" android:exported="true" />
         <activity android:name=".PasswordCreation" android:exported="true" />
+        <activity android:name=".Orders" android:exported="true" />
+        <activity android:name=".orders_staff" android:exported="true" />
 
         <activity android:name=".Welcome" android:exported="true">
             <intent-filter>
