@@ -6,6 +6,7 @@
     android:layout_height="match_parent"
     android:background="#9000BCD4"
     android:fillViewport="true"
+    android:id="@+id/main"
     tools:context=".SecondActivity">
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -194,6 +195,7 @@
             android:inputType="text"
             android:text="-"
             app:layout_constraintEnd_toEndOf="@id/editTextText4"
+            app:layout_constraintHorizontal_bias="0.0"
             app:layout_constraintStart_toStartOf="@id/textView20"
             app:layout_constraintTop_toBottomOf="@id/textView20" />
 
