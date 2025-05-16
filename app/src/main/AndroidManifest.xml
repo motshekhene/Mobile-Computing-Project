@@ -20,7 +20,9 @@
         <!-- ✅ Activities -->
         <activity android:name=".CustomerPage" android:exported="true" />
         <activity android:name=".SignUp" android:exported="false" />
-        <activity android:name=".LogInPage" android:exported="false" />
+        <activity android:name=".FirstCustomerPage" android:exported="true"/>
+
+         <activity android:name=".LogInPage" android:exported="false" />
 
         <activity android:name=".PasswordCreation" android:exported="true" />
         <activity android:name=".Orders" android:exported="true" />

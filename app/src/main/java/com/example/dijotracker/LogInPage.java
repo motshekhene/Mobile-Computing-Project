@@ -40,7 +40,7 @@ public class LogInPage extends AppCompatActivity {
                     int selectedId = userTypeRadioGroup.getCheckedRadioButtonId();
 
                     if (selectedId == R.id.radioCustomer) {
-                        Intent i = new Intent(LogInPage.this, Orders.class);
+                        Intent i = new Intent(LogInPage.this, FirstCustomerPage.class);
                         startActivity(i);
 
                     } else if (selectedId == R.id.radioStaff) {
