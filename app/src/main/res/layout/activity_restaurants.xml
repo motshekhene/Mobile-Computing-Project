@@ -14,7 +14,6 @@
         android:orientation="vertical"
         android:padding="24dp">
 
-
         <TextView
             android:id="@+id/titleTextView"
             android:layout_width="match_parent"
@@ -24,7 +23,6 @@
             android:textColor="#000000"
             android:textSize="20sp"
             android:textStyle="bold" />
-
 
         <EditText
             android:id="@+id/searchBar"
@@ -36,11 +34,22 @@
             android:hint="Search restaurants..."
             android:padding="12dp" />
 
-
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/restaurantRecyclerView"
             android:layout_width="match_parent"
             android:layout_height="wrap_content" />
+
+        <!-- 👇 This is the added TextView for "not found" message -->
+        <TextView
+            android:id="@+id/emptyTextView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Restaurant not found"
+            android:textColor="#FF0000"
+            android:textSize="16sp"
+            android:gravity="center"
+            android:visibility="gone"
+            android:layout_marginTop="16dp"/>
 
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>
