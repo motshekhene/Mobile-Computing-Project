@@ -44,7 +44,7 @@ public class LogInPage extends AppCompatActivity {
                         startActivity(i);
 
                     } else if (selectedId == R.id.radioStaff) {
-                        Intent i = new Intent(LogInPage.this, FirstCustomerPage.class);
+                        Intent i = new Intent(LogInPage.this, addodders_staff.class);
                         startActivity(i);
 
                     } else {

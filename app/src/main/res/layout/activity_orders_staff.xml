@@ -84,20 +84,6 @@
         app:layout_constraintTop_toBottomOf="@id/checkBox2" />
 
     <!-- Bottom Button Bar using ConstraintLayout + Horizontal Chain -->
-    <Button
-        android:id="@+id/ViewOder2"
-        android:layout_width="0dp"
-        android:layout_height="72dp"
-        android:layout_margin="12dp"
-        android:backgroundTint="#CC00BCD4"
-        android:padding="16dp"
-        android:text="View Order"
-        android:textColor="@color/black"
-        android:textSize="14sp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toStartOf="@id/AddOrder"
-        app:layout_constraintHorizontal_chainStyle="spread"
-        app:layout_constraintStart_toStartOf="parent" />
 
     <Button
         android:id="@+id/AddOrder"
@@ -110,8 +96,7 @@
         android:textColor="@color/black"
         android:textSize="16sp"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toStartOf="@id/button7"
-        app:layout_constraintStart_toEndOf="@id/ViewOder2" />
+        app:layout_constraintEnd_toStartOf="@id/button7" />
 
     <Button
         android:id="@+id/button7"

@@ -28,5 +28,12 @@ public class FirstCustomerPage extends AppCompatActivity {
             return insets;
         });
 
+        Button btnRes3=(Button) findViewById(R.id.btnRes3);
+        btnRes3.setOnClickListener(view -> {
+            Intent i = new Intent(FirstCustomerPage.this, Restaurants.class);
+            startActivity(i);
+        });
+
+
     }
 }
