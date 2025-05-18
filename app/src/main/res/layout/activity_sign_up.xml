@@ -50,35 +50,18 @@
         android:layout_marginStart="52dp"
         android:layout_marginTop="17dp"
         android:layout_marginEnd="52dp"
-        android:layout_marginBottom="16dp"
         android:background="@drawable/edit_box_edits"
         android:hint=" Surname"
         android:inputType="text"
-        app:layout_constraintBottom_toTopOf="@+id/editTextText5"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/edtFName" />
-
-    <EditText
-        android:id="@+id/editTextText5"
-        android:layout_width="0dp"
-        android:layout_height="35dp"
-        android:layout_marginStart="54dp"
-        android:layout_marginEnd="54dp"
-        android:background="@drawable/edit_box_edits"
-        android:hint=" Username"
-        android:inputType="text"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
 
     <EditText
         android:id="@+id/edtPhone"
         android:layout_width="0dp"
         android:layout_height="37dp"
         android:layout_marginStart="56dp"
-        android:layout_marginTop="16dp"
         android:layout_marginEnd="56dp"
         android:layout_marginBottom="19dp"
         android:background="@drawable/edit_box_edits"
@@ -86,8 +69,7 @@
         android:inputType="phone"
         app:layout_constraintBottom_toTopOf="@+id/spnGender1"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/editTextText5" />
+        app:layout_constraintStart_toStartOf="parent" />
 
     <EditText
         android:id="@+id/edtAge"
@@ -130,9 +112,8 @@
         android:id="@+id/spnGender1"
         android:layout_width="176dp"
         android:layout_height="36dp"
-        android:layout_marginTop="72dp"
         android:background="@drawable/edit_box_edits"
         app:layout_constraintStart_toStartOf="@+id/edtPhone"
-        app:layout_constraintTop_toBottomOf="@+id/editTextText5" />
+        tools:layout_editor_absoluteY="455dp" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
