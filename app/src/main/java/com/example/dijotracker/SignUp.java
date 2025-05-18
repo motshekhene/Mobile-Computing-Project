@@ -80,7 +80,7 @@ public class SignUp extends AppCompatActivity {
         EditText edtSurname = findViewById(R.id.edtSurname);
         EditText edtPhone = findViewById(R.id.edtPhone);
         EditText edtAge = findViewById(R.id.edtAge);
-        Spinner spnGender = findViewById(R.id.spnGender1);
+        Spinner spnGender = findViewById(R.id.spnGender1) ;
     }
 
 
@@ -129,6 +129,15 @@ public class SignUp extends AppCompatActivity {
         }
 
 
+
+
+
         return true;
+
+
+
+
     }
+
+
 }

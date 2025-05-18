@@ -36,7 +36,7 @@ android {
 }
 
 dependencies {
-
+    implementation("com.squareup.okhttp3:okhttp:4.3.0") // for network requests
     implementation(libs.appcompat)
     implementation ("androidx.recyclerview:recyclerview:1.4.0")   //for the restaurants scrollable recycler view
     implementation ("androidx.cardview:cardview:1.0.0")
