@@ -176,11 +176,13 @@ public class SignUp extends AppCompatActivity {
                 OkHttpClient client = new OkHttpClient();
 
                 RequestBody requestBody = new FormBody.Builder()
-                        .add("fname", fname)
+                        .add("first_name", fname)
                         .add("surname", surname)
-                        .add("phone", phone)
                         .add("age", age)
                         .add("gender", gender)
+                        .add("phone_number", phone)
+                        .add("email", email)
+                        .add("password", password)
                         .build();
 
                 Request request = new Request.Builder()
