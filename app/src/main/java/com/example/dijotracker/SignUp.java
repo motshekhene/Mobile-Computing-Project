@@ -2,6 +2,7 @@ package com.example.dijotracker;
 
 import android.content.Intent;
 import android.graphics.Color;
+import android.os.AsyncTask;
 import android.os.Bundle;
 import android.view.View;
 import android.view.ViewGroup;
@@ -17,6 +18,14 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+
+import java.io.IOException;
+
+import okhttp3.FormBody;
+import okhttp3.OkHttpClient;
+import okhttp3.Request;
+import okhttp3.RequestBody;
+import okhttp3.Response;
 
 public class SignUp extends AppCompatActivity {
 
@@ -90,6 +99,8 @@ public class SignUp extends AppCompatActivity {
         EditText edtPhone = findViewById(R.id.edtPhone);
         EditText edtAge = findViewById(R.id.edtAge);
         Spinner spnGender = findViewById(R.id.spnGender1);
+        EditText edtPassword = findViewById(R.id.edtPassword);
+        EditText edtEmail = findViewById(R.id.edtEmail);
 
 
         if (edtFname.getText().toString().trim().isEmpty()) {
@@ -134,10 +145,72 @@ public class SignUp extends AppCompatActivity {
 
         return true;
 
-
-
-
     }
+
+    private void showToastOnUiThread(String message) {
+        runOnUiThread(() -> Toast.makeText(getApplicationContext(), message, Toast.LENGTH_SHORT).show());
+    }
+
+    EditText edtFname = findViewById(R.id.edtFName);
+    EditText edtSurname = findViewById(R.id.edtSurname);
+    EditText edtPhone = findViewById(R.id.edtPhone);
+    EditText edtAge = findViewById(R.id.edtAge);
+    Spinner spnGender = findViewById(R.id.spnGender1);
+    EditText edtPassword = findViewById(R.id.edtPassword);
+    EditText edtEmail = findViewById(R.id.edtEmail);
+
+    String fname = edtFname.getText().toString();
+    String surname = edtSurname.getText().toString();
+    String phone = edtPhone.getText().toString();
+    String age = edtAge.getText().toString();
+    String gender = spnGender.getSelectedItem().toString();
+    String password = edtPassword.getText().toString();
+    String email = edtEmail.getText().toString();
+
+
+
+    private void submitUserProfile(String fname, String surname, String phone, String age, String gender) {
+            String url = "https://lamp.ms.wits.ac.za/~s2840850/customer_details.php" ;
+
+            AsyncTask.execute(() -> {
+                OkHttpClient client = new OkHttpClient();
+
+                RequestBody requestBody = new FormBody.Builder()
+                        .add("fname", fname)
+                        .add("surname", surname)
+                        .add("phone", phone)
+                        .add("age", age)
+                        .add("gender", gender)
+                        .build();
+
+                Request request = new Request.Builder()
+                        .url(url)
+                        .post(requestBody)
+                        .build();
+
+                try {
+                    Response response = client.newCall(request).execute();
+
+                    if (response.isSuccessful()) {
+                        String responseBody = response.body().string();
+                        if (responseBody.equals("success")) {
+                            showToastOnUiThread("Profile saved successfully");
+                        } else if (responseBody.equals("exists")) {
+                            showToastOnUiThread("Profile already exists");
+                        } else {
+                            showToastOnUiThread("Failed to save profile: " + responseBody);
+                        }
+                    } else {
+                        showToastOnUiThread("Server error");
+                    }
+
+                } catch (IOException e) {
+                    showToastOnUiThread("Network error");
+                    e.printStackTrace();
+                }
+            });
+        }
+
 
 
 }
