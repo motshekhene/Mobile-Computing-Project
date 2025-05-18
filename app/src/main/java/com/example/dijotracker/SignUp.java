@@ -1,23 +1,15 @@
 package com.example.dijotracker;
 
-import android.content.Intent;
-import android.graphics.Color;
 import android.os.AsyncTask;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Spinner;
-import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 import java.io.IOException;
 
@@ -29,190 +21,86 @@ import okhttp3.Response;
 
 public class SignUp extends AppCompatActivity {
 
+    private EditText etFirstName, etSurname, etPhone, etAge, etEmail, etPassword1, etPassword2;
+    private Spinner spnGender;
+    private Button btnCreate;
+
+    private static final String TAG = "SignUp";
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
-        setContentView(R.layout.activity_sign_up);
+        setContentView(R.layout.activity_sign_up); // Use correct layout file
 
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
+        // Initialize views from both layout files
+        etFirstName = findViewById(R.id.edtFName);
+        etSurname = findViewById(R.id.edtSurname);
+        etPhone = findViewById(R.id.edtPhone);
+        etAge = findViewById(R.id.edtAge);
+        spnGender = findViewById(R.id.spnGender1);
 
-        Button btnBack2 = findViewById(R.id.btnBack2);
-        btnBack2.setOnClickListener(view -> {
-            Intent i = new Intent(SignUp.this, LogInPage.class);
-            startActivity(i);
-        });
+        etEmail = findViewById(R.id.edtEmail);        // from CreateAccountPage
+        etPassword1 = findViewById(R.id.edtPassword1);  // from CreateAccountPage
+        etPassword2 = findViewById(R.id.edtPassword2);  // from CreateAccountPage
 
-        Button btnContinue = findViewById(R.id.btnContinue);
-        btnContinue.setOnClickListener(view -> {
-            if (validateFields()) {
-                Intent i = new Intent(SignUp.this, PasswordCreation.class);
-                startActivity(i);
+        btnCreate = findViewById(R.id.btnCreate);       // use provided Create button
+
+        btnCreate.setOnClickListener(view -> {
+            String firstName = etFirstName.getText().toString().trim();
+            String surname = etSurname.getText().toString().trim();
+            String phone = etPhone.getText().toString().trim();
+            String age = etAge.getText().toString().trim();
+            String gender = spnGender.getSelectedItem().toString().trim();
+            String email = etEmail.getText().toString().trim();
+            String password = etPassword1.getText().toString().trim();
+            String confirmPassword = etPassword2.getText().toString().trim();
+
+            if (firstName.isEmpty() || surname.isEmpty() || phone.isEmpty()
+                    || age.isEmpty() || gender.isEmpty() || email.isEmpty()
+                    || password.isEmpty() || confirmPassword.isEmpty()) {
+                Toast.makeText(SignUp.this, "Please fill in all fields", Toast.LENGTH_SHORT).show();
+            } else if (!password.equals(confirmPassword)) {
+                Toast.makeText(SignUp.this, "Passwords do not match", Toast.LENGTH_SHORT).show();
+            } else {
+                submitUserProfile(firstName, surname, phone, age, gender, email, password);
             }
         });
+    }
 
-        Spinner spnGender1 = findViewById(R.id.spnGender1);
-        String[] arrItems = {"Select gender:", "Male", "Female", "Other"};
+    private void submitUserProfile(String firstName, String surname, String phone, String age, String gender, String email, String password) {
+        String url = "https://lamp.ms.wits.ac.za/~s2840850/customer_details.php";
 
-        ArrayAdapter<String> adapter = new ArrayAdapter<String>(
-                this,
-                android.R.layout.simple_spinner_item,
-                arrItems
-        ) {
-            @Override
-            public boolean isEnabled(int iPosition) {
-                return iPosition != 0;
-            }
+        AsyncTask.execute(() -> {
+            OkHttpClient client = new OkHttpClient();
 
-            @Override
-            public View getDropDownView(int iPosition, View convertView, ViewGroup parent) {
-                View view = super.getDropDownView(iPosition, convertView, parent);
-                TextView tv = (TextView) view;
-                if (iPosition == 0) {
-                    tv.setTextColor(Color.GRAY);
+            RequestBody requestBody = new FormBody.Builder()
+                    .add("first_name", firstName)
+                    .add("surname", surname)
+                    .add("age", age)
+                    .add("gender", gender)
+                    .add("phone_number", phone)
+                    .add("email", email)
+                    .add("password", password)
+                    .build();
+
+            Request request = new Request.Builder()
+                    .url(url)
+                    .post(requestBody)
+                    .build();
+
+            try (Response response = client.newCall(request).execute()) {
+                if (response.isSuccessful()) {
+                    String responseData = response.body().string();
+                    Log.i(TAG, "Success: " + responseData);
+                    runOnUiThread(() -> Toast.makeText(SignUp.this, "Sign up successful!", Toast.LENGTH_SHORT).show());
                 } else {
-                    tv.setTextColor(Color.BLACK);
+                    Log.e(TAG, "Server error: " + response);
+                    runOnUiThread(() -> Toast.makeText(SignUp.this, "Sign up failed!", Toast.LENGTH_SHORT).show());
                 }
-                return view;
+            } catch (IOException e) {
+                Log.e(TAG, "Network error", e);
+                runOnUiThread(() -> Toast.makeText(SignUp.this, "Network error", Toast.LENGTH_SHORT).show());
             }
-        };
-
-        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-        spnGender1.setAdapter(adapter);
-        spnGender1.setSelection(0);
-
-        EditText edtFname = findViewById(R.id.edtFName);
-        EditText edtSurname = findViewById(R.id.edtSurname);
-        EditText edtPhone = findViewById(R.id.edtPhone);
-        EditText edtAge = findViewById(R.id.edtAge);
-        Spinner spnGender = findViewById(R.id.spnGender1) ;
+        });
     }
-
-
-    private boolean validateFields() {
-        EditText edtFname = findViewById(R.id.edtFName);
-        EditText edtSurname = findViewById(R.id.edtSurname);
-        EditText edtPhone = findViewById(R.id.edtPhone);
-        EditText edtAge = findViewById(R.id.edtAge);
-        Spinner spnGender = findViewById(R.id.spnGender1);
-        EditText edtPassword = findViewById(R.id.edtPassword);
-        EditText edtEmail = findViewById(R.id.edtEmail);
-
-
-        if (edtFname.getText().toString().trim().isEmpty()) {
-            edtFname.setError("First name is required");
-            edtFname.requestFocus();
-            return false;
-        }
-
-
-        if (edtSurname.getText().toString().trim().isEmpty()) {
-            edtSurname.setError("Surname is required");
-            edtSurname.requestFocus();
-            return false;
-        }
-
-
-        String sPhone = edtPhone.getText().toString().trim();
-        if (sPhone.isEmpty() || sPhone.length() != 10 || !sPhone.matches("\\d+")) {
-            edtPhone.setError("Valid phone number is required (10 digits)");
-            edtPhone.requestFocus();
-            return false;
-        }
-
-
-        String sAge = edtAge.getText().toString().trim();
-        if (sAge.isEmpty() || Integer.parseInt(sAge) <= 0) {
-            edtAge.setError("Valid age is required");
-            edtAge.requestFocus();
-            return false;
-        }
-
-
-        if (spnGender.getSelectedItemPosition() == 0) {
-            TextView errorText = (TextView) spnGender.getSelectedView();
-            errorText.setError("Gender is required");
-            return false;
-        }
-
-
-
-
-
-        return true;
-
-    }
-
-    private void showToastOnUiThread(String message) {
-        runOnUiThread(() -> Toast.makeText(getApplicationContext(), message, Toast.LENGTH_SHORT).show());
-    }
-
-    EditText edtFname = findViewById(R.id.edtFName);
-    EditText edtSurname = findViewById(R.id.edtSurname);
-    EditText edtPhone = findViewById(R.id.edtPhone);
-    EditText edtAge = findViewById(R.id.edtAge);
-    Spinner spnGender = findViewById(R.id.spnGender1);
-    EditText edtPassword = findViewById(R.id.edtPassword);
-    EditText edtEmail = findViewById(R.id.edtEmail);
-
-    String fname = edtFname.getText().toString();
-    String surname = edtSurname.getText().toString();
-    String phone = edtPhone.getText().toString();
-    String age = edtAge.getText().toString();
-    String gender = spnGender.getSelectedItem().toString();
-    String password = edtPassword.getText().toString();
-    String email = edtEmail.getText().toString();
-
-
-
-    private void submitUserProfile(String fname, String surname, String phone, String age, String gender) {
-            String url = "https://lamp.ms.wits.ac.za/~s2840850/customer_details.php" ;
-
-            AsyncTask.execute(() -> {
-                OkHttpClient client = new OkHttpClient();
-
-                RequestBody requestBody = new FormBody.Builder()
-                        .add("first_name", fname)
-                        .add("surname", surname)
-                        .add("age", age)
-                        .add("gender", gender)
-                        .add("phone_number", phone)
-                        .add("email", email)
-                        .add("password", password)
-                        .build();
-
-                Request request = new Request.Builder()
-                        .url(url)
-                        .post(requestBody)
-                        .build();
-
-                try {
-                    Response response = client.newCall(request).execute();
-
-                    if (response.isSuccessful()) {
-                        String responseBody = response.body().string();
-                        if (responseBody.equals("success")) {
-                            showToastOnUiThread("Profile saved successfully");
-                        } else if (responseBody.equals("exists")) {
-                            showToastOnUiThread("Profile already exists");
-                        } else {
-                            showToastOnUiThread("Failed to save profile: " + responseBody);
-                        }
-                    } else {
-                        showToastOnUiThread("Server error");
-                    }
-
-                } catch (IOException e) {
-                    showToastOnUiThread("Network error");
-                    e.printStackTrace();
-                }
-            });
-        }
-
-
-
 }
