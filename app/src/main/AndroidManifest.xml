@@ -22,13 +22,14 @@
         <activity android:name=".SignUp" android:exported="false" />
         <activity android:name=".Restaurants" android:exported="true"/>
         <activity android:name=".FirstCustomerPage" android:exported="true"/>
-
+        <activity android:name=".OrdersListActivity" android:exported="true"/>
+        <activity android:name=".OrderStatusActivity" android:exported="true"/>
          <activity android:name=".LogInPage" android:exported="false" />
 
         <activity android:name=".PasswordCreation" android:exported="true" />
         <activity android:name=".Order" android:exported="true" />
-        <activity android:name=".orders_staff" android:exported="true" />
-        <activity android:name=".addodders_staff" android:exported="true" />
+
+        <activity android:name=".AddOrdersStaff" android:exported="true" />
 
 
         <activity android:name=".Welcome" android:exported="true">
