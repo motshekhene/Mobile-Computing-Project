@@ -31,7 +31,7 @@
     <EditText
         android:id="@+id/edtFName"
         android:layout_width="0dp"
-        android:layout_height="36dp"
+        android:layout_height="48dp"
         android:layout_marginStart="52dp"
         android:layout_marginTop="18dp"
         android:layout_marginEnd="52dp"
@@ -46,7 +46,7 @@
     <EditText
         android:id="@+id/edtSurname"
         android:layout_width="0dp"
-        android:layout_height="36dp"
+        android:layout_height="48dp"
         android:layout_marginStart="52dp"
         android:layout_marginTop="76dp"
         android:layout_marginEnd="52dp"
@@ -60,7 +60,7 @@
     <EditText
         android:id="@+id/edtPhone"
         android:layout_width="0dp"
-        android:layout_height="37dp"
+        android:layout_height="48dp"
         android:layout_marginStart="52dp"
         android:layout_marginTop="65dp"
         android:layout_marginEnd="52dp"
@@ -76,7 +76,7 @@
     <EditText
         android:id="@+id/edtAge"
         android:layout_width="107dp"
-        android:layout_height="36dp"
+        android:layout_height="48dp"
         android:layout_marginTop="56dp"
         android:layout_marginBottom="59dp"
         android:background="@drawable/edit_box_edits"
@@ -113,7 +113,7 @@
     <Spinner
         android:id="@+id/spnGender1"
         android:layout_width="176dp"
-        android:layout_height="36dp"
+        android:layout_height="48dp"
         android:layout_marginStart="4dp"
         android:layout_marginBottom="268dp"
         android:background="@drawable/edit_box_edits"

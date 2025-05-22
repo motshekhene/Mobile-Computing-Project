@@ -15,8 +15,8 @@ import java.util.ArrayList;
 public class Restaurants extends AppCompatActivity {
 
     private RecyclerView recyclerView;
-    private RestaurantAdapter adapter;
-    private ArrayList<Restaurant> restaurantList;
+    public RestaurantAdapter adapter;
+    public ArrayList<Restaurant> restaurantList;
     private EditText searchBar;
     private TextView emptyTextView; // 👈 Added for "Restaurant not found"
 
