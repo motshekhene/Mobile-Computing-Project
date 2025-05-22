@@ -33,6 +33,10 @@ public class AddOrdersStaff extends AppCompatActivity {
     private EditText edtCustomerName, edtCustomerID, edtOrderType, edtStaffName;
     private Button btnAddOrder, btnViewOrders;
 
+    private TextView orderTimeTextView;
+    private Handler timeHandler;
+    private Runnable timeUpdater;
+
     @SuppressLint("MissingInflatedId")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -46,26 +50,34 @@ public class AddOrdersStaff extends AppCompatActivity {
             return insets;
         });
 
-        // Button to open orders list activity
+        // Find views
+        orderTimeTextView = findViewById(R.id.textViewOrderTime);
+        edtCustomerName = findViewById(R.id.edtCustomerName);
+        edtCustomerID = findViewById(R.id.edtCustomerID);
+        edtOrderType = findViewById(R.id.edtOrderType);
+
+        btnAddOrder = findViewById(R.id.btnAddOrder);
         btnViewOrders = findViewById(R.id.btnViewOrders);
+
+        // Live time updater
+        timeHandler = new Handler(Looper.getMainLooper());
+        timeUpdater = new Runnable() {
+            @Override
+            public void run() {
+                String currentTime = new SimpleDateFormat("dd-MM-yyyy HH:mm:ss", Locale.getDefault()).format(new Date());
+                orderTimeTextView.setText("Order Time: " + currentTime);
+                timeHandler.postDelayed(this, 1000);
+            }
+        };
+        timeHandler.post(timeUpdater);
+
+        // Button: View orders
         btnViewOrders.setOnClickListener(view -> {
             Intent i = new Intent(AddOrdersStaff.this, OrdersListActivity.class);
             startActivity(i);
         });
 
-        // Set current date and time in the TextView
-        TextView orderTimeTextView = findViewById(R.id.textViewOrderTime);
-        @SuppressLint("SimpleDateFormat") SimpleDateFormat sdf = new SimpleDateFormat("dd-MM-yyyy HH:mm:ss", Locale.getDefault());
-        String currentDateTime = sdf.format(new Date());
-        orderTimeTextView.setText("Order Time: " + currentDateTime);
-
-        // Find input views
-        edtCustomerName = findViewById(R.id.edtCustomerName);
-        edtCustomerID = findViewById(R.id.edtCustomerID);
-        edtOrderType = findViewById(R.id.edtOrderType);
-        btnAddOrder = findViewById(R.id.btnAddOrder);
-
-        // Add button click listener
+        // Button: Add order
         btnAddOrder.setOnClickListener(v -> {
             String customerName = edtCustomerName.getText().toString().trim();
             String customerID = edtCustomerID.getText().toString().trim();
@@ -77,13 +89,14 @@ public class AddOrdersStaff extends AppCompatActivity {
             } else {
                 String orderTime = new SimpleDateFormat("dd-MM-yyyy HH:mm:ss", Locale.getDefault()).format(new Date());
 
-                Order newOrder = new Order(customerName, customerID, orderType, staffName, orderTime);
+                Order newOrder = new Order(customerName, customerID, orderType, orderTime);
 
-                // Add order to shared storage
+                // Add to shared storage
                 OrderStorage.addOrder(newOrder);
 
                 Toast.makeText(AddOrdersStaff.this, "Order added successfully!", Toast.LENGTH_SHORT).show();
 
+                // Clear fields
                 edtCustomerName.setText("");
                 edtCustomerID.setText("");
                 edtOrderType.setText("");
@@ -91,7 +104,7 @@ public class AddOrdersStaff extends AppCompatActivity {
             }
         });
 
-        // Initialize image slider
+        // Image slider setup
         imageSlider = findViewById(R.id.imageSlider);
         imageList = Arrays.asList(
                 R.drawable.debonairs,
@@ -121,11 +134,13 @@ public class AddOrdersStaff extends AppCompatActivity {
     protected void onPause() {
         super.onPause();
         sliderHandler.removeCallbacks(sliderRunnable);
+        timeHandler.removeCallbacksAndMessages(null); // Stop live time updates
     }
 
     @Override
     protected void onResume() {
         super.onResume();
         sliderHandler.postDelayed(sliderRunnable, 3000);
+        timeHandler.post(timeUpdater); // Resume live time updates
     }
 }

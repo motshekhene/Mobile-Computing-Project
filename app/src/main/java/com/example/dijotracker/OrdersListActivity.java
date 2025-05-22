@@ -37,7 +37,6 @@ public class OrdersListActivity extends AppCompatActivity implements OrderAdapte
         intent.putExtra("orderCustomerName", order.getCustomerName());
         intent.putExtra("orderCustomerID", order.getCustomerID());
         intent.putExtra("orderType", order.getOrderType());
-        intent.putExtra("orderStaffName", order.getStaffName());
         intent.putExtra("orderTime", order.getOrderTime());
         // Pass status later if added
 
