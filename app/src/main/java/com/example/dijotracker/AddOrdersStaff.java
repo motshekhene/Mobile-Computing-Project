@@ -5,6 +5,8 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.text.SpannableString;
+import android.text.style.StyleSpan;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
@@ -30,7 +32,7 @@ public class AddOrdersStaff extends AppCompatActivity {
     private Runnable sliderRunnable;
     private List<Integer> imageList;
 
-    private EditText edtCustomerName, edtCustomerID, edtOrderType, edtStaffName;
+    private EditText edtCustomerName, edtCustomerID, edtOrderType;
     private Button btnAddOrder, btnViewOrders;
 
     private TextView orderTimeTextView;
@@ -77,30 +79,46 @@ public class AddOrdersStaff extends AppCompatActivity {
             startActivity(i);
         });
 
-        // Button: Add order
+        // Button: Add order with confirmation dialog (message in bold)
         btnAddOrder.setOnClickListener(v -> {
             String customerName = edtCustomerName.getText().toString().trim();
             String customerID = edtCustomerID.getText().toString().trim();
             String orderType = edtOrderType.getText().toString().trim();
-            String staffName = edtStaffName.getText().toString().trim();
 
-            if (customerName.isEmpty() || customerID.isEmpty() || orderType.isEmpty() || staffName.isEmpty()) {
+            if (customerName.isEmpty() || customerID.isEmpty() || orderType.isEmpty()) {
                 Toast.makeText(AddOrdersStaff.this, "Please fill in all fields", Toast.LENGTH_SHORT).show();
             } else {
                 String orderTime = new SimpleDateFormat("dd-MM-yyyy HH:mm:ss", Locale.getDefault()).format(new Date());
 
-                Order newOrder = new Order(customerName, customerID, orderType, orderTime);
+                String message = "Customer Name: " + customerName +
+                        "\nCustomer ID: " + customerID +
+                        "\nOrder Type: " + orderType +
+                        "\nOrder Time: " + orderTime;
 
-                // Add to shared storage
-                OrderStorage.addOrder(newOrder);
+                // Bold the entire dialog message
+                SpannableString spannableMessage = new SpannableString(message);
+                spannableMessage.setSpan(
+                        new StyleSpan(android.graphics.Typeface.BOLD),
+                        0,
+                        message.length(),
+                        0
+                );
 
-                Toast.makeText(AddOrdersStaff.this, "Order added successfully!", Toast.LENGTH_SHORT).show();
+                new android.app.AlertDialog.Builder(AddOrdersStaff.this)
+                        .setTitle("Confirm Order")
+                        .setMessage(spannableMessage)
+                        .setPositiveButton("Confirm", (dialog, which) -> {
+                            Order newOrder = new Order(customerName, customerID, orderType, orderTime);
+                            OrderStorage.addOrder(newOrder);
 
-                // Clear fields
-                edtCustomerName.setText("");
-                edtCustomerID.setText("");
-                edtOrderType.setText("");
-                edtStaffName.setText("");
+                            Toast.makeText(AddOrdersStaff.this, "Order added successfully!", Toast.LENGTH_SHORT).show();
+
+                            edtCustomerName.setText("");
+                            edtCustomerID.setText("");
+                            edtOrderType.setText("");
+                        })
+                        .setNegativeButton("Cancel", null)
+                        .show();
             }
         });
 

@@ -11,113 +11,120 @@
         android:id="@+id/CaptionSU"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="41dp"
-        android:layout_marginTop="32dp"
+        android:layout_marginStart="28dp"
+        android:layout_marginTop="91dp"
+        android:layout_marginBottom="13dp"
         android:text="Sign Up"
         android:textStyle="bold"
+        app:layout_constraintBottom_toTopOf="@+id/imageView4"
         app:layout_constraintStart_toStartOf="@+id/imageView4"
         app:layout_constraintTop_toTopOf="parent" />
 
     <ImageView
         android:id="@+id/imageView4"
         android:layout_width="131dp"
-        android:layout_height="141dp"
-        android:layout_marginTop="19dp"
-        android:src="@drawable/profile"
+        android:layout_height="0dp"
+        android:layout_marginBottom="381dp"
+        android:src="@drawable/avatar"
+        app:layout_constraintBottom_toTopOf="@+id/btnContinue"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/btnBack2" />
+        app:layout_constraintTop_toBottomOf="@+id/CaptionSU" />
 
     <EditText
         android:id="@+id/edtFName"
         android:layout_width="0dp"
-        android:layout_height="48dp"
+        android:layout_height="0dp"
         android:layout_marginStart="52dp"
-        android:layout_marginTop="18dp"
         android:layout_marginEnd="52dp"
-        android:layout_marginBottom="22dp"
+        android:layout_marginBottom="13dp"
         android:background="@drawable/edit_box_edits"
         android:hint=" First Name(s)"
         app:layout_constraintBottom_toTopOf="@+id/edtSurname"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/imageView4" />
+        app:layout_constraintTop_toBottomOf="@+id/btnBack2" />
 
     <EditText
         android:id="@+id/edtSurname"
         android:layout_width="0dp"
-        android:layout_height="48dp"
+        android:layout_height="0dp"
         android:layout_marginStart="52dp"
-        android:layout_marginTop="76dp"
         android:layout_marginEnd="52dp"
+        android:layout_marginBottom="15dp"
         android:background="@drawable/edit_box_edits"
         android:hint=" Surname"
         android:inputType="text"
+        app:layout_constraintBottom_toTopOf="@+id/edtPhone"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/imageView4" />
+        app:layout_constraintTop_toBottomOf="@+id/edtFName" />
 
     <EditText
         android:id="@+id/edtPhone"
         android:layout_width="0dp"
-        android:layout_height="48dp"
+        android:layout_height="0dp"
         android:layout_marginStart="52dp"
-        android:layout_marginTop="65dp"
         android:layout_marginEnd="52dp"
-        android:layout_marginBottom="61dp"
+        android:layout_marginBottom="15dp"
         android:background="@drawable/edit_box_edits"
         android:hint=" Phone Number"
         android:inputType="phone"
-        app:layout_constraintBottom_toBottomOf="@+id/spnGender1"
+        app:layout_constraintBottom_toTopOf="@+id/spnGender1"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/edtSurname" />
+        app:layout_constraintTop_toBottomOf="@+id/edtSurname" />
+
+    <Spinner
+        android:id="@+id/spnGender1"
+        android:layout_width="176dp"
+        android:layout_height="0dp"
+        android:layout_marginBottom="20dp"
+        android:background="@drawable/edit_box_edits"
+        app:layout_constraintBottom_toTopOf="@+id/edtAge"
+        app:layout_constraintStart_toStartOf="@+id/edtPhone"
+        app:layout_constraintTop_toBottomOf="@+id/edtPhone" />
 
     <EditText
         android:id="@+id/edtAge"
-        android:layout_width="107dp"
-        android:layout_height="48dp"
-        android:layout_marginTop="56dp"
-        android:layout_marginBottom="59dp"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginBottom="125dp"
         android:background="@drawable/edit_box_edits"
         android:hint=" Age"
         android:inputType="number"
-        app:layout_constraintBottom_toTopOf="@+id/btnContinue"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/CaptionSU"
         app:layout_constraintStart_toStartOf="@+id/spnGender1"
-        app:layout_constraintTop_toTopOf="@+id/spnGender1" />
+        app:layout_constraintTop_toBottomOf="@+id/spnGender1" />
 
     <Button
         android:id="@+id/btnContinue"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="105dp"
+        android:layout_marginStart="122dp"
+        android:layout_marginBottom="38dp"
         android:backgroundTint="@color/design_default_color_secondary"
         android:text="Continue"
         app:icon="@drawable/baseline_arrow_forward_ios_24"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/imageView4" />
 
     <Button
         android:id="@+id/btnBack2"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="6dp"
-        android:layout_marginTop="16dp"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="3dp"
+        android:layout_marginTop="34dp"
+        android:layout_marginEnd="9dp"
+        android:layout_marginBottom="232dp"
         android:backgroundTint="@color/design_default_color_secondary"
         android:text="Back"
         app:icon="@drawable/baseline_arrow_circle_left_24"
+        app:layout_constraintBottom_toTopOf="@+id/edtFName"
+        app:layout_constraintEnd_toStartOf="@+id/imageView4"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
-
-    <Spinner
-        android:id="@+id/spnGender1"
-        android:layout_width="176dp"
-        android:layout_height="48dp"
-        android:layout_marginStart="4dp"
-        android:layout_marginBottom="268dp"
-        android:background="@drawable/edit_box_edits"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="@+id/edtPhone" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

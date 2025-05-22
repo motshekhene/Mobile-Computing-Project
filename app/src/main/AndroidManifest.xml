@@ -25,6 +25,7 @@
         <activity android:name=".OrdersListActivity" android:exported="true"/>
         <activity android:name=".OrderStatusActivity" android:exported="true"/>
          <activity android:name=".LogInPage" android:exported="false" />
+        <activity android:name=".FirstStaffPage" android:exported="true"/>
 
         <activity android:name=".PasswordCreation" android:exported="true" />
         <activity android:name=".Order" android:exported="true" />

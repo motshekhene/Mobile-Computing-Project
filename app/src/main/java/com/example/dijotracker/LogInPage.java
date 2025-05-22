@@ -94,7 +94,7 @@ public class LogInPage extends AppCompatActivity {
                             if (role.equals("Customer")) {
                                 startActivity(new Intent(LogInPage.this, FirstCustomerPage.class));
                             } else {
-                                startActivity(new Intent(LogInPage.this, AddOrdersStaff.class));
+                                startActivity(new Intent(LogInPage.this, FirstStaffPage.class));
                             }
                         } else {
                             Toast.makeText(LogInPage.this, response, Toast.LENGTH_SHORT).show();
