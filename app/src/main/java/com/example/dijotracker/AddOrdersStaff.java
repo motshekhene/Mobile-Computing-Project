@@ -63,7 +63,6 @@ public class AddOrdersStaff extends AppCompatActivity {
         edtCustomerName = findViewById(R.id.edtCustomerName);
         edtCustomerID = findViewById(R.id.edtCustomerID);
         edtOrderType = findViewById(R.id.edtOrderType);
-        edtStaffName = findViewById(R.id.edtStaffName);
         btnAddOrder = findViewById(R.id.btnAddOrder);
 
         // Add button click listener
