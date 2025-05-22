@@ -15,12 +15,12 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.OrderViewHol
     private List<Order> orderList;
     private OnOrderClickListener listener;
 
-    // Interface for click callbacks
+
     public interface OnOrderClickListener {
         void onOrderClick(Order order);
     }
 
-    // Constructor with listener parameter
+
     public OrderAdapter(List<Order> orderList, OnOrderClickListener listener) {
         this.orderList = orderList;
         this.listener = listener;
@@ -39,7 +39,7 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.OrderViewHol
         Order currentOrder = orderList.get(position);
         holder.customerNameTextView.setText(currentOrder.getCustomerName());
 
-        String details = "Staff: " + currentOrder.getStaffName() + " | Type: " + currentOrder.getOrderType();
+        String details = "Staff: "  + " | Type: " + currentOrder.getOrderType();
         holder.orderDetailsTextView.setText(details);
 
         holder.orderTimeTextView.setText(currentOrder.getOrderTime());

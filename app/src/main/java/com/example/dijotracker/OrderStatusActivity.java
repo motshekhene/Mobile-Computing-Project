@@ -35,11 +35,10 @@ public class OrderStatusActivity extends AppCompatActivity {
         String customerName = getIntent().getStringExtra("orderCustomerName");
         String customerID = getIntent().getStringExtra("orderCustomerID");
         String orderType = getIntent().getStringExtra("orderType");
-        String staffName = getIntent().getStringExtra("orderStaffName");
         String orderTime = getIntent().getStringExtra("orderTime");
 
         // Find the actual order in OrderStorage
-        order = findOrder(customerName, customerID, orderType, staffName, orderTime);
+        order = findOrder(customerName, customerID, orderType, orderTime);
 
         if (order == null) {
             Toast.makeText(this, "Order not found!", Toast.LENGTH_SHORT).show();
@@ -115,12 +114,11 @@ public class OrderStatusActivity extends AppCompatActivity {
     }
 
     // Helper to find the order in shared storage matching all key info
-    private Order findOrder(String customerName, String customerID, String orderType, String staffName, String orderTime) {
+    private Order findOrder(String customerName, String customerID, String orderType, String orderTime) {
         for (Order o : OrderStorage.getOrders()) {
             if (o.getCustomerName().equals(customerName) &&
                     o.getCustomerID().equals(customerID) &&
                     o.getOrderType().equals(orderType) &&
-                    o.getStaffName().equals(staffName) &&
                     o.getOrderTime().equals(orderTime)) {
                 return o;
             }

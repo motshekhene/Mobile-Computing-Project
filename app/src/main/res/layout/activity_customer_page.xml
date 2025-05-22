@@ -35,7 +35,7 @@
         android:layout_marginTop="16dp"/>
 
     <Button
-        android:id="@+id/btnViewAccount"
+        android:id="@+id/btnView3"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="120dp"
@@ -58,7 +58,7 @@
         android:textColor="#FFFFFF"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/btnViewAccount" />
+        app:layout_constraintTop_toBottomOf="@id/btnView3" />
 
     <Button
         android:id="@+id/btnRes3"

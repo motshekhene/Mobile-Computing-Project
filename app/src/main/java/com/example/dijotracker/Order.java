@@ -4,15 +4,13 @@ public class Order {
     private String customerName;
     private String customerID;
     private String orderType;
-    private String staffName;
     private String orderTime;
     private String status;  // NEW: status field
 
-    public Order(String customerName, String customerID, String orderType, String staffName, String orderTime) {
+    public Order(String customerName, String customerID, String orderType,String orderTime) {
         this.customerName = customerName;
         this.customerID = customerID;
         this.orderType = orderType;
-        this.staffName = staffName;
         this.orderTime = orderTime;
         this.status = "Pending"; // Default status when order is created
     }
@@ -30,9 +28,6 @@ public class Order {
         return orderType;
     }
 
-    public String getStaffName() {
-        return staffName;
-    }
 
     public String getOrderTime() {
         return orderTime;
@@ -55,9 +50,6 @@ public class Order {
         this.orderType = orderType;
     }
 
-    public void setStaffName(String staffName) {
-        this.staffName = staffName;
-    }
 
     public void setOrderTime(String orderTime) {
         this.orderTime = orderTime;
