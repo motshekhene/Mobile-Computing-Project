@@ -1,9 +1,9 @@
 package com.example.dijotracker;
 
 import android.os.Bundle;
+import android.util.Log;
 import android.widget.TextView;
 import android.widget.Toast;
-
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.android.volley.Request;
@@ -20,13 +20,14 @@ import java.util.Map;
 public class customer_profile extends AppCompatActivity {
 
     private TextView customerId, customerName, customerLastName, customerAge, customerGender, customerPhone, customerEmail;
-    private int customerIdValue;
+    private String customerIdValue;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_customer_profile);
 
+        // Initialize views
         customerId = findViewById(R.id.customerId);
         customerName = findViewById(R.id.customerName);
         customerLastName = findViewById(R.id.customerLastName);
@@ -35,47 +36,56 @@ public class customer_profile extends AppCompatActivity {
         customerPhone = findViewById(R.id.customerPhone);
         customerEmail = findViewById(R.id.customerEmail);
 
-        // Get Cus_Id from intent
-        customerIdValue = getIntent().getIntExtra("Cus_Id", -1);
-        if (customerIdValue == -1) {
-            Toast.makeText(this, "Customer ID missing", Toast.LENGTH_SHORT).show();
+        // Assign intent extra to the class field (important fix)
+        customerIdValue = getIntent().getStringExtra("Cus_Id");
+
+        Log.d("CustomerProfile", "Received Cus_Id: " + customerIdValue);
+
+        if (customerIdValue == null || customerIdValue.isEmpty()) {
+            Toast.makeText(this, "Customer ID is missing", Toast.LENGTH_SHORT).show();
             return;
         }
 
-        // Fetch profile from server
+        // Fetch profile info from server
         fetchCustomerProfile(customerIdValue);
     }
 
-    private void fetchCustomerProfile(int cusId) {
+    private void fetchCustomerProfile(String cusId) {
         String url = "https://lamp.ms.wits.ac.za/home/s2840850/cus_profile.php";
 
         StringRequest request = new StringRequest(Request.Method.POST, url,
                 response -> {
+                    Log.d("Server Response", response);
                     try {
-                        JSONObject jsonResponse = new JSONObject(response);
-                        if (jsonResponse.has("error")) {
-                            Toast.makeText(customer_profile.this, jsonResponse.getString("error"), Toast.LENGTH_SHORT).show();
+                        JSONObject json = new JSONObject(response);
+
+                        if (json.has("error")) {
+                            Toast.makeText(customer_profile.this, json.getString("error"), Toast.LENGTH_SHORT).show();
                         } else {
-                            // Update UI with data from server
-                            customerId.setText(String.valueOf(jsonResponse.getInt("Cus_Id")));
-                            customerName.setText(jsonResponse.getString("Cus_Fname"));
-                            customerLastName.setText(jsonResponse.getString("Cus_Lname"));
-                            customerAge.setText(String.valueOf(jsonResponse.getInt("Cus_Age")));
-                            customerGender.setText(jsonResponse.getString("Cus_Gender"));
-                            customerPhone.setText(jsonResponse.getString("Cus_Phone"));
-                            customerEmail.setText(jsonResponse.getString("Cus_Email"));
+                            // Populate TextViews with JSON data
+                            customerId.setText(json.optString("Cus_Id", "N/A"));
+                            customerName.setText(json.optString("Cus_Fname", "N/A"));
+                            customerLastName.setText(json.optString("Cus_Lname", "N/A"));
+                            customerAge.setText(json.optString("Cus_Age", "Unknown"));
+                            customerGender.setText(json.optString("Cus_Gender", "Unknown"));
+                            customerPhone.setText(json.optString("Cus_Phone", "No phone"));
+                            customerEmail.setText(json.optString("Cus_Email", "No email"));
                         }
                     } catch (JSONException e) {
-                        e.printStackTrace();
+                        Log.e("JSON Error", "Parsing error: " + e.getMessage());
                         Toast.makeText(customer_profile.this, "Parsing error", Toast.LENGTH_SHORT).show();
                     }
                 },
-                error -> Toast.makeText(customer_profile.this, "Request error: " + error.getMessage(), Toast.LENGTH_SHORT).show()
+                error -> {
+                    Log.e("Volley Error", "Error: " + error.getMessage());
+                    Toast.makeText(customer_profile.this, "Request failed: " + error.getMessage(), Toast.LENGTH_SHORT).show();
+                }
         ) {
             @Override
             protected Map<String, String> getParams() {
+                // Send the Cus_Id as a POST parameter
                 Map<String, String> params = new HashMap<>();
-                params.put("Cus_Id", String.valueOf(cusId));  // pass customer ID
+                params.put("Cus_Id", customerIdValue);
                 return params;
             }
         };

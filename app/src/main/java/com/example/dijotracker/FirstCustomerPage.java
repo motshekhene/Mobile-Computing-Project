@@ -14,6 +14,8 @@ import androidx.core.view.WindowInsetsCompat;
 
 public class FirstCustomerPage extends AppCompatActivity {
 
+    private String cusId;  // Store customer ID
+
     @SuppressLint("MissingInflatedId")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -21,6 +23,8 @@ public class FirstCustomerPage extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_customer_page);
 
+        // Get Cus_Id passed from LogInPage
+        String cusId = getIntent().getStringExtra("Cus_Id");
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
@@ -28,17 +32,17 @@ public class FirstCustomerPage extends AppCompatActivity {
             return insets;
         });
 
-        Button btnRes3=(Button) findViewById(R.id.btnRes3);
+        Button btnRes3 = findViewById(R.id.btnRes3);
         btnRes3.setOnClickListener(view -> {
             Intent i = new Intent(FirstCustomerPage.this, Restaurants.class);
             startActivity(i);
         });
-        Button btnView=(Button) findViewById(R.id.btnViewAccount);
+
+        Button btnView = findViewById(R.id.btnViewAccount);
         btnView.setOnClickListener(view -> {
             Intent i = new Intent(FirstCustomerPage.this, customer_profile.class);
+            i.putExtra("Cus_Id", cusId);
             startActivity(i);
         });
-
-
     }
 }
