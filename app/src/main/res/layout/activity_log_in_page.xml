@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
@@ -16,62 +15,62 @@
         android:layout_height="0dp"
         android:scaleType="fitXY"
         android:src="@drawable/untitled_design"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHeight_percent="0.25" />
+        app:layout_constraintHeight_percent="0.25"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
     <!-- "Welcome" Text -->
     <TextView
         android:id="@+id/textView2"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:gravity="center"
         android:text="Welcome"
         android:textColor="@color/design_default_color_secondary"
         android:textSize="36sp"
         android:textStyle="bold"
-        android:gravity="center"
-        app:layout_constraintTop_toBottomOf="@id/imageView2"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintTop_toBottomOf="@id/imageView2" />
 
     <!-- Caption -->
     <TextView
         android:id="@+id/Caption"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:gravity="center"
         android:text="Log-in"
         android:textColor="@color/design_default_color_secondary"
         android:textSize="20sp"
-        android:gravity="center"
-        app:layout_constraintTop_toBottomOf="@id/textView2"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintTop_toBottomOf="@id/textView2" />
 
     <!-- "Select role" label -->
     <TextView
         android:id="@+id/txtSelectRole"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:paddingStart="16dp"
         android:text="Select role:"
         android:textColor="@color/design_default_color_secondary"
         android:textSize="16sp"
-        app:layout_constraintTop_toBottomOf="@id/Caption"
-        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="16dp"
-        android:paddingStart="16dp" />
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/Caption" />
 
     <!-- RadioGroup -->
     <RadioGroup
         android:id="@+id/userTypeRadioGroup"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
         android:orientation="horizontal"
-        app:layout_constraintTop_toBottomOf="@id/txtSelectRole"
-        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginHorizontal="16dp">
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/txtSelectRole">
 
         <RadioButton
             android:id="@+id/radioCustomer"
@@ -92,62 +91,66 @@
         android:id="@+id/edtEmail"
         android:layout_width="0dp"
         android:layout_height="50dp"
-        android:hint="Email"
-        android:inputType="textEmailAddress"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginTop="16dp"
         android:background="@drawable/edit_box_edits"
         android:drawableStart="@drawable/baseline_attach_email_24"
         android:drawablePadding="12dp"
         android:drawableTint="#4CAF50"
+        android:hint="Email"
+        android:inputType="textEmailAddress"
         android:paddingStart="10dp"
-        app:layout_constraintTop_toBottomOf="@id/userTypeRadioGroup"
-        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="16dp"
-        android:layout_marginHorizontal="16dp" />
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/userTypeRadioGroup" />
 
     <!-- Password input -->
     <EditText
         android:id="@+id/edtPassword"
         android:layout_width="0dp"
         android:layout_height="50dp"
-        android:hint="Password"
-        android:inputType="textPassword"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginTop="12dp"
         android:background="@drawable/edit_box_edits"
         android:drawableStart="@drawable/lock"
         android:drawablePadding="12dp"
         android:drawableTint="#4CAF50"
+        android:hint="Password"
+        android:inputType="textPassword"
         android:padding="10dp"
-        app:layout_constraintTop_toBottomOf="@id/edtEmail"
-        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="12dp"
-        android:layout_marginHorizontal="16dp" />
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/edtEmail" />
 
     <!-- Sign up prompt -->
+
+    <!-- Continue button -->
+
     <TextView
         android:id="@+id/txtSignUp1"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Don't have an account? Sign Up."
+        android:layout_marginTop="12dp"
+        android:text="Sign Up?"
+        android:textColor="@android:color/holo_blue_light"
         android:textStyle="bold"
-        app:layout_constraintTop_toBottomOf="@id/edtPassword"
-        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="12dp" />
+        app:layout_constraintHorizontal_bias="0.574"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/edtPassword" />
 
-    <!-- Continue button -->
     <Button
         android:id="@+id/btnContinue1"
         android:layout_width="0dp"
         android:layout_height="48dp"
-        android:text="Continue"
-        android:backgroundTint="#673AB7"
-        android:textColor="#FFFFFF"
-        app:layout_constraintTop_toBottomOf="@id/txtSignUp1"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginHorizontal="32dp"
         android:layout_marginTop="16dp"
-        android:layout_marginHorizontal="32dp" />
+        android:backgroundTint="#673AB7"
+        android:text="Continue"
+        android:textColor="#FFFFFF"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/txtSignUp1" />
 
     <!-- Bottom image -->
     <ImageView
@@ -156,9 +159,22 @@
         android:layout_height="0dp"
         android:scaleType="fitXY"
         android:src="@drawable/bottombg"
-        app:layout_constraintTop_toBottomOf="@id/btnContinue1"
         app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintTop_toBottomOf="@id/btnContinue1" />
+
+    <TextView
+        android:id="@+id/textView3"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="8dp"
+        android:text="Don't have an account?"
+        android:textStyle="bold"
+        app:layout_constraintBaseline_toBaselineOf="@+id/txtSignUp1"
+        app:layout_constraintEnd_toStartOf="@id/txtSignUp1"
+        app:layout_constraintHorizontal_bias="1.0"
+        app:layout_constraintStart_toStartOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

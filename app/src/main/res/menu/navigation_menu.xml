@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/home"
+        android:title="Home"
+        android:icon="@drawable/home" />
+    <item
+        android:id="@+id/restaurants"
+        android:title="Restuarants"
+        android:icon="@drawable/restaurant_icon" />
+
+    <item
+        android:id="@+id/nav_order_history"
+        android:title="Order History"
+        android:icon="@drawable/history" />
+    <item
+        android:id="@+id/nav_help_support"
+        android:title="Help / Support"
+        android:icon="@drawable/help" />
+    <item
+        android:id="@+id/nav_about_us"
+        android:title="About Us"
+        android:icon="@drawable/about_us" />
+
+</menu>

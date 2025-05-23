@@ -33,11 +33,7 @@ public class FirstCustomerPage extends AppCompatActivity {
             Intent i = new Intent(FirstCustomerPage.this, Restaurants.class);
             startActivity(i);
         });
-        Button btnViewAccount1=(Button) findViewById(R.id.btnViewAccount);
-        btnViewAccount1.setOnClickListener(view -> {
-            Intent i = new Intent(FirstCustomerPage.this, customer_profile.class);
-            startActivity(i);
-        });
+
 
     }
 }
