@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="24dp"
+    android:background="@color/white">
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Help And Support"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:textColor="@color/black"
+            android:layout_marginBottom="16dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Welcome to Tracka Bite's Help And Support page. Below you'll find information to help you use the app effectively."
+            android:textSize="16sp"
+            android:textColor="@color/black"
+            android:layout_marginBottom="24dp" />
+
+        <!-- Section: Staff Help -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="For Staff:"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="8dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="• Add new orders with the customer's name, your staff name, and time of order.\n• Update order statuses to 'Pending', 'Ready', or 'Collected'.\n• View the average ratings received for your fulfilled orders.\n• Make sure all orders are updated in real-time to keep customers informed."
+            android:textSize="16sp"
+            android:layout_marginBottom="24dp" />
+
+        <!-- Section: Customer Help -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="For Customers:"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="8dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="• Log in to view your active and past orders.\n• Check the current status of your order: Pending, Ready, or Collected.\n• See which restaurant is handling your order.\n• Rate the service received on each order with a thumbs up or thumbs down.\n• View average ratings for each takeaway."
+            android:textSize="16sp"
+            android:layout_marginBottom="24dp" />
+
+        <!-- Section: Technical Support -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Technical Support:"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="8dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="If you experience crashes, bugs, or any issues using the app, please reach out to our support team:\n\n📧 Email: support@trackabite\n📞 Phone: +27 79 559 1099\n⏰ Hours: Monday to Sunday, 8am – 5pm"
+            android:textSize="16sp"
+            android:layout_marginBottom="24dp" />
+
+        <!-- Footer -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Thank you for using Tracka Bite. We are committed to improving your ordering experience!"
+            android:textSize="16sp"
+            android:textStyle="italic"
+            android:layout_marginTop="16dp"
+            android:layout_gravity="center_horizontal" />
+
+    </LinearLayout>
+</ScrollView>

@@ -1,6 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -18,12 +19,14 @@
             android:value="ca-app-pub-3940256099942544~3347511713" />
 
         <!-- ✅ Activities -->
-        <activity android:name=".CustomerPage" android:exported="true" />
+        <activity android:name=".ProfilePage" android:exported="true" />
         <activity android:name=".SignUp" android:exported="false" />
         <activity android:name=".Restaurants" android:exported="true"/>
         <activity android:name=".FirstCustomerPage" android:exported="true"/>
         <activity android:name=".OrdersListActivity" android:exported="true"/>
         <activity android:name=".OrderStatusActivity" android:exported="true"/>
+        <activity android:name=".AboutPage" android:exported="true"/>
+        <activity android:name=".HelpPage" android:exported="true"/>
          <activity android:name=".LogInPage" android:exported="false" />
         <activity android:name=".FirstStaffPage" android:exported="true"/>
 

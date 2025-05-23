@@ -1,36 +1,75 @@
 package com.example.dijotracker;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.view.MenuItem;
 import android.widget.EditText;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
+import androidx.core.view.GravityCompat;
+import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+
+import com.google.android.material.navigation.NavigationView;
 
 import java.util.ArrayList;
 
 public class Restaurants extends AppCompatActivity {
 
+    private DrawerLayout drawerLayout;
+    private ActionBarDrawerToggle toggle;
     private RecyclerView recyclerView;
     public RestaurantAdapter adapter;
     public ArrayList<Restaurant> restaurantList;
     private EditText searchBar;
-    private TextView emptyTextView; // 👈 Added for "Restaurant not found"
+    private TextView emptyTextView;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_restaurants);
 
+        // Toolbar and drawer setup
+        drawerLayout = findViewById(R.id.restaurant_drawer);
+        NavigationView navView = findViewById(R.id.nav_view_restaurants);
+        Toolbar toolbar = findViewById(R.id.restaurant_toolbar);
+        setSupportActionBar(toolbar);
+
+        toggle = new ActionBarDrawerToggle(this, drawerLayout, toolbar,
+                R.string.navigation_drawer_open, R.string.navigation_drawer_close);
+        drawerLayout.addDrawerListener(toggle);
+        toggle.syncState();
+
+        navView.setNavigationItemSelectedListener(item -> {
+            int id = item.getItemId();
+
+            if (id == R.id.nav_about_us) {
+                startActivity(new Intent(Restaurants.this, AboutPage.class));
+            } else if (id == R.id.restaurants) {
+                drawerLayout.closeDrawer(GravityCompat.START);
+            } else if (id == R.id.nav_help_support) {
+                startActivity(new Intent(Restaurants.this, HelpPage.class));
+            } else if (id == R.id.home) {
+                startActivity(new Intent(Restaurants.this, Welcome.class));
+            }
+
+            drawerLayout.closeDrawer(GravityCompat.START);
+            return true;
+        });
+
         // Initialize views
         recyclerView = findViewById(R.id.restaurantRecyclerView);
         searchBar = findViewById(R.id.searchBar);
-        emptyTextView = findViewById(R.id.emptyTextView); // 👈 Connect the TextView
+        emptyTextView = findViewById(R.id.emptyTextView);
 
-        // Create a list of restaurants
+        // Restaurant list
         restaurantList = new ArrayList<>();
         restaurantList.add(new Restaurant("Kotalicious", "Bite into Bliss!", 5, R.drawable.kotalicious));
         restaurantList.add(new Restaurant("KFC", "It’s finger licking good", 4, R.drawable.kfc));
@@ -40,32 +79,29 @@ public class Restaurants extends AppCompatActivity {
         restaurantList.add(new Restaurant("Yamampela Fast Food", "Laugh Your Way to Deliciousness!", 5, R.drawable.yamampela1));
         restaurantList.add(new Restaurant("Chicken Licken", "Chicken Licken - We're on fire!", 5, R.drawable.chickenlicken));
 
-        // Initialize adapter
-        adapter = new RestaurantAdapter(restaurantList);
-
         // Set up RecyclerView
+        adapter = new RestaurantAdapter(restaurantList);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
         recyclerView.setAdapter(adapter);
 
-        // Add search functionality 🔍 with result check
+        // Search functionality
         searchBar.addTextChangedListener(new TextWatcher() {
-            @Override
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
-
-            @Override
-            public void onTextChanged(CharSequence s, int start, int before, int count) {
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
                 adapter.getFilter().filter(s, filteredCount -> {
-                    // Show or hide the "not found" message
-                    if (filteredCount == 0) {
-                        emptyTextView.setVisibility(TextView.VISIBLE);
-                    } else {
-                        emptyTextView.setVisibility(TextView.GONE);
-                    }
+                    emptyTextView.setVisibility(filteredCount == 0 ? TextView.VISIBLE : TextView.GONE);
                 });
             }
-
-            @Override
-            public void afterTextChanged(Editable s) {}
+            @Override public void afterTextChanged(Editable s) {}
         });
+    }
+
+    @Override
+    public void onBackPressed() {
+        if (drawerLayout.isDrawerOpen(GravityCompat.START)) {
+            drawerLayout.closeDrawer(GravityCompat.START);
+        } else {
+            super.onBackPressed();
+        }
     }
 }
