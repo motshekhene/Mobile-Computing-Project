@@ -2,31 +2,31 @@ package com.example.dijotracker;
 
 import android.os.Bundle;
 import android.widget.TextView;
+import android.widget.Toast;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
+
+import com.android.volley.Request;
+import com.android.volley.RequestQueue;
+import com.android.volley.toolbox.StringRequest;
+import com.android.volley.toolbox.Volley;
+
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.util.HashMap;
+import java.util.Map;
 
 public class customer_profile extends AppCompatActivity {
 
-    // Declare TextView variables
     private TextView customerId, customerName, customerLastName, customerAge, customerGender, customerPhone, customerEmail;
+    private int customerIdValue;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_customer_profile);
 
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.customerInfoLayout), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
-
-        // Initialize TextViews
         customerId = findViewById(R.id.customerId);
         customerName = findViewById(R.id.customerName);
         customerLastName = findViewById(R.id.customerLastName);
@@ -35,14 +35,52 @@ public class customer_profile extends AppCompatActivity {
         customerPhone = findViewById(R.id.customerPhone);
         customerEmail = findViewById(R.id.customerEmail);
 
-        // Example: Set text from intent or API response
-        // You can replace these with actual values from database or intent extras
-        customerId.setText("101");
-        customerName.setText("John");
-        customerLastName.setText("Doe");
-        customerAge.setText("30");
-        customerGender.setText("Male");
-        customerPhone.setText("1234567890");
-        customerEmail.setText("john@example.com");
+        // Get Cus_Id from intent
+        customerIdValue = getIntent().getIntExtra("Cus_Id", -1);
+        if (customerIdValue == -1) {
+            Toast.makeText(this, "Customer ID missing", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        // Fetch profile from server
+        fetchCustomerProfile(customerIdValue);
+    }
+
+    private void fetchCustomerProfile(int cusId) {
+        String url = "https://lamp.ms.wits.ac.za/home/s2840850/cus_profile.php";
+
+        StringRequest request = new StringRequest(Request.Method.POST, url,
+                response -> {
+                    try {
+                        JSONObject jsonResponse = new JSONObject(response);
+                        if (jsonResponse.has("error")) {
+                            Toast.makeText(customer_profile.this, jsonResponse.getString("error"), Toast.LENGTH_SHORT).show();
+                        } else {
+                            // Update UI with data from server
+                            customerId.setText(String.valueOf(jsonResponse.getInt("Cus_Id")));
+                            customerName.setText(jsonResponse.getString("Cus_Fname"));
+                            customerLastName.setText(jsonResponse.getString("Cus_Lname"));
+                            customerAge.setText(String.valueOf(jsonResponse.getInt("Cus_Age")));
+                            customerGender.setText(jsonResponse.getString("Cus_Gender"));
+                            customerPhone.setText(jsonResponse.getString("Cus_Phone"));
+                            customerEmail.setText(jsonResponse.getString("Cus_Email"));
+                        }
+                    } catch (JSONException e) {
+                        e.printStackTrace();
+                        Toast.makeText(customer_profile.this, "Parsing error", Toast.LENGTH_SHORT).show();
+                    }
+                },
+                error -> Toast.makeText(customer_profile.this, "Request error: " + error.getMessage(), Toast.LENGTH_SHORT).show()
+        ) {
+            @Override
+            protected Map<String, String> getParams() {
+                Map<String, String> params = new HashMap<>();
+                params.put("Cus_Id", String.valueOf(cusId));  // pass customer ID
+                return params;
+            }
+        };
+
+        RequestQueue queue = Volley.newRequestQueue(this);
+        queue.add(request);
     }
 }

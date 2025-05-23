@@ -17,6 +17,9 @@ import com.android.volley.RequestQueue;
 import com.android.volley.toolbox.StringRequest;
 import com.android.volley.toolbox.Volley;
 
+import org.json.JSONException;
+import org.json.JSONObject;
+
 import java.util.HashMap;
 import java.util.Map;
 
@@ -26,6 +29,7 @@ public class LogInPage extends AppCompatActivity {
     private Button btnContinue1;
     private TextView txtSignUp1;
     private RadioGroup userTypeRadioGroup;
+
     private boolean isValidEmail(String sEmail) {
         if (sEmail.isEmpty()) {
             edtEmail.setError("Email field cannot be empty");
@@ -87,17 +91,38 @@ public class LogInPage extends AppCompatActivity {
                 return;
             }
 
-            StringRequest stringRequest = new StringRequest(Request.Method.POST, "https://lamp.ms.wits.ac.za/home/s2840850/login.php",
+            // Send login request
+            StringRequest stringRequest = new StringRequest(Request.Method.POST,
+                    "https://lamp.ms.wits.ac.za/home/s2840850/login.php",
                     response -> {
-                        if (response.equalsIgnoreCase("Login successful")) {
-                            Toast.makeText(LogInPage.this, "Login successful", Toast.LENGTH_SHORT).show();
-                            if (role.equals("Customer")) {
-                                startActivity(new Intent(LogInPage.this, FirstCustomerPage.class));
+                        try {
+                            JSONObject jsonResponse = new JSONObject(response);
+
+                            if (jsonResponse.has("error")) {
+                                Toast.makeText(LogInPage.this, jsonResponse.getString("error"), Toast.LENGTH_SHORT).show();
                             } else {
-                                startActivity(new Intent(LogInPage.this, FirstStaffPage.class));
+                                Toast.makeText(LogInPage.this, "Login successful", Toast.LENGTH_SHORT).show();
+
+                                if (role.equals("Customer")) {
+                                    Intent intent = new Intent(LogInPage.this, customer_profile.class);
+                                    // Pass all customer info
+                                    intent.putExtra("Cus_Id", jsonResponse.getInt("Cus_Id"));
+                                    intent.putExtra("Cus_Fname", jsonResponse.getString("Cus_Fname"));
+                                    intent.putExtra("Cus_Lname", jsonResponse.getString("Cus_Lname"));
+                                    intent.putExtra("Cus_Age", jsonResponse.getInt("Cus_Age"));
+                                    intent.putExtra("Cus_Gender", jsonResponse.getString("Cus_Gender"));
+                                    intent.putExtra("Cus_Phone", jsonResponse.getString("Cus_Phone"));
+                                    intent.putExtra("Cus_Email", jsonResponse.getString("Cus_Email"));
+                                    startActivity(intent);
+                                } else {
+                                    // Placeholder for staff logic
+                                    startActivity(new Intent(LogInPage.this, AddOrdersStaff.class));
+                                }
                             }
-                        } else {
-                            Toast.makeText(LogInPage.this, response, Toast.LENGTH_SHORT).show();
+
+                        } catch (JSONException e) {
+                            e.printStackTrace();
+                            Toast.makeText(LogInPage.this, "JSON parsing error", Toast.LENGTH_SHORT).show();
                         }
                     },
                     error -> Toast.makeText(LogInPage.this, "Login failed: " + error.getMessage(), Toast.LENGTH_SHORT).show()
@@ -117,10 +142,8 @@ public class LogInPage extends AppCompatActivity {
         });
 
         txtSignUp1.setOnClickListener(view -> {
-            Intent i = new Intent(LogInPage.this, SignUp.class);
-            startActivity(i);
+            Intent intent = new Intent(LogInPage.this, SignUp.class);
+            startActivity(intent);
         });
     }
-
-
 }
