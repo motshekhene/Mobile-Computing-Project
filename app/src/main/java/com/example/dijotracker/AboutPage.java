@@ -6,7 +6,6 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 
-import androidx.annotation.NonNull;
 import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
@@ -36,10 +35,7 @@ public class AboutPage extends AppCompatActivity {
 
         // Setup DrawerLayout and toggle button (hamburger)
         drawerLayout = findViewById(R.id.drawerLayout);
-        navView = findViewById(R.id.nav_view_staff);
-        toolbar = findViewById(R.id.staff_toolbar);
-        setSupportActionBar(toolbar);
-
+        navView = findViewById(R.id.navigationView); // FIXED ID
 
         toggle = new ActionBarDrawerToggle(this, drawerLayout, toolbar,
                 R.string.navigation_drawer_open, R.string.navigation_drawer_close);
