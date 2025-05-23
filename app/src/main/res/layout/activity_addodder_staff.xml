@@ -1,119 +1,152 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.drawerlayout.widget.DrawerLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
+    android:id="@+id/staff_drawer"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fillViewport="true"
     tools:context=".AddOrdersStaff">
 
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/constraintLayout"
+    <!-- Main Content Area -->
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@color/white"
-        android:padding="16dp">
+        android:layout_height="match_parent"
+        android:orientation="vertical">
 
-        <TextView
-            android:id="@+id/titleText"
-            android:layout_width="166dp"
-            android:layout_height="51dp"
-            android:text="Order Setup"
-            android:textColor="#212020"
-            android:textSize="28sp"
-            android:textStyle="bold"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+        <!-- Toolbar -->
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/staff_toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="?attr/colorPrimary"
+            android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
+            app:title="Add Orders"
+            app:titleTextColor="@android:color/white" />
 
-        <androidx.viewpager2.widget.ViewPager2
-            android:id="@+id/imageSlider"
-            android:layout_width="455dp"
-            android:layout_height="342dp"
-            android:layout_marginTop="16dp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/titleText" />
+        <!-- Scrollable Content -->
+        <ScrollView
+            android:id="@+id/main"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true">
 
-        <TextView
-            android:id="@+id/textViewOrderTime"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:text="Order Time:"
-            android:textColor="#000000"
-            android:textStyle="bold"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/imageSlider" />
-
-        <EditText
-            android:id="@+id/edtCustomerName"
-            android:layout_width="0dp"
-            android:layout_height="66dp"
-            android:layout_marginTop="8dp"
-            android:background="@drawable/edit_box_edits"
-            android:hint="Customer Name(s)"
-            android:inputType="text"
-            android:padding="12dp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/textViewOrderTime" />
-
-        <EditText
-            android:id="@+id/edtCustomerID"
-            android:layout_width="0dp"
-            android:layout_height="65dp"
-            android:layout_marginTop="16dp"
-            android:background="@drawable/edit_box_edits"
-            android:hint="Customer ID"
-            android:inputType="text"
-            android:padding="12dp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/edtCustomerName" />
-
-        <EditText
-            android:id="@+id/edtOrderType"
-            android:layout_width="0dp"
-            android:layout_height="71dp"
-            android:layout_marginTop="16dp"
-            android:background="@drawable/edit_box_edits"
-            android:hint="Order Type"
-            android:inputType="text"
-            android:padding="12dp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/edtCustomerID" />
-
-        <LinearLayout
-            android:id="@+id/buttonLayout"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:gravity="center"
-            android:orientation="horizontal"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/edtOrderType">
-
-            <Button
-                android:id="@+id/btnViewOrders"
-                android:layout_width="0dp"
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/constraintLayout"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="View Orders"
-                app:icon="@android:drawable/ic_menu_view" />
+                android:background="@color/white"
+                android:padding="16dp">
 
-            <Button
-                android:id="@+id/btnAddOrder"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:layout_weight="1"
-                android:text="Add Order"
-                app:icon="@android:drawable/ic_menu_add" />
-        </LinearLayout>
+                <TextView
+                    android:id="@+id/titleText"
+                    android:layout_width="166dp"
+                    android:layout_height="51dp"
+                    android:text="Order Setup"
+                    android:textColor="#212020"
+                    android:textSize="28sp"
+                    android:textStyle="bold"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
 
-    </androidx.constraintlayout.widget.ConstraintLayout>
-</ScrollView>
+                <androidx.viewpager2.widget.ViewPager2
+                    android:id="@+id/imageSlider"
+                    android:layout_width="455dp"
+                    android:layout_height="342dp"
+                    android:layout_marginTop="16dp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/titleText" />
+
+                <TextView
+                    android:id="@+id/textViewOrderTime"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:text="Order Time:"
+                    android:textColor="#000000"
+                    android:textStyle="bold"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/imageSlider" />
+
+                <EditText
+                    android:id="@+id/edtCustomerName"
+                    android:layout_width="0dp"
+                    android:layout_height="66dp"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/edit_box_edits"
+                    android:hint="Customer Name(s)"
+                    android:inputType="text"
+                    android:padding="12dp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/textViewOrderTime" />
+
+                <EditText
+                    android:id="@+id/edtCustomerID"
+                    android:layout_width="0dp"
+                    android:layout_height="65dp"
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/edit_box_edits"
+                    android:hint="Customer ID"
+                    android:inputType="text"
+                    android:padding="12dp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/edtCustomerName" />
+
+                <EditText
+                    android:id="@+id/edtOrderType"
+                    android:layout_width="0dp"
+                    android:layout_height="71dp"
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/edit_box_edits"
+                    android:hint="Order Type"
+                    android:inputType="text"
+                    android:padding="12dp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/edtCustomerID" />
+
+                <LinearLayout
+                    android:id="@+id/buttonLayout"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:gravity="center"
+                    android:orientation="horizontal"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/edtOrderType">
+
+                    <Button
+                        android:id="@+id/btnViewOrders"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="View Orders"
+                        app:icon="@android:drawable/ic_menu_view" />
+
+                    <Button
+                        android:id="@+id/btnAddOrder"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:layout_weight="1"
+                        android:text="Add Order"
+                        app:icon="@android:drawable/ic_menu_add" />
+                </LinearLayout>
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </ScrollView>
+    </LinearLayout>
+
+    <!-- Navigation Drawer -->
+    <com.google.android.material.navigation.NavigationView
+        android:id="@+id/nav_view_staff"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:layout_gravity="start"
+        app:menu="@menu/navigation_menu"
+        app:headerLayout="@layout/nav_header" />
+</androidx.drawerlayout.widget.DrawerLayout>

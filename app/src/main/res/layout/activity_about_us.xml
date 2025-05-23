@@ -1,128 +1,163 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.drawerlayout.widget.DrawerLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/drawerLayout"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:padding="24dp"
-    android:id="@+id/main"
-    android:background="@color/white">
+    android:layout_height="match_parent">
 
+    <!-- Main content -->
     <LinearLayout
-        android:orientation="vertical"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center_horizontal">
+        android:layout_height="match_parent"
+        android:orientation="vertical">
 
-        <ImageView
-            android:id="@+id/aboutLogo"
-            android:layout_width="120dp"
-            android:layout_height="120dp"
-            android:src="@drawable/untitled_design__1_"
-            android:contentDescription="App logo"
-            android:layout_marginBottom="16dp" />
-
-        <TextView
-            android:id="@+id/aboutTitle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp"
-            android:text="Tracka Bite"
-            android:textColor="@color/black"
-            android:textSize="28sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/aboutVersion"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Version 1.0"
-            android:textSize="16sp"
-            android:textColor="@color/black"
-            android:layout_marginBottom="16dp" />
-
-        <TextView
-            android:id="@+id/aboutDescription"
+        <!-- Toolbar -->
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbar"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="This takeaway order tracking app serves both staff and customers. Staff can create and update orders, marking them as pending, ready, or collected, while monitoring the average ratings their orders receive. Customers can check the status of their orders from different restaurants and provide simple thumbs up or down ratings on the service. The app also displays the average rating for each takeaway, helping customers make informed decisions."
-            android:textColor="@color/black"
-            android:textSize="16sp" />
+            android:layout_height="?attr/actionBarSize"
+            android:background="?attr/colorPrimary"
+            android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar" />
 
-        <TextView
-            android:id="@+id/aboutContact"
+        <!-- Your original ScrollView content -->
+        <ScrollView
+            android:id="@+id/main"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="32dp"
-            android:gravity="center"
-            android:text="\nContact us:\nsupport@trackabite@gmail.com"
-            android:textColor="@color/black"
-            android:textSize="14sp" />
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:padding="24dp"
+            android:background="@color/white">
 
-        <!-- Developers Section -->
-        <TextView
-            android:id="@+id/developersTitle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Developers"
-            android:textSize="20sp"
-            android:textStyle="bold"
-            android:textColor="@color/black"
-            android:layout_marginTop="40dp"
-            android:layout_marginBottom="16dp" />
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="8dp"
-            android:background="#f0f0f0"
-            android:layout_marginBottom="24dp">
-
-            <TextView
-                android:id="@+id/dev1Name"
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:orientation="vertical"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Sebetola Junior"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                android:textColor="@color/black" />
+                android:gravity="center_horizontal">
 
-            <TextView
-                android:id="@+id/dev2Name"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Maphanga Lwazi"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                android:textColor="@color/black"
-                android:layout_marginTop="12dp" />
+                <ImageView
+                    android:id="@+id/aboutLogo"
+                    android:layout_width="120dp"
+                    android:layout_height="120dp"
+                    android:src="@drawable/untitled_design__1_"
+                    android:contentDescription="App logo"
+                    android:layout_marginBottom="16dp" />
 
-            <TextView
-                android:id="@+id/dev3Name"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Nkadimeng Kgothatso"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                android:textColor="@color/black"
-                android:layout_marginTop="12dp" />
+                <TextView
+                    android:id="@+id/aboutTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="Tracka Bite"
+                    android:textColor="@color/black"
+                    android:textSize="28sp"
+                    android:textStyle="bold" />
 
-            <TextView
-                android:id="@+id/dev4Name"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Monaiwa Realeboha"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                android:textColor="@color/black"
-                android:layout_marginTop="12dp" />
+                <TextView
+                    android:id="@+id/aboutVersion"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Version 1.0"
+                    android:textSize="16sp"
+                    android:textColor="@color/black"
+                    android:layout_marginBottom="16dp" />
 
-        </LinearLayout>
+                <TextView
+                    android:id="@+id/aboutDescription"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="This takeaway order tracking app serves both staff and customers. Staff can create and update orders, marking them as pending, ready, or collected, while monitoring the average ratings their orders receive. Customers can check the status of their orders from different restaurants and provide simple thumbs up or down ratings on the service. The app also displays the average rating for each takeaway, helping customers make informed decisions."
+                    android:textColor="@color/black"
+                    android:textSize="16sp" />
 
-        <Button
-            android:id="@+id/btnAboutBack"
-            android:layout_width="146dp"
-            android:layout_height="43dp"
-            android:text="Back" />
+                <TextView
+                    android:id="@+id/aboutContact"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="32dp"
+                    android:gravity="center"
+                    android:text="\nContact us:\nsupport@trackabite@gmail.com"
+                    android:textColor="@color/black"
+                    android:textSize="14sp" />
+
+                <!-- Developers Section -->
+                <TextView
+                    android:id="@+id/developersTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Developers"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/black"
+                    android:layout_marginTop="40dp"
+                    android:layout_marginBottom="16dp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="8dp"
+                    android:background="#f0f0f0"
+                    android:layout_marginBottom="24dp">
+
+                    <TextView
+                        android:id="@+id/dev1Name"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Sebetola Junior"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/black" />
+
+                    <TextView
+                        android:id="@+id/dev2Name"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Maphanga Lwazi"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/black"
+                        android:layout_marginTop="12dp" />
+
+                    <TextView
+                        android:id="@+id/dev3Name"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Nkadimeng Kgothatso"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/black"
+                        android:layout_marginTop="12dp" />
+
+                    <TextView
+                        android:id="@+id/dev4Name"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Monaiwa Realeboha"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/black"
+                        android:layout_marginTop="12dp" />
+
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/btnAboutBack"
+                    android:layout_width="146dp"
+                    android:layout_height="43dp"
+                    android:text="Back" />
+
+            </LinearLayout>
+        </ScrollView>
 
     </LinearLayout>
-</ScrollView>
+
+    <!-- Navigation Drawer -->
+    <com.google.android.material.navigation.NavigationView
+        android:id="@+id/navigationView"
+        android:layout_width="280dp"
+        android:layout_height="match_parent"
+        android:layout_gravity="start"
+        app:menu="@menu/navigation_menu"
+        app:headerLayout="@layout/nav_header" />
+
+</androidx.drawerlayout.widget.DrawerLayout>

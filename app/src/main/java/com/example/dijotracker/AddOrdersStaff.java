@@ -7,17 +7,25 @@ import android.os.Handler;
 import android.os.Looper;
 import android.text.SpannableString;
 import android.text.style.StyleSpan;
+import android.view.MenuItem;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
 import androidx.core.graphics.Insets;
+import androidx.core.view.GravityCompat;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.viewpager2.widget.ViewPager2;
+
+import com.google.android.material.navigation.NavigationView;
 
 import java.text.SimpleDateFormat;
 import java.util.Arrays;
@@ -39,6 +47,10 @@ public class AddOrdersStaff extends AppCompatActivity {
     private Handler timeHandler;
     private Runnable timeUpdater;
 
+    private DrawerLayout drawerLayout;
+    private NavigationView navView;
+    private Toolbar toolbar;
+
     @SuppressLint("MissingInflatedId")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -52,12 +64,42 @@ public class AddOrdersStaff extends AppCompatActivity {
             return insets;
         });
 
+        // Setup toolbar and navigation drawer
+        drawerLayout = findViewById(R.id.staff_drawer);
+        navView = findViewById(R.id.nav_view_staff);
+        toolbar = findViewById(R.id.staff_toolbar);
+        setSupportActionBar(toolbar);
+
+        ActionBarDrawerToggle toggle = new ActionBarDrawerToggle(
+                this, drawerLayout, toolbar,
+                R.string.navigation_drawer_open,
+                R.string.navigation_drawer_close
+        );
+        drawerLayout.addDrawerListener(toggle);
+        toggle.syncState();
+
+        navView.setNavigationItemSelectedListener(item -> {
+            int id = item.getItemId();
+
+            if (id == R.id.nav_about_us) {
+                startActivity(new Intent(AddOrdersStaff.this, AboutPage.class));
+            } else if (id == R.id.restaurants) {
+                startActivity(new Intent(AddOrdersStaff.this, Restaurants.class));
+            } else if (id == R.id.nav_help_support) {
+                startActivity(new Intent(AddOrdersStaff.this, HelpPage.class));
+            } else if (id == R.id.home) {
+                startActivity(new Intent(AddOrdersStaff.this, Welcome.class));
+            }
+
+            drawerLayout.closeDrawer(GravityCompat.START);
+            return true;
+        });
+
         // Find views
         orderTimeTextView = findViewById(R.id.textViewOrderTime);
         edtCustomerName = findViewById(R.id.edtCustomerName);
         edtCustomerID = findViewById(R.id.edtCustomerID);
         edtOrderType = findViewById(R.id.edtOrderType);
-
         btnAddOrder = findViewById(R.id.btnAddOrder);
         btnViewOrders = findViewById(R.id.btnViewOrders);
 
@@ -73,13 +115,13 @@ public class AddOrdersStaff extends AppCompatActivity {
         };
         timeHandler.post(timeUpdater);
 
-        // Button: View orders
+        // View orders button
         btnViewOrders.setOnClickListener(view -> {
             Intent i = new Intent(AddOrdersStaff.this, OrdersListActivity.class);
             startActivity(i);
         });
 
-        // Button: Add order with confirmation dialog (message in bold)
+        // Add order button
         btnAddOrder.setOnClickListener(v -> {
             String customerName = edtCustomerName.getText().toString().trim();
             String customerID = edtCustomerID.getText().toString().trim();
@@ -95,7 +137,6 @@ public class AddOrdersStaff extends AppCompatActivity {
                         "\nOrder Type: " + orderType +
                         "\nOrder Time: " + orderTime;
 
-                // Bold the entire dialog message
                 SpannableString spannableMessage = new SpannableString(message);
                 spannableMessage.setSpan(
                         new StyleSpan(android.graphics.Typeface.BOLD),
@@ -152,13 +193,22 @@ public class AddOrdersStaff extends AppCompatActivity {
     protected void onPause() {
         super.onPause();
         sliderHandler.removeCallbacks(sliderRunnable);
-        timeHandler.removeCallbacksAndMessages(null); // Stop live time updates
+        timeHandler.removeCallbacksAndMessages(null);
     }
 
     @Override
     protected void onResume() {
         super.onResume();
         sliderHandler.postDelayed(sliderRunnable, 3000);
-        timeHandler.post(timeUpdater); // Resume live time updates
+        timeHandler.post(timeUpdater);
+    }
+
+    @Override
+    public void onBackPressed() {
+        if (drawerLayout.isDrawerOpen(GravityCompat.START)) {
+            drawerLayout.closeDrawer(GravityCompat.START);
+        } else {
+            super.onBackPressed();
+        }
     }
 }
