@@ -20,6 +20,7 @@ public class FirstStaffPage extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_staff_page);
+        String staffId = getIntent().getStringExtra("Staff_Id");
 
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
@@ -33,6 +34,13 @@ public class FirstStaffPage extends AppCompatActivity {
             Intent i = new Intent(FirstStaffPage.this, AddOrdersStaff.class);
             startActivity(i);
         });
+        Button btnViewprofile = findViewById(R.id.btnViewAcc);
+        btnViewprofile.setOnClickListener(view -> {
+            Intent i = new Intent(FirstStaffPage.this, staff_profile.class);
+            i.putExtra("Staff_Id", staffId);
+            startActivity(i);
+        });
+
 
 
     }
