@@ -31,22 +31,27 @@ public class LogInPage extends AppCompatActivity {
         userTypeRadioGroup = findViewById(R.id.userTypeRadioGroup);
         btnContinue1 = findViewById(R.id.btnContinue1);
 
-
         btnContinue1.setOnClickListener(v -> {
             String email = edtEmail.getText().toString().trim();
             String password = edtPassword.getText().toString().trim();
             int selectedId = userTypeRadioGroup.getCheckedRadioButtonId();
-            String role = (selectedId == R.id.radioCustomer) ? "Customer" : "Staff";
 
             if (email.isEmpty() || password.isEmpty()) {
                 Toast.makeText(this, "Please enter email and password", Toast.LENGTH_SHORT).show();
                 return;
             }
 
+            if (selectedId == -1) {
+                Toast.makeText(this, "Please select user type", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            String role = (selectedId == R.id.radioCustomer) ? "Customer" : "Staff";
+            Log.d("Login Debug", "Selected role: " + role); // Debugging role selection
             loginUser(email, password, role);
         });
 
-        TextView txtSignUp1=(TextView) findViewById(R.id.txtSignUp1);
+        TextView txtSignUp1 = findViewById(R.id.txtSignUp1);
         txtSignUp1.setOnClickListener(view -> {
             Intent i = new Intent(LogInPage.this, SignUp.class);
             startActivity(i);
@@ -59,7 +64,6 @@ public class LogInPage extends AppCompatActivity {
         StringRequest stringRequest = new StringRequest(Request.Method.POST, url,
                 response -> {
                     try {
-                        // Log raw response to help debug issues
                         Log.d("Server Response", response);
 
                         JSONObject json = new JSONObject(response);
@@ -73,8 +77,12 @@ public class LogInPage extends AppCompatActivity {
                                 Intent intent = new Intent(LogInPage.this, FirstCustomerPage.class);
                                 intent.putExtra("Cus_Id", id);
                                 startActivity(intent);
+                            } else if (role.equals("Staff")) {
+                                Intent intent = new Intent(LogInPage.this, FirstStaffPage.class);
+                                intent.putExtra("Staff_Id", id);
+                                startActivity(intent);
                             } else {
-                                Toast.makeText(LogInPage.this, "Staff login successful", Toast.LENGTH_SHORT).show();
+                                Toast.makeText(LogInPage.this, "Unknown role", Toast.LENGTH_SHORT).show();
                             }
                         }
                     } catch (JSONException e) {
