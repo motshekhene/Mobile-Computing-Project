@@ -18,7 +18,7 @@
             android:value="ca-app-pub-3940256099942544~3347511713" />
 
         <!-- ✅ Activities -->
-        <activity android:name=".CustomerPage" android:exported="true" />
+
         <activity android:name=".SignUp" android:exported="false" />
         <activity android:name=".Restaurants" android:exported="true"/>
         <activity android:name=".FirstCustomerPage" android:exported="true"/>
@@ -31,8 +31,9 @@
         <activity android:name=".Order" android:exported="true" />
 
         <activity android:name=".AddOrdersStaff" android:exported="true" />
+        <activity android:name=".HelpPage" android:exported="true" />
 
-
+<activity android:name=".AboutPage" android:exported="true"/>
         <activity android:name=".Welcome" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

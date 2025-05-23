@@ -6,7 +6,7 @@
         android:icon="@drawable/home" />
     <item
         android:id="@+id/restaurants"
-        android:title="Restuarants"
+        android:title="Restaurants"
         android:icon="@drawable/restaurant_icon" />
 
     <item
