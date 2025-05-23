@@ -78,8 +78,8 @@ public class LogInPage extends AppCompatActivity {
 
                             } else if (role.equals("Staff")) {
                                 Intent intent = new Intent(LogInPage.this, FirstStaffPage.class);
-//                                intent.putExtra("Staff_Id", id);
-//                                startActivity(intent);
+                                intent.putExtra("Staff_Id", cusId);
+                                startActivity(intent);
                             } else {
                                 Toast.makeText(LogInPage.this, "Unknown role", Toast.LENGTH_SHORT).show();
                             }
