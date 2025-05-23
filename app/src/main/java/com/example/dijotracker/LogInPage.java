@@ -11,7 +11,6 @@ import com.android.volley.toolbox.*;
 
 import org.json.JSONException;
 import org.json.JSONObject;
-
 import java.util.HashMap;
 import java.util.Map;
 
@@ -20,7 +19,6 @@ public class LogInPage extends AppCompatActivity {
     private EditText edtEmail, edtPassword;
     private RadioGroup userTypeRadioGroup;
     private Button btnContinue1;
-
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -48,7 +46,7 @@ public class LogInPage extends AppCompatActivity {
             }
 
             String role = (selectedId == R.id.radioCustomer) ? "Customer" : "Staff";
-            Log.d("Login Debug", "Selected role: " + role); // Debugging role selection
+            Log.d("Login Debug", "Selected role: " + role);
             loginUser(email, password, role);
         });
 
@@ -66,22 +64,22 @@ public class LogInPage extends AppCompatActivity {
                 response -> {
                     try {
                         Log.d("Server Response", response);
-
                         JSONObject json = new JSONObject(response);
 
                         if (json.has("error")) {
                             Toast.makeText(LogInPage.this, json.getString("error"), Toast.LENGTH_SHORT).show();
                         } else if (json.has("status") && json.getString("status").equals("success")) {
-                            int id = json.getInt("id");
+                            String cusId = json.getString("id");
 
                             if (role.equals("Customer")) {
                                 Intent intent = new Intent(LogInPage.this, FirstCustomerPage.class);
-                                intent.putExtra("Cus_Id", id);
+                                intent.putExtra("Cus_Id", cusId);
                                 startActivity(intent);
+
                             } else if (role.equals("Staff")) {
                                 Intent intent = new Intent(LogInPage.this, FirstStaffPage.class);
-                                intent.putExtra("Staff_Id", id);
-                                startActivity(intent);
+//                                intent.putExtra("Staff_Id", id);
+//                                startActivity(intent);
                             } else {
                                 Toast.makeText(LogInPage.this, "Unknown role", Toast.LENGTH_SHORT).show();
                             }

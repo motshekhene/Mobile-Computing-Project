@@ -5,6 +5,8 @@ import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
+import org.json.JSONObject;
+import org.json.JSONException;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -112,25 +114,41 @@ public class PasswordCreation extends AppCompatActivity {
                     .add("phone", phone)
                     .add("email", email)
                     .add("password", password)
-                    .add("staff_id", "STF" + (int)(Math.random() * 100000))
                     .build();
 
             Request request = new Request.Builder()
                     .url(url)
                     .post(formBody)
                     .build();
-
             try (Response response = client.newCall(request).execute()) {
                 String result = response.body().string();
-                runOnUiThread(() ->
-                        Toast.makeText(PasswordCreation.this, "Server response: " + result, Toast.LENGTH_LONG).show()
-                );
+
+                runOnUiThread(() -> {
+                    try {
+                        JSONObject json = new JSONObject(result);
+
+                        boolean success = json.optBoolean("success", false);
+                        String message = json.optString("message", "No message from server");
+
+                        if (success) {
+                            Toast.makeText(PasswordCreation.this, message, Toast.LENGTH_LONG).show();
+                            // Optionally, navigate to another activity here after successful signup
+                        } else {
+                            Toast.makeText(PasswordCreation.this, "Failed: " + message, Toast.LENGTH_LONG).show();
+                        }
+                    } catch (JSONException e) {
+                        e.printStackTrace();
+                        Toast.makeText(PasswordCreation.this, "Response parsing error", Toast.LENGTH_LONG).show();
+                    }
+                });
             } catch (IOException e) {
                 e.printStackTrace();
                 runOnUiThread(() ->
-                        Toast.makeText(PasswordCreation.this, "Network error", Toast.LENGTH_LONG).show()
+                        Toast.makeText(PasswordCreation.this, "Network error. Please try again.", Toast.LENGTH_LONG).show()
                 );
             }
+
+
         }).start();
     }
 
@@ -158,15 +176,35 @@ public class PasswordCreation extends AppCompatActivity {
 
             try (Response response = client.newCall(request).execute()) {
                 String result = response.body().string();
-                runOnUiThread(() ->
-                        Toast.makeText(PasswordCreation.this, "Server response: " + result, Toast.LENGTH_LONG).show()
-                );
+
+                runOnUiThread(() -> {
+                    try {
+                        JSONObject json = new JSONObject(result);
+                        boolean success = json.optBoolean("success", false);
+                        String message = json.optString("message", "No message from server");
+
+                        if (success) {
+
+                            Toast.makeText(PasswordCreation.this, message, Toast.LENGTH_LONG).show();
+
+                            String customerId = json.optString("id", "");
+
+                        } else {
+
+                            Toast.makeText(PasswordCreation.this, "Failed: " + message, Toast.LENGTH_LONG).show();
+                        }
+                    } catch (JSONException e) {
+                        e.printStackTrace();
+                        Toast.makeText(PasswordCreation.this, "Invalid response format", Toast.LENGTH_LONG).show();
+                    }
+                });
             } catch (IOException e) {
                 e.printStackTrace();
                 runOnUiThread(() ->
                         Toast.makeText(PasswordCreation.this, "Network error: " + e.getMessage(), Toast.LENGTH_LONG).show()
                 );
             }
+
         }).start();
     }
 }
