@@ -42,9 +42,13 @@ public class SignUp extends AppCompatActivity {
             String age = etAge.getText().toString().trim();
             String gender = spnGender.getSelectedItem().toString().trim();
 
+        //Function to
+
             if (firstName.isEmpty() || surname.isEmpty() || phone.isEmpty() || age.isEmpty()) {
                 Toast.makeText(SignUp.this, "Please fill in all fields", Toast.LENGTH_SHORT).show();
             } else {
+
+
                 Intent intent = new Intent(SignUp.this, PasswordCreation.class);
                 intent.putExtra("fname", firstName);
                 intent.putExtra("lname", surname);
