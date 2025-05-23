@@ -44,5 +44,6 @@ public class FirstCustomerPage extends AppCompatActivity {
             i.putExtra("Cus_Id", cusId);
             startActivity(i);
         });
+
     }
 }
