@@ -6,19 +6,18 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#FAFAFA"
-    tools:context=".MainActivity">
+    tools:context=".FirstCustomerPage">
 
     <TextView
         android:id="@+id/textView18"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:layout_marginBottom="32dp"
+        android:layout_marginTop="80dp"
         android:text="Welcome"
         android:textColor="#333333"
         android:textSize="28sp"
         android:textStyle="bold"
-        app:layout_constraintBottom_toTopOf="@+id/imageView6"
+        app:layout_constraintBottom_toTopOf="@+id/textView22"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
@@ -27,80 +26,59 @@
         android:id="@+id/textView22"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginEnd="37dp"
-        android:layout_marginBottom="22dp"
+        android:layout_marginTop="16dp"
         android:text="What would you like to do?"
         android:textColor="#555555"
         android:textSize="18sp"
-        app:layout_constraintBottom_toTopOf="@+id/btnView3"
-        app:layout_constraintEnd_toEndOf="@+id/imageView6"
-        app:layout_constraintTop_toBottomOf="@+id/imageView6" />
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/textView18" />
 
     <Button
-        android:id="@+id/btnView3"
-        android:layout_width="171dp"
+        android:id="@+id/btnViewAccount"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="120dp"
-        android:layout_marginBottom="17dp"
+        android:layout_marginTop="32dp"
         android:backgroundTint="#6200EE"
         android:text="View/Edit Account"
         android:textColor="#FFFFFF"
-        app:layout_constraintBottom_toTopOf="@+id/btnOrders3"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/textView22" />
+        app:layout_constraintTop_toBottomOf="@id/textView22" />
 
     <Button
         android:id="@+id/btnOrders3"
-        android:layout_width="171dp"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="120dp"
-        android:layout_marginBottom="19dp"
+        android:layout_marginTop="16dp"
         android:backgroundTint="#6200EE"
         android:text="View Orders"
         android:textColor="#FFFFFF"
-        app:layout_constraintBottom_toTopOf="@+id/btnRes3"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/btnView3" />
+        app:layout_constraintTop_toBottomOf="@id/btnViewAccount" />
 
     <Button
         android:id="@+id/btnRes3"
-        android:layout_width="171dp"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="120dp"
-        android:layout_marginBottom="190dp"
+        android:layout_marginTop="16dp"
         android:backgroundTint="#6200EE"
         android:text="View Restaurants"
         android:textColor="#FFFFFF"
-        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/btnOrders3" />
+        app:layout_constraintTop_toBottomOf="@id/btnOrders3" />
 
     <Button
         android:id="@+id/button8"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="20dp"
-        android:layout_marginBottom="59dp"
         android:text="Back"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/imageView6" />
-
-    <ImageView
-        android:id="@+id/imageView6"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:layout_marginStart="61dp"
-        android:layout_marginTop="86dp"
-        android:layout_marginEnd="61dp"
-        android:layout_marginBottom="318dp"
-        android:src="@drawable/avatar"
-        app:layout_constraintBottom_toTopOf="@+id/button8"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        tools:layout_editor_absoluteX="20dp"
+        tools:layout_editor_absoluteY="624dp" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

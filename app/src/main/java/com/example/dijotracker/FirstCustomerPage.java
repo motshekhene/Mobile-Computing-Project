@@ -34,10 +34,6 @@ public class FirstCustomerPage extends AppCompatActivity {
             startActivity(i);
         });
 
-        Button btnView3=(Button) findViewById(R.id.btnView3);
-        btnView3.setOnClickListener(view -> {
-            Intent i = new Intent(FirstCustomerPage.this, ProfilePage.class);
-            startActivity(i);
-        });
+
     }
 }
