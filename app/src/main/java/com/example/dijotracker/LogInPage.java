@@ -70,6 +70,7 @@ public class LogInPage extends AppCompatActivity {
                             Toast.makeText(LogInPage.this, json.getString("error"), Toast.LENGTH_SHORT).show();
                         } else if (json.has("status") && json.getString("status").equals("success")) {
                             String cusId = json.getString("id");
+                            String staffId = json.getString("id");
 
                             if (role.equals("Customer")) {
                                 Intent intent = new Intent(LogInPage.this, FirstCustomerPage.class);
@@ -78,7 +79,7 @@ public class LogInPage extends AppCompatActivity {
 
                             } else if (role.equals("Staff")) {
                                 Intent intent = new Intent(LogInPage.this, FirstStaffPage.class);
-                                intent.putExtra("Staff_Id", cusId);
+                                intent.putExtra("Staff_Id", staffId);
                                 startActivity(intent);
                             } else {
                                 Toast.makeText(LogInPage.this, "Unknown role", Toast.LENGTH_SHORT).show();
