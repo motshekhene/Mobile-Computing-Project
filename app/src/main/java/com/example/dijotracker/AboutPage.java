@@ -30,7 +30,7 @@ public class AboutPage extends AppCompatActivity {
 
         Button btnAboutBack=(Button) findViewById(R.id.btnAboutBack);
         btnAboutBack.setOnClickListener(view -> {
-            Intent i = new Intent(AboutPage.this, ProfilePage.class);
+            Intent i = new Intent(AboutPage.this, customer_profile.class);
             startActivity(i);
         });
 

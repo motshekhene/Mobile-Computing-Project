@@ -21,6 +21,7 @@ public class LogInPage extends AppCompatActivity {
     private RadioGroup userTypeRadioGroup;
     private Button btnContinue1;
 
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
