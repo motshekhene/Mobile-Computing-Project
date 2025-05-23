@@ -32,6 +32,7 @@ public class LogInPage extends AppCompatActivity {
         userTypeRadioGroup = findViewById(R.id.userTypeRadioGroup);
         btnContinue1 = findViewById(R.id.btnContinue1);
 
+
         btnContinue1.setOnClickListener(v -> {
             String email = edtEmail.getText().toString().trim();
             String password = edtPassword.getText().toString().trim();
@@ -44,6 +45,12 @@ public class LogInPage extends AppCompatActivity {
             }
 
             loginUser(email, password, role);
+        });
+
+        TextView txtSignUp1=(TextView) findViewById(R.id.txtSignUp1);
+        txtSignUp1.setOnClickListener(view -> {
+            Intent i = new Intent(LogInPage.this, SignUp.class);
+            startActivity(i);
         });
     }
 
