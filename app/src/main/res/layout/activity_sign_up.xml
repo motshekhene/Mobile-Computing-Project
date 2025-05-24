@@ -167,7 +167,7 @@
             android:layout_height="15dp" />
 
         <Spinner
-            android:id="@+id/spinner"
+            android:id="@+id/spRestuarants"
             android:layout_width="317dp"
             android:layout_height="45dp"
             android:background="@drawable/edit_box_edits" />

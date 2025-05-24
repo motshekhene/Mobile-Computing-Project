@@ -2,6 +2,7 @@ package com.example.dijotracker;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
@@ -15,7 +16,7 @@ import androidx.appcompat.app.AppCompatActivity;
 public class SignUp extends AppCompatActivity {
 
     private EditText etFirstName, etSurname, etPhone, etAge;
-    private Spinner spnGender;
+    private Spinner spnGender,spRestuarant;
     private Button btnContinue;
 
     private RadioGroup radioGroupUserType;
@@ -23,6 +24,9 @@ public class SignUp extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+
+        Deactivate();
+
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_sign_up);
 
@@ -32,6 +36,7 @@ public class SignUp extends AppCompatActivity {
         etAge = findViewById(R.id.edtAge);
         spnGender = findViewById(R.id.spnGender1);
         btnContinue = findViewById(R.id.btnContinue);
+        spRestuarant = findViewById(R.id.spRestuarants);
 
         radioGroupUserType = findViewById(R.id.rdRole);
         rbCustomer = findViewById(R.id.rbCustomer);
@@ -42,6 +47,12 @@ public class SignUp extends AppCompatActivity {
                 new String[]{"Male", "Female", "Other"});
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         spnGender.setAdapter(adapter);
+
+        ArrayAdapter<String> adapter1 = new ArrayAdapter<>(this,
+                android.R.layout.simple_spinner_item,
+                new String[]{"KFC", "Yamampela", "Kotalicious", "McDonald's", "Galitos", "Debonairs"});
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        spRestuarant.setAdapter(adapter);
 
         btnContinue.setOnClickListener(view -> {
             etPhone.setError(null);
@@ -107,5 +118,15 @@ public class SignUp extends AppCompatActivity {
             Intent i = new Intent(SignUp.this, LogInPage.class);
             startActivity(i);
         });
+    }
+
+    private void Deactivate(){
+
+        if (radioGroupUserType.getCheckedRadioButtonId() == 0){
+            spRestuarant.setVisibility(View.GONE);
+        }
+        else if (radioGroupUserType.getCheckedRadioButtonId() == 1){
+            spRestuarant.setVisibility(View.VISIBLE);
+        }
     }
 }
