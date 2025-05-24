@@ -19,7 +19,7 @@ public class SignUp extends AppCompatActivity {
     private Spinner spnGender,spRestuarant;
     private Button btnContinue;
 
-    private RadioGroup radioGroupUserType;
+    private RadioGroup rdRole;
     private RadioButton rbCustomer, rbStaff;
 
     @Override
@@ -38,7 +38,7 @@ public class SignUp extends AppCompatActivity {
         btnContinue = findViewById(R.id.btnContinue);
         spRestuarant = findViewById(R.id.spRestuarants);
 
-        radioGroupUserType = findViewById(R.id.rdRole);
+        rdRole = findViewById(R.id.rdRole);
         rbCustomer = findViewById(R.id.rbCustomer);
         rbStaff = findViewById(R.id.rbStaff);
 
@@ -92,7 +92,7 @@ public class SignUp extends AppCompatActivity {
             }
 
             // Check if a role is selected
-            int selectedRoleId = radioGroupUserType.getCheckedRadioButtonId();
+            int selectedRoleId = rdRole.getCheckedRadioButtonId();
             if (selectedRoleId == -1) {
                 Toast.makeText(this, "Please select a role", Toast.LENGTH_SHORT).show();
                 return;
@@ -122,10 +122,10 @@ public class SignUp extends AppCompatActivity {
 
     private void Deactivate(){
 
-        if (radioGroupUserType.getCheckedRadioButtonId() == 0){
+        if (rdRole.getCheckedRadioButtonId() == 0){
             spRestuarant.setVisibility(View.GONE);
         }
-        else if (radioGroupUserType.getCheckedRadioButtonId() == 1){
+        else if (rdRole.getCheckedRadioButtonId() == 1){
             spRestuarant.setVisibility(View.VISIBLE);
         }
     }
