@@ -82,13 +82,19 @@ public class Restaurants extends AppCompatActivity {
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
         recyclerView.setAdapter(adapter);
 
-        // Search functionality
+        // Search functionality - FIXED
         searchBar.addTextChangedListener(new TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
             @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
-                adapter.getFilter().filter(s, filteredCount -> {
-                    emptyTextView.setVisibility(filteredCount == 0 ? TextView.VISIBLE : TextView.GONE);
-                });
+                adapter.getFilter().filter(s);
+                // Delay to let filter update the list before checking size
+                searchBar.postDelayed(() -> {
+                    if (adapter.getFilteredListSize() == 0) {
+                        emptyTextView.setVisibility(TextView.VISIBLE);
+                    } else {
+                        emptyTextView.setVisibility(TextView.GONE);
+                    }
+                }, 100);
             }
             @Override public void afterTextChanged(Editable s) {}
         });

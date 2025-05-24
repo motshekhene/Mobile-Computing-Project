@@ -90,4 +90,9 @@ public class RestaurantAdapter extends RecyclerView.Adapter<RestaurantAdapter.Re
             notifyDataSetChanged();
         }
     };
+
+    // Step 1 method to get current filtered list size
+    public int getFilteredListSize() {
+        return restaurantList.size();
+    }
 }
