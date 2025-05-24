@@ -90,6 +90,7 @@ public class customer_profile extends AppCompatActivity {
         customerGender.setText(scustomerGender);
         customerPhone.setText(scustomerPhone);
         customerEmail.setText(scustomerEmail);
+        //k
 
         RequestQueue queue = Volley.newRequestQueue(this);
         queue.add(request);
