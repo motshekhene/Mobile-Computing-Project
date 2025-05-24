@@ -2,19 +2,19 @@ package com.example.dijotracker;
 
 import android.annotation.SuppressLint;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.text.SpannableString;
 import android.text.style.StyleSpan;
-import android.view.MenuItem;
+import android.view.Gravity;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
-import androidx.annotation.NonNull;
 import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
@@ -27,11 +27,20 @@ import androidx.viewpager2.widget.ViewPager2;
 
 import com.google.android.material.navigation.NavigationView;
 
+import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
+
+import okhttp3.Call;
+import okhttp3.Callback;
+import okhttp3.FormBody;
+import okhttp3.OkHttpClient;
+import okhttp3.Request;
+import okhttp3.RequestBody;
+import okhttp3.Response;
 
 public class AddOrdersStaff extends AppCompatActivity {
 
@@ -40,7 +49,8 @@ public class AddOrdersStaff extends AppCompatActivity {
     private Runnable sliderRunnable;
     private List<Integer> imageList;
 
-    private EditText edtCustomerName, edtCustomerID, edtOrderType,edtStaffID;
+    private EditText edtCustomerName, edtCustomerID, edtOrderType;
+    private TextView tvStaffID;
     private Button btnAddOrder, btnViewOrders;
 
     private TextView orderTimeTextView;
@@ -50,6 +60,8 @@ public class AddOrdersStaff extends AppCompatActivity {
     private DrawerLayout drawerLayout;
     private NavigationView navView;
     private Toolbar toolbar;
+
+    private SharedPreferences prefs;
 
     @SuppressLint("MissingInflatedId")
     @Override
@@ -100,19 +112,28 @@ public class AddOrdersStaff extends AppCompatActivity {
         edtCustomerName = findViewById(R.id.edtCustomerName);
         edtCustomerID = findViewById(R.id.edtCustomerID);
         edtOrderType = findViewById(R.id.edtOrderType);
+        tvStaffID = findViewById(R.id.tvStaffID);
         btnAddOrder = findViewById(R.id.btnAddOrder);
         btnViewOrders = findViewById(R.id.btnViewOrders);
-        edtStaffID=findViewById(R.id.edtStaffID);
 
-        // Live time updater
+        // Initialize SharedPreferences
+        prefs = getSharedPreferences("MyPrefs", MODE_PRIVATE);
+
+        // Get Staff ID
+        String staffId = getIntent().getStringExtra("Staff_Id");
+        if (staffId == null || staffId.isEmpty()) {
+            staffId = prefs.getString("staff_id", "unknown");
+        } else {
+            prefs.edit().putString("staff_id", staffId).apply();
+        }
+        tvStaffID.setText("Staff ID: " + staffId);
+
+        // Order time updater
         timeHandler = new Handler(Looper.getMainLooper());
-        timeUpdater = new Runnable() {
-            @Override
-            public void run() {
-                String currentTime = new SimpleDateFormat("dd-MM-yyyy HH:mm:ss", Locale.getDefault()).format(new Date());
-                orderTimeTextView.setText("Order Time: " + currentTime);
-                timeHandler.postDelayed(this, 1000);
-            }
+        timeUpdater = () -> {
+            String currentTime = new SimpleDateFormat("dd-MM-yyyy HH:mm:ss", Locale.getDefault()).format(new Date());
+            orderTimeTextView.setText("Order Time: " + currentTime);
+            timeHandler.postDelayed(timeUpdater, 1000);
         };
         timeHandler.post(timeUpdater);
 
@@ -127,17 +148,17 @@ public class AddOrdersStaff extends AppCompatActivity {
             String customerName = edtCustomerName.getText().toString().trim();
             String customerID = edtCustomerID.getText().toString().trim();
             String orderType = edtOrderType.getText().toString().trim();
-            String StaffID=edtStaffID.getText().toString().trim();
+            String currentStaffID = prefs.getString("staff_id", "unknown");
 
-            if (customerName.isEmpty() || customerID.isEmpty() || orderType.isEmpty() || StaffID.isEmpty()) {
-                Toast.makeText(AddOrdersStaff.this, "Please fill in all fields", Toast.LENGTH_SHORT).show();
+            if (customerName.isEmpty() || customerID.isEmpty() || orderType.isEmpty() || currentStaffID.equals("unknown")) {
+                Toast.makeText(AddOrdersStaff.this, "Please fill in all fields and ensure you are logged in", Toast.LENGTH_SHORT).show();
             } else {
                 String orderTime = new SimpleDateFormat("dd-MM-yyyy HH:mm:ss", Locale.getDefault()).format(new Date());
 
                 String message = "Customer Name: " + customerName +
                         "\nCustomer ID: " + customerID +
                         "\nOrder Type: " + orderType +
-                        "\nStaffID :"+StaffID+
+                        "\nStaff ID: " + currentStaffID +
                         "\nOrder Time: " + orderTime;
 
                 SpannableString spannableMessage = new SpannableString(message);
@@ -152,7 +173,8 @@ public class AddOrdersStaff extends AppCompatActivity {
                         .setTitle("Confirm Order")
                         .setMessage(spannableMessage)
                         .setPositiveButton("Confirm", (dialog, which) -> {
-                            Order newOrder = new Order(customerName, customerID, orderType, orderTime,StaffID);
+                            sendOrderToServer(customerName, customerID, orderType, currentStaffID);
+                            Order newOrder = new Order(customerName, customerID, orderType, orderTime, currentStaffID);
                             OrderStorage.addOrder(newOrder);
 
                             Toast.makeText(AddOrdersStaff.this, "Order added successfully!", Toast.LENGTH_SHORT).show();
@@ -160,14 +182,13 @@ public class AddOrdersStaff extends AppCompatActivity {
                             edtCustomerName.setText("");
                             edtCustomerID.setText("");
                             edtOrderType.setText("");
-                            edtStaffID.setText("");
                         })
                         .setNegativeButton("Cancel", null)
                         .show();
             }
         });
 
-        // Image slider setup
+        // Image slider
         imageSlider = findViewById(R.id.imageSlider);
         imageList = Arrays.asList(
                 R.drawable.debonairs,
@@ -191,6 +212,44 @@ public class AddOrdersStaff extends AppCompatActivity {
             }
         };
         sliderHandler.postDelayed(sliderRunnable, 3000);
+    }
+
+    private void sendOrderToServer(String customerName, String customerID, String orderType, String staffId) {
+        String url = "https://lamp.ms.wits.ac.za/home/s2840850/orderasstaff.php";
+
+        OkHttpClient client = new OkHttpClient();
+
+        RequestBody formBody = new FormBody.Builder()
+                .add("Res_id", "1") // Hardcoded for now
+                .add("Cus_id", customerID)
+                .add("Order_type", orderType)
+                .add("Staff_id", staffId)
+                .build();
+
+        Request request = new Request.Builder()
+                .url(url)
+                .post(formBody)
+                .build();
+
+        client.newCall(request).enqueue(new Callback() {
+            @Override
+            public void onFailure(Call call, IOException e) {
+                runOnUiThread(() -> Toast.makeText(AddOrdersStaff.this,
+                        "Failed to send order: " + e.getMessage(), Toast.LENGTH_LONG).show());
+            }
+
+            @Override
+            public void onResponse(Call call, Response response) throws IOException {
+                String responseBody = response.body().string();
+                runOnUiThread(() -> {
+                    if (response.isSuccessful()) {
+                        Toast.makeText(AddOrdersStaff.this, "Order sent: " + responseBody, Toast.LENGTH_LONG).show();
+                    } else {
+                        Toast.makeText(AddOrdersStaff.this, "Server error: " + response.code(), Toast.LENGTH_SHORT).show();
+                    }
+                });
+            }
+        });
     }
 
     @Override

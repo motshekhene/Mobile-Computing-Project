@@ -107,14 +107,19 @@
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintEnd_toEndOf="parent" />
 
-                <EditText
-                    android:id="@+id/edtStaffID"
+                <!-- StaffID TextView replacing the EditText -->
+                <TextView
+                    android:id="@+id/tvStaffID"
                     android:layout_width="0dp"
                     android:layout_height="66dp"
                     android:background="@drawable/edit_box_edits"
-                    android:hint="StaffID"
+                    android:text="Staff ID: Loading..."
+                    android:textColor="#000000"
+                    android:textSize="16sp"
+                    android:gravity="center_vertical|start"
                     android:padding="12dp"
                     android:layout_marginTop="12dp"
+                    android:textStyle="bold"
                     app:layout_constraintTop_toBottomOf="@id/edtOrderType"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintEnd_toEndOf="parent" />
@@ -127,7 +132,7 @@
                     android:gravity="center"
                     android:layout_marginTop="24dp"
                     android:weightSum="2"
-                    app:layout_constraintTop_toBottomOf="@id/edtStaffID"
+                    app:layout_constraintTop_toBottomOf="@id/tvStaffID"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintEnd_toEndOf="parent">
 
