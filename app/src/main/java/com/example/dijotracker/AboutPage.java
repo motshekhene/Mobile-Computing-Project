@@ -68,7 +68,7 @@ public class AboutPage extends AppCompatActivity {
             } else if (id == R.id.nav_help_support) {
                 startActivity(new Intent(AboutPage.this, HelpPage.class));
             } else if (id == R.id.home) {
-                startActivity(new Intent(AboutPage.this, Welcome.class));
+                startActivity(new Intent(AboutPage.this, FirstCustomerPage.class));
             }
 
             drawerLayout.closeDrawer(GravityCompat.START);

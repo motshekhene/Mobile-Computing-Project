@@ -57,7 +57,7 @@ public class HelpPage extends AppCompatActivity {
             } else if (id == R.id.nav_help_support) {
                 // Already on HelpPage, do nothing or close drawer
             } else if (id == R.id.home) {
-                startActivity(new Intent(HelpPage.this, Welcome.class));
+                startActivity(new Intent(HelpPage.this, FirstCustomerPage.class));
             }
 
             drawerLayout.closeDrawer(GravityCompat.START);

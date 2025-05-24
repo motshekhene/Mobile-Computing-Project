@@ -35,6 +35,18 @@
                 android:orientation="vertical"
                 android:padding="24dp">
 
+                <!-- Back Button -->
+                <Button
+                    android:id="@+id/btnRestaurantBack1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:background="@color/design_default_color_secondary"
+                    android:drawableStart="@android:drawable/ic_media_previous"
+                    android:text="Back"
+                    android:textColor="@android:color/black" />
+
+                <!-- Title -->
                 <TextView
                     android:id="@+id/titleTextView"
                     android:layout_width="match_parent"
@@ -45,6 +57,7 @@
                     android:textSize="20sp"
                     android:textStyle="bold" />
 
+                <!-- Search Bar -->
                 <EditText
                     android:id="@+id/searchBar"
                     android:layout_width="match_parent"
@@ -55,11 +68,13 @@
                     android:hint="Search restaurants..."
                     android:padding="12dp" />
 
+                <!-- RecyclerView -->
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/restaurantRecyclerView"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content" />
 
+                <!-- Empty View -->
                 <TextView
                     android:id="@+id/emptyTextView"
                     android:layout_width="match_parent"
@@ -70,6 +85,7 @@
                     android:textColor="#FF0000"
                     android:textSize="16sp"
                     android:visibility="gone" />
+
             </LinearLayout>
         </androidx.core.widget.NestedScrollView>
     </LinearLayout>

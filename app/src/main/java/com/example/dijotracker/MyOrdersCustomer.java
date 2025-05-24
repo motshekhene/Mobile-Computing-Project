@@ -34,7 +34,7 @@ public class MyOrdersCustomer extends AppCompatActivity implements OrderAdapter.
 
         Button btnOrderBack = findViewById(R.id.btnBackCus);
         btnOrderBack.setOnClickListener(view -> {
-            Intent i = new Intent(MyOrdersCustomer.this, customer_profile.class);
+            Intent i = new Intent(MyOrdersCustomer.this, FirstCustomerPage.class);
             startActivity(i);
         });
     }

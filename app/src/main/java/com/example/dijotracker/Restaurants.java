@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 
@@ -55,7 +56,7 @@ public class Restaurants extends AppCompatActivity {
             } else if (id == R.id.nav_help_support) {
                 startActivity(new Intent(Restaurants.this, HelpPage.class));
             } else if (id == R.id.home) {
-                startActivity(new Intent(Restaurants.this, Welcome.class));
+                startActivity(new Intent(Restaurants.this, FirstCustomerPage.class));
             }
 
             drawerLayout.closeDrawer(GravityCompat.START);
@@ -97,6 +98,12 @@ public class Restaurants extends AppCompatActivity {
                 }, 100);
             }
             @Override public void afterTextChanged(Editable s) {}
+        });
+
+        Button btnRestaurantBack1 = findViewById(R.id.btnRestaurantBack1);
+        btnRestaurantBack1.setOnClickListener(view -> {
+            Intent i = new Intent(Restaurants.this, FirstCustomerPage.class);
+            startActivity(i);
         });
     }
 

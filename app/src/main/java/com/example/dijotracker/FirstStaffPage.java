@@ -43,7 +43,14 @@ public class FirstStaffPage extends AppCompatActivity {
         Button btnViewprofile = findViewById(R.id.btnViewAcc);
         btnViewprofile.setOnClickListener(view -> {
             Intent i = new Intent(FirstStaffPage.this, staff_profile.class);
-            i.putExtra("Staff_Id", staffId); // ✅ Already correct
+            i.putExtra("Staff_Id", staffId);
+            startActivity(i);
+        });
+
+        Button btnView4 = findViewById(R.id.btnView4);
+        btnView4.setOnClickListener(view -> {
+            Intent i = new Intent(FirstStaffPage.this, MyOrdersCustomer.class);
+            i.putExtra("Staff_Id", staffId);
             startActivity(i);
         });
     }
