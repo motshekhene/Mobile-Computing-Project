@@ -1,7 +1,10 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
     <style name="Base.Theme.DijoTracker" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your dark theme here. -->
-        <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
+        <!-- Customize your dark theme here -->
+        <item name="android:statusBarColor">@color/material_dynamic_primary0</item>
+        <item name="android:navigationBarColor">@color/material_dynamic_neutral60</item>
+        <item name="android:windowLightStatusBar">false</item>
     </style>
+
 </resources>

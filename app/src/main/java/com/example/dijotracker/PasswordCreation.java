@@ -2,9 +2,15 @@ package com.example.dijotracker;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.TextView;
 import android.widget.Toast;
+
+import org.json.JSONException;
+import org.json.JSONObject;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -13,6 +19,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import java.io.IOException;
+import java.util.regex.Pattern;
 
 import okhttp3.FormBody;
 import okhttp3.OkHttpClient;
@@ -23,6 +30,7 @@ import okhttp3.Response;
 public class PasswordCreation extends AppCompatActivity {
 
     private EditText edtEmail, edtPassword1, edtPassword2;
+    private TextView txtPassFeedback;
     private String fname, lname, age, gender, phone;
 
     @Override
@@ -37,7 +45,6 @@ public class PasswordCreation extends AppCompatActivity {
             return insets;
         });
 
-        // 🔹 Get data from previous activity
         Intent intent = getIntent();
         fname = intent.getStringExtra("fname");
         lname = intent.getStringExtra("lname");
@@ -45,21 +52,45 @@ public class PasswordCreation extends AppCompatActivity {
         gender = intent.getStringExtra("gender");
         phone = intent.getStringExtra("phone");
 
-        // 🔹 Link views
         edtEmail = findViewById(R.id.edtEmail1);
         edtPassword1 = findViewById(R.id.edtPassword1);
         edtPassword2 = findViewById(R.id.edtPassword2);
+        txtPassFeedback = findViewById(R.id.txtPassFeedback);
+
         Button btnBack3 = findViewById(R.id.btnBack3);
         Button btnsignupCustomer = findViewById(R.id.btnsignupCustomer);
         Button btnsignupStaff = findViewById(R.id.btnsignupStaff);
 
-        // 🔹 Back button
+        // Real-time password strength feedback while typing
+        edtPassword1.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+                // no-op
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                String feedback = getPasswordFeedback(s.toString());
+                if (feedback.equals("Password meets all requirements")) {
+                    txtPassFeedback.setTextColor(getResources().getColor(android.R.color.holo_green_dark));
+                    txtPassFeedback.setText(feedback);
+                } else {
+                    txtPassFeedback.setTextColor(getResources().getColor(android.R.color.holo_red_dark));
+                    txtPassFeedback.setText(feedback);
+                }
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+                // no-op
+            }
+        });
+
         btnBack3.setOnClickListener(view -> {
             Intent i = new Intent(PasswordCreation.this, SignUp.class);
             startActivity(i);
         });
 
-        // 🔹 Staff Sign-Up
         btnsignupStaff.setOnClickListener(view -> {
             String email = edtEmail.getText().toString().trim();
             String password1 = edtPassword1.getText().toString().trim();
@@ -70,7 +101,6 @@ public class PasswordCreation extends AppCompatActivity {
             sendDataToServer(fname, lname, age, gender, phone, email, password1);
         });
 
-        // 🔹 Customer Sign-Up
         btnsignupCustomer.setOnClickListener(view -> {
             String email = edtEmail.getText().toString().trim();
             String password1 = edtPassword1.getText().toString().trim();
@@ -82,7 +112,6 @@ public class PasswordCreation extends AppCompatActivity {
         });
     }
 
-    // 🔹 Validate inputs
     private boolean validateInputs(String email, String pass1, String pass2) {
         if (email.isEmpty() || pass1.isEmpty() || pass2.isEmpty()) {
             Toast.makeText(this, "Please fill all fields", Toast.LENGTH_SHORT).show();
@@ -94,10 +123,58 @@ public class PasswordCreation extends AppCompatActivity {
             return false;
         }
 
+        String passFeedback = getPasswordFeedback(pass1);
+        if (!passFeedback.equals("Password meets all requirements")) {
+            edtPassword1.setError("Please fix password issues.");
+            return false;
+        }
+
         return true;
     }
 
-    // 🔹 Send staff data
+    private String getPasswordFeedback(String password) {
+        StringBuilder feedback = new StringBuilder();
+
+        if (password.length() < 8) {
+            feedback.append("• At least 8 characters\n");
+        }
+        if (!containsUppercase(password)) {
+            feedback.append("• At least one uppercase letter\n");
+        }
+        if (!containsLowercase(password)) {
+            feedback.append("• At least one lowercase letter\n");
+        }
+        if (!containsDigit(password)) {
+            feedback.append("• At least one digit\n");
+        }
+        if (!containsSpecialChar(password)) {
+            feedback.append("• At least one special character\n");
+        }
+
+        if (feedback.length() == 0) {
+            return "Password meets all requirements";
+        } else {
+            return "Password must contain:\n" + feedback.toString().trim();
+        }
+    }
+
+    private boolean containsUppercase(String s) {
+        return Pattern.compile("[A-Z]").matcher(s).find();
+    }
+
+    private boolean containsLowercase(String s) {
+        return Pattern.compile("[a-z]").matcher(s).find();
+    }
+
+    private boolean containsDigit(String s) {
+        return Pattern.compile("\\d").matcher(s).find();
+    }
+
+    private boolean containsSpecialChar(String s) {
+        return Pattern.compile("[^a-zA-Z0-9]").matcher(s).find();
+    }
+
+    // Send staff data
     private void sendDataToServer(String fname, String lname, String age, String gender, String phone, String email, String password) {
         String url = "https://lamp.ms.wits.ac.za/home/s2840850/signup.php";
 
@@ -112,29 +189,45 @@ public class PasswordCreation extends AppCompatActivity {
                     .add("phone", phone)
                     .add("email", email)
                     .add("password", password)
-                    .add("staff_id", "STF" + (int)(Math.random() * 100000))
                     .build();
 
             Request request = new Request.Builder()
                     .url(url)
                     .post(formBody)
                     .build();
-
             try (Response response = client.newCall(request).execute()) {
                 String result = response.body().string();
-                runOnUiThread(() ->
-                        Toast.makeText(PasswordCreation.this, "Server response: " + result, Toast.LENGTH_LONG).show()
-                );
+
+                runOnUiThread(() -> {
+                    try {
+                        JSONObject json = new JSONObject(result);
+
+                        boolean success = json.optBoolean("success", false);
+                        String message = json.optString("message", "No message from server");
+
+                        if (success) {
+                            Toast.makeText(PasswordCreation.this, message, Toast.LENGTH_LONG).show();
+                            // Optionally, navigate to another activity here after successful signup
+                        } else {
+                            Toast.makeText(PasswordCreation.this, "Failed: " + message, Toast.LENGTH_LONG).show();
+                        }
+                    } catch (JSONException e) {
+                        e.printStackTrace();
+                        Toast.makeText(PasswordCreation.this, "Response parsing error", Toast.LENGTH_LONG).show();
+                    }
+                });
             } catch (IOException e) {
                 e.printStackTrace();
                 runOnUiThread(() ->
-                        Toast.makeText(PasswordCreation.this, "Network error", Toast.LENGTH_LONG).show()
+                        Toast.makeText(PasswordCreation.this, "Network error. Please try again.", Toast.LENGTH_LONG).show()
                 );
             }
+
+
         }).start();
     }
 
-    // 🔹 Send customer data
+    // Send customer data
     private void sendCustomerDataToServer(String fname, String lname, String age, String gender, String phone, String email, String password) {
         String url = "https://lamp.ms.wits.ac.za/home/s2840850/signup2.php";
 
@@ -158,15 +251,36 @@ public class PasswordCreation extends AppCompatActivity {
 
             try (Response response = client.newCall(request).execute()) {
                 String result = response.body().string();
-                runOnUiThread(() ->
-                        Toast.makeText(PasswordCreation.this, "Server response: " + result, Toast.LENGTH_LONG).show()
-                );
+
+                runOnUiThread(() -> {
+                    try {
+                        JSONObject json = new JSONObject(result);
+                        boolean success = json.optBoolean("success", false);
+                        String message = json.optString("message", "No message from server");
+
+                        if (success) {
+
+                            Toast.makeText(PasswordCreation.this, message, Toast.LENGTH_LONG).show();
+
+                            String customerId = json.optString("id", "");
+                            // Optionally handle customer ID here
+
+                        } else {
+
+                            Toast.makeText(PasswordCreation.this, "Failed: " + message, Toast.LENGTH_LONG).show();
+                        }
+                    } catch (JSONException e) {
+                        e.printStackTrace();
+                        Toast.makeText(PasswordCreation.this, "Invalid response format", Toast.LENGTH_LONG).show();
+                    }
+                });
             } catch (IOException e) {
                 e.printStackTrace();
                 runOnUiThread(() ->
                         Toast.makeText(PasswordCreation.this, "Network error: " + e.getMessage(), Toast.LENGTH_LONG).show()
                 );
             }
+
         }).start();
     }
 }
