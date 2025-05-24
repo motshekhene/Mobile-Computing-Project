@@ -20,6 +20,7 @@ import java.util.Map;
 public class customer_profile extends AppCompatActivity {
 
     private TextView customerId, customerName, customerLastName, customerAge, customerGender, customerPhone, customerEmail;
+    public String scustomerId, scustomerName, scustomerLastName, scustomerAge, scustomerGender, scustomerPhone, scustomerEmail;
     private int customerIdValue;
 
     @Override
@@ -57,13 +58,15 @@ public class customer_profile extends AppCompatActivity {
                             Toast.makeText(customer_profile.this, jsonResponse.getString("error"), Toast.LENGTH_SHORT).show();
                         } else {
                             // Update UI with data from server
-                            customerId.setText(String.valueOf(jsonResponse.getInt("Cus_Id")));
-                            customerName.setText(jsonResponse.getString("Cus_Fname"));
-                            customerLastName.setText(jsonResponse.getString("Cus_Lname"));
-                            customerAge.setText(String.valueOf(jsonResponse.getInt("Cus_Age")));
-                            customerGender.setText(jsonResponse.getString("Cus_Gender"));
-                            customerPhone.setText(jsonResponse.getString("Cus_Phone"));
-                            customerEmail.setText(jsonResponse.getString("Cus_Email"));
+                            scustomerId = String.valueOf(jsonResponse.getInt("Cus_Id"));
+                            scustomerName = jsonResponse.getString("Cus_Fname");
+                            scustomerAge = jsonResponse.getString("Cus_Lname");
+                            scustomerGender = jsonResponse.getString("Cus_Gender");
+                            scustomerPhone = jsonResponse.getString("Cus_Phone");
+                            scustomerEmail = jsonResponse.getString("Cus_Email");
+
+
+
                         }
                     } catch (JSONException e) {
                         e.printStackTrace();
@@ -79,6 +82,14 @@ public class customer_profile extends AppCompatActivity {
                 return params;
             }
         };
+
+        customerId.setText(scustomerId);
+        customerName.setText(scustomerName);
+        customerLastName.setText(scustomerLastName);
+        customerAge.setText(scustomerAge);
+        customerGender.setText(scustomerGender);
+        customerPhone.setText(scustomerPhone);
+        customerEmail.setText(scustomerEmail);
 
         RequestQueue queue = Volley.newRequestQueue(this);
         queue.add(request);

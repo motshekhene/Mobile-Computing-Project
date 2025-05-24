@@ -42,7 +42,8 @@ public class SignUp extends AppCompatActivity {
             String age = etAge.getText().toString().trim();
             String gender = spnGender.getSelectedItem().toString().trim();
 
-        //Function to
+        String sID = ""+ firstName.charAt(0)+ surname.charAt(0) + phone.charAt(0) + phone.charAt(1) + spnGender.getSelectedItem().toString().trim().charAt(0);
+        Toast.makeText(SignUp.this, "Your ID is:" + sID + " .Take note of it and keep it safe.", Toast.LENGTH_SHORT).show();
 
             if (firstName.isEmpty() || surname.isEmpty() || phone.isEmpty() || age.isEmpty()) {
                 Toast.makeText(SignUp.this, "Please fill in all fields", Toast.LENGTH_SHORT).show();
