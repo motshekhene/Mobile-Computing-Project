@@ -32,7 +32,7 @@ import java.util.Map;
 
 public class customer_profile extends AppCompatActivity {
 
-    private TextView customerId, customerName, customerLastName, customerAge, customerGender, customerPhone, customerEmail;
+    public TextView customerId, customerName, customerLastName, customerAge, customerGender, customerPhone, customerEmail;
     private String customerIdValue;
 
     private DrawerLayout drawerLayout;
@@ -93,6 +93,8 @@ public class customer_profile extends AppCompatActivity {
         customerGender = findViewById(R.id.customerGender);
         customerPhone = findViewById(R.id.customerPhone);
         customerEmail = findViewById(R.id.customerEmail);
+
+
 
         // Get customer ID from Intent extras
         customerIdValue = getIntent().getStringExtra("Cus_Id");
