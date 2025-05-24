@@ -16,7 +16,7 @@
             android:id="@+id/restaurant_toolbar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="?attr/colorPrimary"
+            android:background="#6F8B95"
             android:title="Restaurants"
             android:titleTextColor="@android:color/white"
             app:popupTheme="@style/ThemeOverlay.AppCompat.Light" />

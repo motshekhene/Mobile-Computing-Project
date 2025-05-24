@@ -21,13 +21,12 @@
             android:id="@+id/toolbar"
             android:layout_width="0dp"
             android:layout_height="?attr/actionBarSize"
-            android:background="?attr/colorPrimary"
+            android:background="#7398A9"
             android:title="First Customer Page"
             android:titleTextColor="@android:color/white"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            />
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 
         <!-- Existing content moved down below Toolbar -->
         <TextView
@@ -74,7 +73,7 @@
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="120dp"
             android:layout_marginBottom="33dp"
-            android:backgroundTint="#6200EE"
+            android:backgroundTint="#03A9F4"
             android:text="View/Edit Account"
             android:textColor="#FFFFFF"
             app:layout_constraintBottom_toTopOf="@+id/btnOrders3"
@@ -88,7 +87,7 @@
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="120dp"
             android:layout_marginBottom="25dp"
-            android:backgroundTint="#6200EE"
+            android:backgroundTint="#03A9F4"
             android:text="View Orders"
             android:textColor="#FFFFFF"
             app:layout_constraintBottom_toTopOf="@+id/btnRes3"
@@ -102,7 +101,7 @@
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="120dp"
             android:layout_marginBottom="52dp"
-            android:backgroundTint="#6200EE"
+            android:backgroundTint="#03A9F4"
             android:text="View Restaurants"
             android:textColor="#FFFFFF"
             app:layout_constraintBottom_toTopOf="@+id/btnBack0"
@@ -116,6 +115,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="20dp"
             android:layout_marginBottom="59dp"
+            android:backgroundTint="#4CAF50"
             android:text="Back"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"

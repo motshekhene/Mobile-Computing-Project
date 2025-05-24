@@ -3,14 +3,22 @@ package com.example.dijotracker;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
-import android.widget.*;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.RadioGroup;
+import android.widget.TextView;
+import android.widget.Toast;
+
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.android.volley.*;
-import com.android.volley.toolbox.*;
+import com.android.volley.Request;
+import com.android.volley.RequestQueue;
+import com.android.volley.toolbox.StringRequest;
+import com.android.volley.toolbox.Volley;
 
 import org.json.JSONException;
 import org.json.JSONObject;
+
 import java.util.HashMap;
 import java.util.Map;
 
@@ -46,13 +54,20 @@ public class LogInPage extends AppCompatActivity {
             }
 
             String role = (selectedId == R.id.radioCustomer) ? "Customer" : "Staff";
-            Log.d("Login Debug", "Selected role: " + role);
             loginUser(email, password, role);
         });
 
         TextView txtSignUp1 = findViewById(R.id.txtSignUp1);
         txtSignUp1.setOnClickListener(view -> {
+            int selectedId = userTypeRadioGroup.getCheckedRadioButtonId();
+            if (selectedId == -1) {
+                Toast.makeText(this, "Please select user type before signing up", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            String role = (selectedId == R.id.radioCustomer) ? "Customer" : "Staff";
+
             Intent i = new Intent(LogInPage.this, SignUp.class);
+            i.putExtra("role", role);  // pass role to SignUp -> then to PasswordCreation
             startActivity(i);
         });
     }
@@ -69,21 +84,19 @@ public class LogInPage extends AppCompatActivity {
                         if (json.has("error")) {
                             Toast.makeText(LogInPage.this, json.getString("error"), Toast.LENGTH_SHORT).show();
                         } else if (json.has("status") && json.getString("status").equals("success")) {
-                            String cusId = json.getString("id");
-                            String staffId = json.getString("id");
+                            String userId = json.getString("id");
 
+                            Intent intent;
                             if (role.equals("Customer")) {
-                                Intent intent = new Intent(LogInPage.this, FirstCustomerPage.class);
-                                intent.putExtra("Cus_Id", cusId);
-                                startActivity(intent);
-
-                            } else if (role.equals("Staff")) {
-                                Intent intent = new Intent(LogInPage.this, FirstStaffPage.class);
-                                intent.putExtra("Staff_Id", staffId);
-                                startActivity(intent);
+                                intent = new Intent(LogInPage.this, FirstCustomerPage.class);
+                                intent.putExtra("Cus_Id", userId);
                             } else {
-                                Toast.makeText(LogInPage.this, "Unknown role", Toast.LENGTH_SHORT).show();
+                                intent = new Intent(LogInPage.this, FirstStaffPage.class);
+                                intent.putExtra("Staff_Id", userId);
                             }
+                            startActivity(intent);
+                        } else {
+                            Toast.makeText(LogInPage.this, "Unexpected response from server", Toast.LENGTH_SHORT).show();
                         }
                     } catch (JSONException e) {
                         e.printStackTrace();
