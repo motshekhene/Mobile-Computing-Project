@@ -25,7 +25,7 @@ public class SignUp extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
 
-        Deactivate();
+
 
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_sign_up);
@@ -111,6 +111,8 @@ public class SignUp extends AppCompatActivity {
             intent.putExtra("phone", phone);
             intent.putExtra("role", role); // pass the selected role
             startActivity(intent);
+
+            Deactivate();
         });
 
         Button btnBack2 = findViewById(R.id.btnBack2);

@@ -39,7 +39,7 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.OrderViewHol
         Order currentOrder = orderList.get(position);
         holder.customerNameTextView.setText(currentOrder.getCustomerName());
 
-        String details = "Staff: " +currentOrder.getStaffID() + " | Type: " + currentOrder.getOrderType();
+        String details = "Staff ID: " +currentOrder.getStaffID() + " | Type: " + currentOrder.getOrderType();
         holder.orderDetailsTextView.setText(details);
 
         holder.orderTimeTextView.setText(currentOrder.getOrderTime());
