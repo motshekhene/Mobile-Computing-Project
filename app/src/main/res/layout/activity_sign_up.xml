@@ -72,9 +72,30 @@
                 android:src="@drawable/_60_f_608468813_ggc0howinskvacsnftcdpb03w81qi1nz__1_" />
         </LinearLayout>
 
+        <RadioGroup
+            android:id="@+id/rdRole"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:orientation="horizontal">
+
+            <RadioButton
+                android:id="@+id/rbCustomer"
+                android:layout_width="178dp"
+                android:layout_height="wrap_content"
+                android:buttonTint="#4CAF50"
+                android:text="Customer" />
+
+            <RadioButton
+                android:id="@+id/rbStaff"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:buttonTint="#4CAF50"
+                android:text="Staff" />
+        </RadioGroup>
+
         <Space
             android:layout_width="match_parent"
-            android:layout_height="36dp" />
+            android:layout_height="14dp" />
 
         <Space
             android:layout_width="match_parent"
@@ -153,7 +174,7 @@
 
         <Space
             android:layout_width="match_parent"
-            android:layout_height="29dp" />
+            android:layout_height="14dp" />
 
         <LinearLayout
             android:layout_width="269dp"

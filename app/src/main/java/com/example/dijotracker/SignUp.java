@@ -5,7 +5,10 @@ import android.os.Bundle;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.RadioButton;
+import android.widget.RadioGroup;
 import android.widget.Spinner;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -14,6 +17,9 @@ public class SignUp extends AppCompatActivity {
     private EditText etFirstName, etSurname, etPhone, etAge;
     private Spinner spnGender;
     private Button btnContinue;
+
+    private RadioGroup radioGroupUserType;
+    private RadioButton rbCustomer, rbStaff;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -27,6 +33,10 @@ public class SignUp extends AppCompatActivity {
         spnGender = findViewById(R.id.spnGender1);
         btnContinue = findViewById(R.id.btnContinue);
 
+        radioGroupUserType = findViewById(R.id.rdRole);
+        rbCustomer = findViewById(R.id.rbCustomer);
+        rbStaff = findViewById(R.id.rbStaff);
+
         ArrayAdapter<String> adapter = new ArrayAdapter<>(this,
                 android.R.layout.simple_spinner_item,
                 new String[]{"Male", "Female", "Other"});
@@ -34,7 +44,6 @@ public class SignUp extends AppCompatActivity {
         spnGender.setAdapter(adapter);
 
         btnContinue.setOnClickListener(view -> {
-            // Clear previous errors first
             etPhone.setError(null);
             etAge.setError(null);
 
@@ -54,13 +63,11 @@ public class SignUp extends AppCompatActivity {
 
             boolean valid = true;
 
-            // Phone number must be exactly 10 digits
             if (!phone.matches("\\d{10}")) {
                 etPhone.setError("Phone number must be exactly 10 digits");
                 valid = false;
             }
 
-            // Age must be number >= 13
             int age = 0;
             try {
                 age = Integer.parseInt(ageStr);
@@ -73,15 +80,25 @@ public class SignUp extends AppCompatActivity {
                 valid = false;
             }
 
+            // Check if a role is selected
+            int selectedRoleId = radioGroupUserType.getCheckedRadioButtonId();
+            if (selectedRoleId == -1) {
+                Toast.makeText(this, "Please select a role", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            String role = (selectedRoleId == R.id.rbCustomer) ? "Customer" : "Staff";
+
             if (!valid) return;
 
-            // All good, proceed
+            // Proceed to PasswordCreation
             Intent intent = new Intent(SignUp.this, PasswordCreation.class);
             intent.putExtra("fname", firstName);
             intent.putExtra("lname", surname);
             intent.putExtra("age", String.valueOf(age));
             intent.putExtra("gender", gender);
             intent.putExtra("phone", phone);
+            intent.putExtra("role", role); // pass the selected role
             startActivity(intent);
         });
 

@@ -59,15 +59,8 @@ public class LogInPage extends AppCompatActivity {
 
         TextView txtSignUp1 = findViewById(R.id.txtSignUp1);
         txtSignUp1.setOnClickListener(view -> {
-            int selectedId = userTypeRadioGroup.getCheckedRadioButtonId();
-            if (selectedId == -1) {
-                Toast.makeText(this, "Please select user type before signing up", Toast.LENGTH_SHORT).show();
-                return;
-            }
-            String role = (selectedId == R.id.radioCustomer) ? "Customer" : "Staff";
-
+            // Don't pass role from here anymore; let SignUp handle it
             Intent i = new Intent(LogInPage.this, SignUp.class);
-            i.putExtra("role", role);  // pass role to SignUp -> then to PasswordCreation
             startActivity(i);
         });
     }
@@ -87,7 +80,7 @@ public class LogInPage extends AppCompatActivity {
                             String userId = json.getString("id");
 
                             Intent intent;
-                            if (role.equals("Customer")) {
+                            if (role.equalsIgnoreCase("Customer")) {
                                 intent = new Intent(LogInPage.this, FirstCustomerPage.class);
                                 intent.putExtra("Cus_Id", userId);
                             } else {
