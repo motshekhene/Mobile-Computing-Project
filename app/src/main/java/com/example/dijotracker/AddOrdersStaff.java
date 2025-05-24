@@ -40,7 +40,7 @@ public class AddOrdersStaff extends AppCompatActivity {
     private Runnable sliderRunnable;
     private List<Integer> imageList;
 
-    private EditText edtCustomerName, edtCustomerID, edtOrderType;
+    private EditText edtCustomerName, edtCustomerID, edtOrderType,edtStaffID;
     private Button btnAddOrder, btnViewOrders;
 
     private TextView orderTimeTextView;
@@ -102,6 +102,7 @@ public class AddOrdersStaff extends AppCompatActivity {
         edtOrderType = findViewById(R.id.edtOrderType);
         btnAddOrder = findViewById(R.id.btnAddOrder);
         btnViewOrders = findViewById(R.id.btnViewOrders);
+        edtStaffID=findViewById(R.id.edtStaffID);
 
         // Live time updater
         timeHandler = new Handler(Looper.getMainLooper());
@@ -126,8 +127,9 @@ public class AddOrdersStaff extends AppCompatActivity {
             String customerName = edtCustomerName.getText().toString().trim();
             String customerID = edtCustomerID.getText().toString().trim();
             String orderType = edtOrderType.getText().toString().trim();
+            String StaffID=edtStaffID.getText().toString().trim();
 
-            if (customerName.isEmpty() || customerID.isEmpty() || orderType.isEmpty()) {
+            if (customerName.isEmpty() || customerID.isEmpty() || orderType.isEmpty() || StaffID.isEmpty()) {
                 Toast.makeText(AddOrdersStaff.this, "Please fill in all fields", Toast.LENGTH_SHORT).show();
             } else {
                 String orderTime = new SimpleDateFormat("dd-MM-yyyy HH:mm:ss", Locale.getDefault()).format(new Date());
@@ -135,6 +137,7 @@ public class AddOrdersStaff extends AppCompatActivity {
                 String message = "Customer Name: " + customerName +
                         "\nCustomer ID: " + customerID +
                         "\nOrder Type: " + orderType +
+                        "\nStaffID :"+StaffID+
                         "\nOrder Time: " + orderTime;
 
                 SpannableString spannableMessage = new SpannableString(message);
@@ -149,7 +152,7 @@ public class AddOrdersStaff extends AppCompatActivity {
                         .setTitle("Confirm Order")
                         .setMessage(spannableMessage)
                         .setPositiveButton("Confirm", (dialog, which) -> {
-                            Order newOrder = new Order(customerName, customerID, orderType, orderTime);
+                            Order newOrder = new Order(customerName, customerID, orderType, orderTime,StaffID);
                             OrderStorage.addOrder(newOrder);
 
                             Toast.makeText(AddOrdersStaff.this, "Order added successfully!", Toast.LENGTH_SHORT).show();
@@ -157,6 +160,7 @@ public class AddOrdersStaff extends AppCompatActivity {
                             edtCustomerName.setText("");
                             edtCustomerID.setText("");
                             edtOrderType.setText("");
+                            edtStaffID.setText("");
                         })
                         .setNegativeButton("Cancel", null)
                         .show();
