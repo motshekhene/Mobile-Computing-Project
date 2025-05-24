@@ -9,6 +9,7 @@
     tools:context=".SignUp">
 
     <LinearLayout
+        android:id="@+id/linearLayout"
         android:layout_width="409dp"
         android:layout_height="731dp"
         android:orientation="vertical"
@@ -16,7 +17,8 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.0"
-        app:layout_constraintStart_toStartOf="parent">
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
 
         <Button
             android:id="@+id/btnBack2"
@@ -93,6 +95,7 @@
             android:layout_width="307dp"
             android:layout_height="46dp"
             android:background="@drawable/edit_box_edits"
+            android:drawableStart="@drawable/baseline_attach_email_24"
             android:hint=" Surname"
             android:inputType="text" />
 
@@ -115,7 +118,7 @@
         <Spinner
             android:id="@+id/spnGender1"
             android:layout_width="176dp"
-            android:layout_height="46dp"
+            android:layout_height="42dp"
             android:background="@drawable/edit_box_edits" />
 
         <Space
