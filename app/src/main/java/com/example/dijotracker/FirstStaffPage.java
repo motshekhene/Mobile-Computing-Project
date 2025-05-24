@@ -20,28 +20,31 @@ public class FirstStaffPage extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_staff_page);
+
+        // Get the Staff_Id passed from LogInPage
         String staffId = getIntent().getStringExtra("Staff_Id");
 
-
+        // Ensure layout fits system windows properly
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
 
-        Button btnAddOrder4=(Button) findViewById(R.id.btnAddOrder4);
+        // Add Orders button
+        Button btnAddOrder4 = findViewById(R.id.btnAddOrder4);
         btnAddOrder4.setOnClickListener(view -> {
             Intent i = new Intent(FirstStaffPage.this, AddOrdersStaff.class);
+            i.putExtra("Staff_Id", staffId); // ✅ Pass Staff_Id
             startActivity(i);
         });
+
+        // View Profile button
         Button btnViewprofile = findViewById(R.id.btnViewAcc);
         btnViewprofile.setOnClickListener(view -> {
             Intent i = new Intent(FirstStaffPage.this, staff_profile.class);
-            i.putExtra("Staff_Id", staffId);
+            i.putExtra("Staff_Id", staffId); // ✅ Already correct
             startActivity(i);
         });
-
-
-
     }
 }
