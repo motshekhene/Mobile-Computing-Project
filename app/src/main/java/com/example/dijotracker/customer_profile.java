@@ -45,6 +45,7 @@ public class customer_profile extends AppCompatActivity {
 
         // Fetch profile from server
         fetchCustomerProfile(customerIdValue);
+        Display();
     }
 
     private void fetchCustomerProfile(int cusId) {
@@ -83,6 +84,14 @@ public class customer_profile extends AppCompatActivity {
             }
         };
 
+
+        //k
+
+        RequestQueue queue = Volley.newRequestQueue(this);
+        queue.add(request);
+    }
+
+    private void Display(){
         customerId.setText(scustomerId);
         customerName.setText(scustomerName);
         customerLastName.setText(scustomerLastName);
@@ -90,9 +99,5 @@ public class customer_profile extends AppCompatActivity {
         customerGender.setText(scustomerGender);
         customerPhone.setText(scustomerPhone);
         customerEmail.setText(scustomerEmail);
-        //k
-
-        RequestQueue queue = Volley.newRequestQueue(this);
-        queue.add(request);
     }
 }
