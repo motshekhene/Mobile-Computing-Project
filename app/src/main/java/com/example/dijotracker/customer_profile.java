@@ -1,28 +1,15 @@
 package com.example.dijotracker;
 
-import android.content.Intent;
 import android.os.Bundle;
-import android.util.Log;
-import android.view.MenuItem;
-import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.annotation.NonNull;
-import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.appcompat.widget.Toolbar;
-import androidx.core.graphics.Insets;
-import androidx.core.view.GravityCompat;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
-import androidx.drawerlayout.widget.DrawerLayout;
 
 import com.android.volley.Request;
 import com.android.volley.RequestQueue;
 import com.android.volley.toolbox.StringRequest;
 import com.android.volley.toolbox.Volley;
-import com.google.android.material.navigation.NavigationView;
 
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -32,60 +19,15 @@ import java.util.Map;
 
 public class customer_profile extends AppCompatActivity {
 
-    public TextView customerId, customerName, customerLastName, customerAge, customerGender, customerPhone, customerEmail;
-    private String customerIdValue;
-
-    private DrawerLayout drawerLayout;
-    private NavigationView navigationView;
-    private Toolbar toolbar;
-    private ActionBarDrawerToggle toggle;
+    private TextView customerId, customerName, customerLastName, customerAge, customerGender, customerPhone, customerEmail;
+    public String scustomerId, scustomerName, scustomerLastName, scustomerAge, scustomerGender, scustomerPhone, scustomerEmail;
+    private int customerIdValue;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        // Make sure this matches your XML layout filename (e.g. customer_profile.xml)
         setContentView(R.layout.activity_customer_profile);
 
-        // Setup toolbar
-        toolbar = findViewById(R.id.toolbar);
-        setSupportActionBar(toolbar);
-
-
-        drawerLayout = findViewById(R.id.drawer_layout);
-        navigationView = findViewById(R.id.nav_view);
-
-        // Setup hamburger toggle
-        toggle = new ActionBarDrawerToggle(this, drawerLayout, toolbar,
-                R.string.navigation_drawer_open, R.string.navigation_drawer_close);
-        drawerLayout.addDrawerListener(toggle);
-        toggle.syncState();
-
-        // Handle window insets on the drawer layout itself (or you can assign an ID to root LinearLayout)
-        ViewCompat.setOnApplyWindowInsetsListener(drawerLayout, (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
-
-        // Handle navigation drawer clicks
-        navigationView.setNavigationItemSelectedListener(item -> {
-            int id = item.getItemId();
-
-            if (id == R.id.nav_about_us) {
-                startActivity(new Intent(customer_profile.this, AboutPage.class));
-            } else if (id == R.id.restaurants) {
-                startActivity(new Intent(customer_profile.this, Restaurants.class));
-            } else if (id == R.id.nav_help_support) {
-                startActivity(new Intent(customer_profile.this, HelpPage.class));
-            } else if (id == R.id.home) {
-                startActivity(new Intent(customer_profile.this, Welcome.class));
-            }
-
-            drawerLayout.closeDrawer(GravityCompat.START);
-            return true;
-        });
-
-        // Initialize customer info views
         customerId = findViewById(R.id.customerId);
         customerName = findViewById(R.id.customerName);
         customerLastName = findViewById(R.id.customerLastName);
@@ -94,74 +36,63 @@ public class customer_profile extends AppCompatActivity {
         customerPhone = findViewById(R.id.customerPhone);
         customerEmail = findViewById(R.id.customerEmail);
 
-
-
-        // Get customer ID from Intent extras
-        customerIdValue = getIntent().getStringExtra("Cus_Id");
-        Log.d("CustomerProfile", "Received Cus_Id: " + customerIdValue);
-
-        if (customerIdValue == null || customerIdValue.isEmpty()) {
-            Toast.makeText(this, "Customer ID is missing", Toast.LENGTH_SHORT).show();
+        // Get Cus_Id from intent
+        customerIdValue = getIntent().getIntExtra("Cus_Id", -1);
+        if (customerIdValue == -1) {
+            Toast.makeText(this, "Customer ID missing", Toast.LENGTH_SHORT).show();
             return;
         }
 
+        // Fetch profile from server
         fetchCustomerProfile(customerIdValue);
-
-        Button btnBack00 = findViewById(R.id.btnBack00);
-        btnBack00.setOnClickListener(view -> {
-            Intent i = new Intent(customer_profile.this, FirstCustomerPage.class);
-            startActivity(i);
-        });
     }
 
-    private void fetchCustomerProfile(String cusId) {
+    private void fetchCustomerProfile(int cusId) {
         String url = "https://lamp.ms.wits.ac.za/home/s2840850/cus_profile.php";
 
         StringRequest request = new StringRequest(Request.Method.POST, url,
                 response -> {
-                    Log.d("Server Response", response);
                     try {
-                        JSONObject json = new JSONObject(response);
-                        if (json.has("error")) {
-                            Toast.makeText(customer_profile.this, json.getString("error"), Toast.LENGTH_SHORT).show();
+                        JSONObject jsonResponse = new JSONObject(response);
+                        if (jsonResponse.has("error")) {
+                            Toast.makeText(customer_profile.this, jsonResponse.getString("error"), Toast.LENGTH_SHORT).show();
                         } else {
-                            customerId.setText(json.optString("Cus_Id", "N/A"));
-                            customerName.setText(json.optString("Cus_Fname", "N/A"));
-                            customerLastName.setText(json.optString("Cus_Lname", "N/A"));
-                            customerAge.setText(json.optString("Cus_Age", "Unknown"));
-                            customerGender.setText(json.optString("Cus_Gender", "Unknown"));
-                            customerPhone.setText(json.optString("Cus_Phone", "No phone"));
-                            customerEmail.setText(json.optString("Cus_Email", "No email"));
+                            // Update UI with data from server
+                            scustomerId = String.valueOf(jsonResponse.getInt("Cus_Id"));
+                            scustomerName = jsonResponse.getString("Cus_Fname");
+                            scustomerAge = jsonResponse.getString("Cus_Lname");
+                            scustomerGender = jsonResponse.getString("Cus_Gender");
+                            scustomerPhone = jsonResponse.getString("Cus_Phone");
+                            scustomerEmail = jsonResponse.getString("Cus_Email");
+
+
+
                         }
                     } catch (JSONException e) {
-                        Log.e("JSON Error", "Parsing error: " + e.getMessage());
+                        e.printStackTrace();
                         Toast.makeText(customer_profile.this, "Parsing error", Toast.LENGTH_SHORT).show();
                     }
                 },
-                error -> {
-                    String errorMsg = error.getMessage();
-                    Log.e("Volley Error", "Error: " + errorMsg);
-                    Toast.makeText(customer_profile.this, "Request failed: " + (errorMsg != null ? errorMsg : "Unknown error"), Toast.LENGTH_SHORT).show();
-                }
+                error -> Toast.makeText(customer_profile.this, "Request error: " + error.getMessage(), Toast.LENGTH_SHORT).show()
         ) {
             @Override
             protected Map<String, String> getParams() {
                 Map<String, String> params = new HashMap<>();
-                params.put("Cus_Id", cusId);
+                params.put("Cus_Id", String.valueOf(cusId));  // pass customer ID
                 return params;
             }
         };
 
+        customerId.setText(scustomerId);
+        customerName.setText(scustomerName);
+        customerLastName.setText(scustomerLastName);
+        customerAge.setText(scustomerAge);
+        customerGender.setText(scustomerGender);
+        customerPhone.setText(scustomerPhone);
+        customerEmail.setText(scustomerEmail);
+        //k
+
         RequestQueue queue = Volley.newRequestQueue(this);
         queue.add(request);
-    }
-
-    @Override
-    public void onBackPressed() {
-        if (drawerLayout.isDrawerOpen(GravityCompat.START)) {
-            drawerLayout.closeDrawer(GravityCompat.START);
-        } else {
-            super.onBackPressed();
-        }
     }
 }
