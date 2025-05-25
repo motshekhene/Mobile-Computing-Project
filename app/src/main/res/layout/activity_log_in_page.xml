@@ -41,6 +41,7 @@
         android:layout_height="wrap_content"
         android:gravity="center"
         android:text="Log-in"
+        android:textStyle="bold"
         android:textColor="@color/design_default_color_secondary"
         android:textSize="20sp"
         app:layout_constraintEnd_toEndOf="parent"
@@ -55,6 +56,7 @@
         android:layout_marginTop="16dp"
         android:paddingStart="16dp"
         android:text="Select role:"
+        android:textStyle="bold"
         android:textColor="@color/design_default_color_secondary"
         android:textSize="16sp"
         app:layout_constraintEnd_toEndOf="parent"
@@ -77,10 +79,12 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:checked="true"
+            android:textStyle="bold"
             android:text="Customer" />
 
         <RadioButton
             android:id="@+id/radioStaff"
+            android:textStyle="bold"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Staff" />
@@ -145,7 +149,7 @@
         android:layout_height="48dp"
         android:layout_marginHorizontal="32dp"
         android:layout_marginTop="16dp"
-        android:backgroundTint="#673AB7"
+        android:backgroundTint="@color/design_default_color_secondary"
         android:text="Continue"
         android:textColor="#FFFFFF"
         app:layout_constraintEnd_toEndOf="parent"
