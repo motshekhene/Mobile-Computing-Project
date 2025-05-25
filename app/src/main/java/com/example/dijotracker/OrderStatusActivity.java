@@ -9,6 +9,14 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.android.volley.Request;
+import com.android.volley.RequestQueue;
+import com.android.volley.toolbox.StringRequest;
+import com.android.volley.toolbox.Volley;
+
+import java.util.HashMap;
+import java.util.Map;
+
 public class OrderStatusActivity extends AppCompatActivity {
 
     private TextView tvOrderInfo;
@@ -20,7 +28,7 @@ public class OrderStatusActivity extends AppCompatActivity {
     private String currentStatus;
 
     // Order info variables
-    private String customerName, orderType, orderTime;
+    private String customerName, orderType, orderTime, customerID;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -37,7 +45,7 @@ public class OrderStatusActivity extends AppCompatActivity {
 
         // Get order data from Intent extras
         customerName = getIntent().getStringExtra("orderCustomerName");
-        String customerID = getIntent().getStringExtra("orderCustomerID"); // if needed
+        customerID = getIntent().getStringExtra("orderCustomerID"); // now accessible in whole class
         orderType = getIntent().getStringExtra("orderType");
         orderTime = getIntent().getStringExtra("orderTime");
         currentStatus = getIntent().getStringExtra("orderStatus");
@@ -83,8 +91,12 @@ public class OrderStatusActivity extends AppCompatActivity {
 
             if (!newStatus.isEmpty()) {
                 currentStatus = newStatus;
-                Toast.makeText(this, "Status updated to: " + newStatus, Toast.LENGTH_SHORT).show();
                 updateOrderInfoText();
+
+                // ✅ Update in database
+                updateStatusInDatabase(customerID, newStatus);
+
+                Toast.makeText(this, "Status updated to: " + newStatus, Toast.LENGTH_SHORT).show();
 
                 if ("Collected".equals(newStatus)) {
                     disableStatusControls();
@@ -109,5 +121,26 @@ public class OrderStatusActivity extends AppCompatActivity {
         radioReady.setEnabled(false);
         radioCollected.setEnabled(false);
         btnUpdateStatus.setEnabled(false);
+    }
+
+    // ✅ Add this method outside onCreate()
+    private void updateStatusInDatabase(String customerID, String newStatus) {
+        String url = "https://lamp.ms.wits.ac.za/home/s2840850/update_order_status.php"; // 🔁 Replace with your actual server URL
+
+        RequestQueue queue = Volley.newRequestQueue(this);
+        StringRequest postRequest = new StringRequest(Request.Method.POST, url,
+                response -> Toast.makeText(OrderStatusActivity.this, "Database updated successfully", Toast.LENGTH_SHORT).show(),
+                error -> Toast.makeText(OrderStatusActivity.this, "Failed to update database", Toast.LENGTH_SHORT).show()
+        ) {
+            @Override
+            protected Map<String, String> getParams() {
+                Map<String, String> params = new HashMap<>();
+                params.put("customerID", customerID);
+                params.put("status", newStatus);
+                return params;
+            }
+        };
+
+        queue.add(postRequest);
     }
 }
