@@ -1,6 +1,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools">
-<uses-permission android:name="android.permission.INTERNET"/>
+    xmlns:tools="http://schemas.android.com/tools"
+    package="com.example.dijotracker">
+
+    <uses-permission android:name="android.permission.INTERNET"/>
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -12,30 +15,28 @@
         android:theme="@style/Theme.DijoTracker"
         tools:targetApi="31">
 
-        <!-- ✅ AdMob App ID -->
+        <!-- AdMob App ID -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
             android:value="ca-app-pub-3940256099942544~3347511713" />
 
-        <!-- ✅ Activities -->
+        <!-- Activities -->
 
         <activity android:name=".SignUp" android:exported="false" />
         <activity android:name=".Restaurants" android:exported="true"/>
         <activity android:name=".FirstCustomerPage" android:exported="true"/>
         <activity android:name=".OrdersListActivity" android:exported="true"/>
         <activity android:name=".OrderStatusActivity" android:exported="true"/>
-         <activity android:name=".LogInPage" android:exported="false" />
+        <activity android:name=".LogInPage" android:exported="false" />
         <activity android:name=".FirstStaffPage" android:exported="true"/>
         <activity android:name=".customer_profile" android:exported="true"/>
         <activity android:name=".staff_profile" android:exported="true" />
         <activity android:name=".MyOrdersCustomer" android:exported="true" />
         <activity android:name=".PasswordCreation" android:exported="true" />
         <activity android:name=".Order" android:exported="true" />
-
         <activity android:name=".AddOrdersStaff" android:exported="true" />
         <activity android:name=".HelpPage" android:exported="true" />
-
-<activity android:name=".AboutPage" android:exported="true"/>
+        <activity android:name=".AboutPage" android:exported="true"/>
         <activity android:name=".Welcome" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

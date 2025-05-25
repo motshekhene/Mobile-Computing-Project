@@ -7,7 +7,6 @@ import android.text.TextWatcher;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -17,6 +16,8 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+
+import com.google.android.material.snackbar.Snackbar;
 
 import java.io.IOException;
 import java.util.regex.Pattern;
@@ -59,12 +60,10 @@ public class PasswordCreation extends AppCompatActivity {
         txtPassFeedback = findViewById(R.id.txtPassFeedback);
 
         Button btnBack3 = findViewById(R.id.btnBack3);
-        Button btnSignUp = findViewById(R.id.btnCreate); // Only one button now
+        Button btnSignUp = findViewById(R.id.btnCreate);
 
-        // Password strength feedback
         edtPassword1.addTextChangedListener(new TextWatcher() {
-            @Override
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
                 String feedback = getPasswordFeedback(s.toString());
@@ -75,8 +74,7 @@ public class PasswordCreation extends AppCompatActivity {
                 }
                 txtPassFeedback.setText(feedback);
             }
-            @Override
-            public void afterTextChanged(Editable s) {}
+            @Override public void afterTextChanged(Editable s) {}
         });
 
         btnBack3.setOnClickListener(view -> {
@@ -95,19 +93,19 @@ public class PasswordCreation extends AppCompatActivity {
             } else if ("Customer".equalsIgnoreCase(role)) {
                 sendCustomerDataToServer(fname, lname, age, gender, phone, email, password1);
             } else {
-                Toast.makeText(this, "Unknown user role", Toast.LENGTH_SHORT).show();
+                Snackbar.make(findViewById(R.id.main), "Unknown user role", Snackbar.LENGTH_LONG).show();
             }
         });
     }
 
     private boolean validateInputs(String email, String pass1, String pass2) {
         if (email.isEmpty() || pass1.isEmpty() || pass2.isEmpty()) {
-            Toast.makeText(this, "Please fill all fields", Toast.LENGTH_SHORT).show();
+            Snackbar.make(findViewById(R.id.main), "Please fill all fields", Snackbar.LENGTH_LONG).show();
             return false;
         }
 
         if (!pass1.equals(pass2)) {
-            Toast.makeText(this, "Passwords do not match", Toast.LENGTH_SHORT).show();
+            Snackbar.make(findViewById(R.id.main), "Passwords do not match", Snackbar.LENGTH_LONG).show();
             return false;
         }
 
@@ -146,20 +144,24 @@ public class PasswordCreation extends AppCompatActivity {
             Request request = new Request.Builder().url(url).post(formBody).build();
             try (Response response = client.newCall(request).execute()) {
                 String result = response.body().string();
+
                 runOnUiThread(() -> {
                     try {
                         JSONObject json = new JSONObject(result);
                         if (json.optBoolean("success", false)) {
-                            Toast.makeText(PasswordCreation.this, json.optString("message", "Success"), Toast.LENGTH_LONG).show();
+                            Snackbar.make(findViewById(R.id.main), json.optString("message", "Success"), Snackbar.LENGTH_LONG).show();
+                            Intent intent = new Intent(PasswordCreation.this, FirstStaffPage.class);
+                            startActivity(intent);
+                            finish();
                         } else {
-                            Toast.makeText(PasswordCreation.this, "Failed: " + json.optString("message", "Error"), Toast.LENGTH_LONG).show();
+                            Snackbar.make(findViewById(R.id.main), "Failed: " + json.optString("message", "Error"), Snackbar.LENGTH_LONG).show();
                         }
                     } catch (JSONException e) {
-                        Toast.makeText(PasswordCreation.this, "Response parsing error", Toast.LENGTH_LONG).show();
+                        Snackbar.make(findViewById(R.id.main), "Invalid response format", Snackbar.LENGTH_LONG).show();
                     }
                 });
             } catch (IOException e) {
-                runOnUiThread(() -> Toast.makeText(PasswordCreation.this, "Network error", Toast.LENGTH_LONG).show());
+                runOnUiThread(() -> Snackbar.make(findViewById(R.id.main), "Network error: " + e.getMessage(), Snackbar.LENGTH_LONG).show());
             }
         }).start();
     }
@@ -177,20 +179,25 @@ public class PasswordCreation extends AppCompatActivity {
             Request request = new Request.Builder().url(url).post(formBody).build();
             try (Response response = client.newCall(request).execute()) {
                 String result = response.body().string();
+
                 runOnUiThread(() -> {
                     try {
                         JSONObject json = new JSONObject(result);
                         if (json.optBoolean("success", false)) {
-                            Toast.makeText(PasswordCreation.this, json.optString("message", "Success"), Toast.LENGTH_LONG).show();
+                            Snackbar.make(findViewById(R.id.main), json.optString("message", "Success"), Snackbar.LENGTH_LONG).show();
+                            // Navigate to FirstCustomerPage after success
+                            Intent intent = new Intent(PasswordCreation.this, FirstCustomerPage.class);
+                            startActivity(intent);
+                            finish();
                         } else {
-                            Toast.makeText(PasswordCreation.this, "Failed: " + json.optString("message", "Error"), Toast.LENGTH_LONG).show();
+                            Snackbar.make(findViewById(R.id.main), "Failed: " + json.optString("message", "Error"), Snackbar.LENGTH_LONG).show();
                         }
                     } catch (JSONException e) {
-                        Toast.makeText(PasswordCreation.this, "Invalid response format", Toast.LENGTH_LONG).show();
+                        Snackbar.make(findViewById(R.id.main), "Invalid response format", Snackbar.LENGTH_LONG).show();
                     }
                 });
             } catch (IOException e) {
-                runOnUiThread(() -> Toast.makeText(PasswordCreation.this, "Network error: " + e.getMessage(), Toast.LENGTH_LONG).show());
+                runOnUiThread(() -> Snackbar.make(findViewById(R.id.main), "Network error: " + e.getMessage(), Snackbar.LENGTH_LONG).show());
             }
         }).start();
     }
