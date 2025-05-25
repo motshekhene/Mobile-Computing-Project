@@ -32,7 +32,9 @@ public class PasswordCreation extends AppCompatActivity {
 
     private EditText edtEmail, edtPassword1, edtPassword2;
     private TextView txtPassFeedback;
-    private String fname, lname, age, gender, phone, role;
+    private String fname, lname, gender, phone, role;
+    private int age;  // Changed to int
+    private int restaurantId = -1;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -49,10 +51,11 @@ public class PasswordCreation extends AppCompatActivity {
         Intent intent = getIntent();
         fname = intent.getStringExtra("fname");
         lname = intent.getStringExtra("lname");
-        age = intent.getStringExtra("age");
+        age = intent.getIntExtra("age", -1);  // Get age as int
         gender = intent.getStringExtra("gender");
         phone = intent.getStringExtra("phone");
         role = intent.getStringExtra("role");
+        restaurantId = intent.getIntExtra("restaurantId", -1);
 
         edtEmail = findViewById(R.id.edtEmail1);
         edtPassword1 = findViewById(R.id.edtPassword1);
@@ -89,7 +92,7 @@ public class PasswordCreation extends AppCompatActivity {
             if (!validateInputs(email, password1, password2)) return;
 
             if ("Staff".equalsIgnoreCase(role)) {
-                sendDataToServer(fname, lname, age, gender, phone, email, password1);
+                sendDataToServer(fname, lname, age, gender, phone, email, password1, restaurantId);
             } else if ("Customer".equalsIgnoreCase(role)) {
                 sendCustomerDataToServer(fname, lname, age, gender, phone, email, password1);
             } else {
@@ -131,15 +134,26 @@ public class PasswordCreation extends AppCompatActivity {
                 "Password must contain:\n" + feedback.toString().trim();
     }
 
-    private void sendDataToServer(String fname, String lname, String age, String gender, String phone, String email, String password) {
+    private void sendDataToServer(String fname, String lname, int age, String gender, String phone, String email, String password, int restaurantId) {
         String url = "https://lamp.ms.wits.ac.za/home/s2840850/signup.php";
 
         new Thread(() -> {
             OkHttpClient client = new OkHttpClient();
-            RequestBody formBody = new FormBody.Builder()
-                    .add("fname", fname).add("lname", lname).add("age", age)
-                    .add("gender", gender).add("phone", phone)
-                    .add("email", email).add("password", password).build();
+
+            FormBody.Builder formBuilder = new FormBody.Builder()
+                    .add("fname", fname)
+                    .add("lname", lname)
+                    .add("age", String.valueOf(age))  // Convert int to String
+                    .add("gender", gender)
+                    .add("phone", phone)
+                    .add("email", email)
+                    .add("password", password);
+
+            if (restaurantId != -1) {
+                formBuilder.add("restaurant_id", String.valueOf(restaurantId));
+            }
+
+            RequestBody formBody = formBuilder.build();
 
             Request request = new Request.Builder().url(url).post(formBody).build();
 
@@ -167,15 +181,19 @@ public class PasswordCreation extends AppCompatActivity {
         }).start();
     }
 
-    private void sendCustomerDataToServer(String fname, String lname, String age, String gender, String phone, String email, String password) {
+    private void sendCustomerDataToServer(String fname, String lname, int age, String gender, String phone, String email, String password) {
         String url = "https://lamp.ms.wits.ac.za/home/s2840850/signup2.php";
 
         new Thread(() -> {
             OkHttpClient client = new OkHttpClient();
             RequestBody formBody = new FormBody.Builder()
-                    .add("fname", fname).add("lname", lname).add("age", age)
-                    .add("gender", gender).add("phone", phone)
-                    .add("email", email).add("password", password).build();
+                    .add("fname", fname)
+                    .add("lname", lname)
+                    .add("age", String.valueOf(age))
+                    .add("gender", gender)
+                    .add("phone", phone)
+                    .add("email", email)
+                    .add("password", password).build();
 
             Request request = new Request.Builder().url(url).post(formBody).build();
 
@@ -187,7 +205,6 @@ public class PasswordCreation extends AppCompatActivity {
                         JSONObject json = new JSONObject(result);
                         if (json.optBoolean("success", false)) {
                             Snackbar.make(findViewById(R.id.main), json.optString("message", "Success"), Snackbar.LENGTH_LONG).show();
-                            // Navigate to FirstCustomerPage after success
                             Intent intent = new Intent(PasswordCreation.this, FirstCustomerPage.class);
                             startActivity(intent);
                             finish();

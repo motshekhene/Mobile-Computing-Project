@@ -157,7 +157,7 @@ public class SignUp extends AppCompatActivity {
             Intent intent = new Intent(SignUp.this, PasswordCreation.class);
             intent.putExtra("fname", firstName);
             intent.putExtra("lname", surname);
-            intent.putExtra("age", String.valueOf(age));
+            intent.putExtra("age", age);  // Pass age as int now
             intent.putExtra("gender", gender);
             intent.putExtra("phone", phone);
             intent.putExtra("role", role);

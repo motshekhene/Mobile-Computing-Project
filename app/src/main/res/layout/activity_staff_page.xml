@@ -2,17 +2,17 @@
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
     android:id="@+id/main"
-    android:layout_height="match_parent">
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MainActivity">
 
     <LinearLayout
-        android:layout_width="409dp"
-        android:layout_height="729dp"
-        android:gravity="center"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
         android:orientation="vertical"
-        tools:layout_editor_absoluteX="1dp"
-        tools:layout_editor_absoluteY="1dp">
+        android:gravity="center_horizontal"
+        android:padding="16dp">
 
         <Space
             android:layout_width="match_parent"
@@ -20,20 +20,26 @@
 
         <TextView
             android:id="@+id/txtWelcome1"
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Welcome"
-            android:textSize="48sp" />
+            android:textSize="48sp"
+            android:textStyle="bold"
+            android:textAlignment="center" />
 
         <Space
             android:layout_width="match_parent"
             android:layout_height="24dp" />
 
+        <!-- Circular Avatar -->
         <ImageView
             android:id="@+id/imageView"
-            android:layout_width="match_parent"
-            android:layout_height="252dp"
-            android:src="@drawable/avatar" />
+            android:layout_width="200dp"
+            android:layout_height="200dp"
+            android:background="@drawable/circle_background"
+            android:src="@drawable/avatar"
+            android:scaleType="centerCrop"
+            android:layout_gravity="center" />
 
         <Space
             android:layout_width="match_parent"
