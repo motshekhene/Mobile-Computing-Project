@@ -19,7 +19,7 @@ import org.json.JSONObject;
 import java.util.ArrayList;
 import java.util.List;
 
-public class OrdersListActivity extends AppCompatActivity implements OrderAdapter.OnOrderClickListener { // ✅ Implement listener
+public class OrdersListActivity extends AppCompatActivity implements OrderAdapter.OnOrderClickListener {
 
     private List<Order> ordersList = new ArrayList<>();
     private RecyclerView recyclerView;
@@ -49,6 +49,9 @@ public class OrdersListActivity extends AppCompatActivity implements OrderAdapte
         adapter = new OrderAdapter(ordersList, this);
         recyclerView.setAdapter(adapter);
 
+        // ✅ Force visibility of RecyclerView
+        recyclerView.setVisibility(View.VISIBLE);
+
         // Fetch orders if Staff ID is valid
         if (!staffId.equals("Unknown")) {
             fetchOrdersForStaff(staffId);
@@ -64,12 +67,13 @@ public class OrdersListActivity extends AppCompatActivity implements OrderAdapte
 
     private void fetchOrdersForStaff(String staffId) {
         String url = "https://lamp.ms.wits.ac.za/home/s2840850/view_orders_by_staff.php?staff_id=" + staffId;
-        Log.d("OrdersListActivity", "Fetching orders from: " + url); // ✅ Debug API request
+        Log.d("OrdersListActivity", "Fetching orders from: " + url);
 
         JsonArrayRequest jsonArrayRequest = new JsonArrayRequest(Request.Method.GET, url, null,
                 response -> {
                     ordersList.clear();
-                    Log.d("OrdersListActivity", "API Response Received: " + response.toString()); // ✅ Debug API response
+                    Log.d("OrdersListActivity", "API Response Received: " + response.toString());
+
                     for (int i = 0; i < response.length(); i++) {
                         try {
                             JSONObject orderJson = response.getJSONObject(i);
@@ -78,15 +82,23 @@ public class OrdersListActivity extends AppCompatActivity implements OrderAdapte
                                     orderJson.getString("customerName"),
                                     orderJson.getString("orderType"),
                                     orderJson.getString("orderTime"),
-                                    staffId // ✅ Ensuring correct Staff ID handling
+                                    staffId
                             );
                             ordersList.add(order);
                         } catch (JSONException e) {
                             Log.e("JSONError", "Error parsing order JSON: " + e.getMessage());
                         }
                     }
-                    adapter.notifyDataSetChanged(); // ✅ Ensure UI updates
+
                     Log.d("OrdersListActivity", "Total Orders Loaded: " + ordersList.size());
+
+                    // ✅ Ensure UI updates if data is available
+                    if (!ordersList.isEmpty()) {
+                        adapter.notifyDataSetChanged();
+                        recyclerView.invalidate();
+                    } else {
+                        Toast.makeText(this, "No orders found for this staff ID.", Toast.LENGTH_SHORT).show();
+                    }
                 },
                 error -> Log.e("APIError", "Error fetching orders: " + error.getMessage()));
 
@@ -94,10 +106,9 @@ public class OrdersListActivity extends AppCompatActivity implements OrderAdapte
         queue.add(jsonArrayRequest);
     }
 
-    // ✅ Correctly override OnOrderClickListener method
     @Override
     public void onOrderClick(Order order) {
-        Log.d("OrdersListActivity", "Clicked Order: " + order.getCustomerName()); // ✅ Debug order click
+        Log.d("OrdersListActivity", "Clicked Order: " + order.getCustomerName());
         Intent intent = new Intent(this, OrderStatusActivity.class);
         intent.putExtra("orderCustomerName", order.getCustomerName());
         intent.putExtra("orderCustomerID", order.getCustomerID());
