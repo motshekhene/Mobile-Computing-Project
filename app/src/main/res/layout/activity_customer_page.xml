@@ -2,21 +2,19 @@
 <androidx.drawerlayout.widget.DrawerLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/drawer_layout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fitsSystemWindows="true">
 
-    <!-- Main content wrapped in ConstraintLayout -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/main"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="#FAFAFA"
-        android:fitsSystemWindows="true"
-        >
+        android:fitsSystemWindows="true">
 
-        <!-- Add a Toolbar at the top -->
         <androidx.appcompat.widget.Toolbar
             android:id="@+id/toolbar"
             android:layout_width="0dp"
@@ -24,106 +22,106 @@
             android:background="#7398A9"
             android:title="First Customer Page"
             android:titleTextColor="@android:color/white"
-            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
-        <!-- Existing content moved down below Toolbar -->
         <TextView
             android:id="@+id/textView18"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="22dp"
             android:text="Welcome"
             android:textColor="#333333"
-            android:textSize="28sp"
+            android:textSize="34sp"
             android:textStyle="bold"
-            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/toolbar"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/toolbar" />
+            android:layout_marginStart="145dp"
+            android:layout_marginTop="20dp"/>
 
-        <ImageView
-            android:id="@+id/imageView"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:layout_marginTop="58dp"
-            android:layout_marginBottom="8dp"
-            android:src="@drawable/avatar"
-            app:layout_constraintBottom_toTopOf="@+id/textView22"
-            app:layout_constraintEnd_toEndOf="parent"
+        <androidx.cardview.widget.CardView
+            android:id="@+id/imageCard"
+            android:layout_width="300dp"
+            android:layout_height="300dp"
+            app:cardCornerRadius="150dp"
+            app:cardElevation="4dp"
+            app:cardPreventCornerOverlap="true"
+            app:cardUseCompatPadding="true"
+            app:layout_constraintTop_toBottomOf="@id/textView18"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/textView18" />
+            android:layout_marginStart="66dp"
+            android:layout_marginTop="20dp">
+
+            <ImageView
+                android:id="@+id/imageView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:src="@drawable/avatar" />
+        </androidx.cardview.widget.CardView>
 
         <TextView
             android:id="@+id/textView22"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="28dp"
             android:text="What would you like to do?"
             android:textColor="#555555"
             android:textSize="18sp"
-            app:layout_constraintBottom_toTopOf="@+id/btnViewAccount"
-            app:layout_constraintEnd_toEndOf="parent"
+            android:textStyle="bold"
+            app:layout_constraintTop_toBottomOf="@id/imageCard"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/imageView" />
+            android:layout_marginStart="108dp"
+            android:layout_marginTop="16dp" />
 
         <Button
             android:id="@+id/btnViewAccount"
-            android:layout_width="171dp"
-            android:layout_height="wrap_content"
-            android:layout_marginHorizontal="120dp"
-            android:layout_marginBottom="33dp"
-            android:backgroundTint="#03A9F4"
-            android:text="View/Edit Account"
+            android:layout_width="157dp"
+            android:layout_height="48dp"
+            android:backgroundTint="#7398A9"
+            android:text="View Profile"
             android:textColor="#FFFFFF"
-            app:layout_constraintBottom_toTopOf="@+id/btnOrders3"
-            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/textView22"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/textView22" />
-
-        <Button
-            android:id="@+id/btnOrders3"
-            android:layout_width="171dp"
-            android:layout_height="wrap_content"
-            android:layout_marginHorizontal="120dp"
-            android:layout_marginBottom="25dp"
-            android:backgroundTint="#03A9F4"
-            android:text="View Orders"
-            android:textColor="#FFFFFF"
-            app:layout_constraintBottom_toTopOf="@+id/btnRes3"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/btnViewAccount" />
+            android:layout_marginStart="137dp"
+            android:layout_marginTop="10dp" />
 
         <Button
             android:id="@+id/btnRes3"
-            android:layout_width="171dp"
-            android:layout_height="wrap_content"
-            android:layout_marginHorizontal="120dp"
-            android:layout_marginBottom="52dp"
-            android:backgroundTint="#03A9F4"
+            android:layout_width="187dp"
+            android:layout_height="54dp"
+            android:backgroundTint="#7398A9"
             android:text="View Restaurants"
             android:textColor="#FFFFFF"
-            app:layout_constraintBottom_toTopOf="@+id/btnBack0"
-            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/btnViewAccount"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/btnOrders3" />
+            android:layout_marginStart="122dp"
+            android:layout_marginTop="20dp" />
+
+        <Button
+            android:id="@+id/btnOrders3"
+            android:layout_width="224dp"
+            android:layout_height="53dp"
+            android:backgroundTint="#7398A9"
+            android:text="View Orders"
+            android:textColor="#FFFFFF"
+            app:layout_constraintTop_toBottomOf="@id/btnRes3"
+            app:layout_constraintStart_toStartOf="parent"
+            android:layout_marginStart="103dp"
+            android:layout_marginTop="15dp" />
 
         <Button
             android:id="@+id/btnBack0"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="20dp"
-            android:layout_marginBottom="59dp"
-            android:backgroundTint="#4CAF50"
+            android:backgroundTint="@color/design_default_color_secondary"
             android:text="Back"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/btnRes3" />
+            android:layout_marginBottom="20dp"
+            android:layout_marginStart="24dp" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <!-- Navigation Drawer -->
     <com.google.android.material.navigation.NavigationView
         android:id="@+id/nav_view"
         android:layout_width="wrap_content"

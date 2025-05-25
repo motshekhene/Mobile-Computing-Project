@@ -31,15 +31,23 @@
             android:layout_width="match_parent"
             android:layout_height="24dp" />
 
-        <!-- Circular Avatar -->
-        <ImageView
-            android:id="@+id/imageView"
-            android:layout_width="200dp"
-            android:layout_height="200dp"
-            android:background="@drawable/circle_background"
-            android:src="@drawable/avatar"
-            android:scaleType="centerCrop"
-            android:layout_gravity="center" />
+        <!-- Circular image using CardView -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="300dp"
+            android:layout_height="300dp"
+            app:cardCornerRadius="150dp"
+            app:cardElevation="4dp"
+            app:cardPreventCornerOverlap="true"
+            app:cardUseCompatPadding="true">
+
+            <ImageView
+                android:id="@+id/imageView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:src="@drawable/avatar"
+                android:scaleType="centerCrop" />
+        </androidx.cardview.widget.CardView>
+
 
         <Space
             android:layout_width="match_parent"
@@ -48,8 +56,9 @@
         <Button
             android:id="@+id/btnViewAcc"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Edit/View Account" />
+            android:layout_height="45dp"
+            android:backgroundTint="#7398A9"
+            android:text="View Profile" />
 
         <Space
             android:layout_width="match_parent"
@@ -57,8 +66,9 @@
 
         <Button
             android:id="@+id/btnAddOrder4"
-            android:layout_width="169dp"
-            android:layout_height="wrap_content"
+            android:layout_width="144dp"
+            android:layout_height="45dp"
+            android:backgroundTint="#7398A9"
             android:text="Add Order" />
 
         <Space
@@ -67,8 +77,9 @@
 
         <Button
             android:id="@+id/btnView4"
-            android:layout_width="168dp"
-            android:layout_height="wrap_content"
+            android:layout_width="189dp"
+            android:layout_height="45dp"
+            android:backgroundTint="#7398A9"
             android:text="View Orders" />
 
         <Space

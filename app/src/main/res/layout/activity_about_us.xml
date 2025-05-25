@@ -144,6 +144,7 @@
                     android:id="@+id/btnAboutBack"
                     android:layout_width="146dp"
                     android:layout_height="43dp"
+                    android:backgroundTint="@color/design_default_color_secondary"
                     android:text="Back" />
 
             </LinearLayout>
