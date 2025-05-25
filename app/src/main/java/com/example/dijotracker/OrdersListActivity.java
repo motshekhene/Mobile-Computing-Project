@@ -1,6 +1,7 @@
 package com.example.dijotracker;
 
 import android.content.Intent;
+import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -9,6 +10,8 @@ import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
+import androidx.recyclerview.widget.DividerItemDecoration;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -51,6 +54,19 @@ public class OrdersListActivity extends AppCompatActivity implements OrderAdapte
         recyclerView.setAdapter(adapter);
         recyclerView.setVisibility(View.VISIBLE);
 
+        // Add bold divider between items
+        DividerItemDecoration divider = new DividerItemDecoration(this, DividerItemDecoration.VERTICAL);
+        Drawable dividerDrawable = ContextCompat.getDrawable(this, R.drawable.recycler_divider);
+        if (dividerDrawable != null) {
+            divider.setDrawable(dividerDrawable);
+            recyclerView.addItemDecoration(divider);
+        }
+
+        // Load local orders first (optional)
+        ordersList.clear();
+        ordersList.addAll(OrderStorage.getOrders());
+        adapter.notifyDataSetChanged();
+
         // Only fetch orders if Staff ID is valid
         if (!staffId.equals("Unknown")) {
             fetchOrdersForStaff(staffId);
@@ -79,14 +95,16 @@ public class OrdersListActivity extends AppCompatActivity implements OrderAdapte
                             JSONObject orderJson = response.getJSONObject(i);
                             Log.d("OrdersListActivity", "Order JSON object: " + orderJson.toString());
 
-                            // Defensive parsing with default fallback
                             String customerID = orderJson.optString("Cus_id", "N/A");
                             String orderType = orderJson.optString("Order_type", "Unknown");
                             String orderTime = orderJson.optString("Ord_Time", "Unknown");
                             String staffIDFromJson = orderJson.optString("Staff_id", "Unknown");
 
+                            // Display Customer ID with prefix
+                            String customerName = "Customer ID: " + customerID;
+
                             Order order = new Order(
-                                    "",             // Customer name not provided by API
+                                    customerName,
                                     customerID,
                                     orderType,
                                     orderTime,
@@ -116,9 +134,8 @@ public class OrdersListActivity extends AppCompatActivity implements OrderAdapte
         queue.add(jsonArrayRequest);
     }
 
-    @Override
+    @Override    //f
     public void onOrderClick(Order order) {
-        // DEBUG: Log all order details before sending to next activity
         Log.d("OrdersListActivity", "Clicked Order Details:");
         Log.d("OrdersListActivity", "CustomerID: " + order.getCustomerID());
         Log.d("OrdersListActivity", "CustomerName: " + order.getCustomerName());
@@ -126,9 +143,8 @@ public class OrdersListActivity extends AppCompatActivity implements OrderAdapte
         Log.d("OrdersListActivity", "OrderTime: " + order.getOrderTime());
         Log.d("OrdersListActivity", "StaffID: " + order.getStaffID());
 
-        // Prepare Intent with order data to send to OrderStatusActivity
         Intent intent = new Intent(this, OrderStatusActivity.class);
-        intent.putExtra("orderCustomerName", order.getCustomerName()); // may be empty if not in API
+        intent.putExtra("orderCustomerName", order.getCustomerName());
         intent.putExtra("orderCustomerID", order.getCustomerID());
         intent.putExtra("orderType", order.getOrderType());
         intent.putExtra("orderTime", order.getOrderTime());
