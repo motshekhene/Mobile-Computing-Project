@@ -18,9 +18,9 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.OrderViewHol
         void onOrderClick(Order order);
     }
 
-    // ✅ Correct constructor with dependency injection
+    // ✅ Constructor ensuring dependencies are properly passed
     public OrderAdapter(List<Order> orderList, OnOrderClickListener listener) {
-        this.orderList = orderList;
+        this.orderList = orderList != null ? orderList : List.of(); // Prevent null list errors
         this.listener = listener;
     }
 
@@ -35,17 +35,21 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.OrderViewHol
     @Override
     public void onBindViewHolder(@NonNull OrderViewHolder holder, int position) {
         Order currentOrder = orderList.get(position);
+
         holder.customerNameTextView.setText(currentOrder.getCustomerName());
 
-        // ✅ Improved details format
+        // ✅ Improved details format & null safety
         String details = String.format("Staff ID: %s | Type: %s | Status: %s",
-                currentOrder.getStaffID(), currentOrder.getOrderType(), currentOrder.getStatus());
+                currentOrder.getStaffID() != null ? currentOrder.getStaffID() : "N/A",
+                currentOrder.getOrderType() != null ? currentOrder.getOrderType() : "Unknown",
+                currentOrder.getStatus() != null ? currentOrder.getStatus() : "Pending");
+
         holder.orderDetailsTextView.setText(details);
-        holder.orderTimeTextView.setText(currentOrder.getOrderTime());
+        holder.orderTimeTextView.setText(currentOrder.getOrderTime() != null ? currentOrder.getOrderTime() : "Time Unavailable");
 
         // ✅ Safe click listener setup
         holder.itemView.setOnClickListener(v -> {
-            if (listener != null) {
+            if (listener != null && currentOrder != null) {
                 listener.onOrderClick(currentOrder);
             }
         });
@@ -55,7 +59,6 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.OrderViewHol
     public int getItemCount() {
         return orderList != null ? orderList.size() : 0;
     }
-
 
     static class OrderViewHolder extends RecyclerView.ViewHolder {
         TextView customerNameTextView, orderDetailsTextView, orderTimeTextView;
