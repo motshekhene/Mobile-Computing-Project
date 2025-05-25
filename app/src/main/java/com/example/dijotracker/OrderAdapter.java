@@ -43,7 +43,7 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.OrderViewHol
         holder.customerNameTextView.setText(currentOrder.getCustomerName());
 
         // ✅ Improved details format & null safety
-        String details = String.format("Staff ID: %s | Type: %s | Status: %s",
+        String details = String.format("Staff ID: %s | Order Choice: %s | Status: %s",
                 currentOrder.getStaffID() != null ? currentOrder.getStaffID() : "N/A",
                 currentOrder.getOrderType() != null ? currentOrder.getOrderType() : "Unknown",
                 currentOrder.getStatus() != null ? currentOrder.getStatus() : "Pending");
