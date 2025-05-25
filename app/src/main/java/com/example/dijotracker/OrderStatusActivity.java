@@ -16,7 +16,11 @@ public class OrderStatusActivity extends AppCompatActivity {
     private RadioButton radioPending, radioReady, radioCollected;
     private Button btnUpdateStatus;
 
-    private Order order;  // The actual order being updated
+    // Store status locally
+    private String currentStatus;
+
+    // Order info variables
+    private String customerName, orderType, orderTime;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -31,37 +35,23 @@ public class OrderStatusActivity extends AppCompatActivity {
         radioCollected = findViewById(R.id.radioCollected);
         btnUpdateStatus = findViewById(R.id.btnUpdateStatus);
 
-        // Get order info from Intent extras
-        String customerName = getIntent().getStringExtra("orderCustomerName");
-        String customerID = getIntent().getStringExtra("orderCustomerID");
-        String orderType = getIntent().getStringExtra("orderType");
-        String orderTime = getIntent().getStringExtra("orderTime");
+        // Get order data from Intent extras
+        customerName = getIntent().getStringExtra("orderCustomerName");
+        String customerID = getIntent().getStringExtra("orderCustomerID"); // if needed
+        orderType = getIntent().getStringExtra("orderType");
+        orderTime = getIntent().getStringExtra("orderTime");
+        currentStatus = getIntent().getStringExtra("orderStatus");
 
-        // Find the actual order in OrderStorage
-        order = findOrder(customerName, customerID, orderType, orderTime);
-
-        if (order == null) {
-            Toast.makeText(this, "Order not found!", Toast.LENGTH_SHORT).show();
-            finish();
-            return;
+        // Default status if none provided
+        if (currentStatus == null || currentStatus.isEmpty()) {
+            currentStatus = "Pending";
         }
 
-        // Show order info with current status (default "Pending" if none)
-        String status = order.getStatus();
-        if (status == null || status.isEmpty()) {
-            status = "Pending";
-            order.setStatus(status);
-        }
+        // Display order info
+        updateOrderInfoText();
 
-        tvOrderInfo.setText(
-                "Customer: " + order.getCustomerName() + "\n" +
-                        "Order Type: " + order.getOrderType() + "\n" +
-                        "Order Time: " + order.getOrderTime() + "\n" +
-                        "Current Status: " + status
-        );
-
-        // Pre-select current status radio button
-        switch (status) {
+        // Pre-select radio button based on current status
+        switch (currentStatus) {
             case "Pending":
                 radioPending.setChecked(true);
                 break;
@@ -73,16 +63,16 @@ public class OrderStatusActivity extends AppCompatActivity {
                 break;
         }
 
-        // Disable controls immediately if status is already "Collected"
-        if ("Collected".equals(status)) {
+        // Disable controls if already collected
+        if ("Collected".equals(currentStatus)) {
             disableStatusControls();
         }
 
-        // Update button listener
+        // Handle update button click
         btnUpdateStatus.setOnClickListener(v -> {
+            int selectedId = radioGroupStatus.getCheckedRadioButtonId();
             String newStatus = "";
 
-            int selectedId = radioGroupStatus.getCheckedRadioButtonId();
             if (selectedId == R.id.radioPending) {
                 newStatus = "Pending";
             } else if (selectedId == R.id.radioReady) {
@@ -92,18 +82,10 @@ public class OrderStatusActivity extends AppCompatActivity {
             }
 
             if (!newStatus.isEmpty()) {
-                order.setStatus(newStatus);
+                currentStatus = newStatus;
                 Toast.makeText(this, "Status updated to: " + newStatus, Toast.LENGTH_SHORT).show();
+                updateOrderInfoText();
 
-                // Update the display text to reflect new status
-                tvOrderInfo.setText(
-                        "Customer: " + order.getCustomerName() + "\n" +
-                                "Order Type: " + order.getOrderType() + "\n" +
-                                "Order Time: " + order.getOrderTime() + "\n" +
-                                "Current Status: " + newStatus
-                );
-
-                // Disable controls if status is now "Collected"
                 if ("Collected".equals(newStatus)) {
                     disableStatusControls();
                 }
@@ -113,20 +95,15 @@ public class OrderStatusActivity extends AppCompatActivity {
         });
     }
 
-    // Helper to find the order in shared storage matching all key info
-    private Order findOrder(String customerName, String customerID, String orderType, String orderTime) {
-        for (Order o : OrderStorage.getOrders()) {
-            if (o.getCustomerName().equals(customerName) &&
-                    o.getCustomerID().equals(customerID) &&
-                    o.getOrderType().equals(orderType) &&
-                    o.getOrderTime().equals(orderTime)) {
-                return o;
-            }
-        }
-        return null;
+    private void updateOrderInfoText() {
+        tvOrderInfo.setText(
+                "Customer: " + (customerName != null ? customerName : "Unknown") + "\n" +
+                        "Order Type: " + (orderType != null ? orderType : "Unknown") + "\n" +
+                        "Order Time: " + (orderTime != null ? orderTime : "Unknown") + "\n" +
+                        "Current Status: " + currentStatus
+        );
     }
 
-    // Disable radio buttons and update button so user can't change status anymore
     private void disableStatusControls() {
         radioPending.setEnabled(false);
         radioReady.setEnabled(false);

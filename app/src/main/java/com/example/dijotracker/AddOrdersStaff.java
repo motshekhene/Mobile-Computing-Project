@@ -137,9 +137,11 @@ public class AddOrdersStaff extends AppCompatActivity {
         };
         timeHandler.post(timeUpdater);
 
-        // View orders button
+        // ✅ Fixed: View orders button now passes Staff_Id like in FirstStaffPage
         btnViewOrders.setOnClickListener(view -> {
+            String currentStaffID = prefs.getString("staff_id", "unknown");
             Intent i = new Intent(AddOrdersStaff.this, OrdersListActivity.class);
+            i.putExtra("Staff_Id", currentStaffID);
             startActivity(i);
         });
 
@@ -175,7 +177,7 @@ public class AddOrdersStaff extends AppCompatActivity {
                         .setPositiveButton("Confirm", (dialog, which) -> {
                             sendOrderToServer(customerName, customerID, orderType, currentStaffID);
                             Order newOrder = new Order(customerName, customerID, orderType, orderTime, currentStaffID );
-                             OrderStorage.addOrder(newOrder);
+                            OrderStorage.addOrder(newOrder);
 
                             Toast.makeText(AddOrdersStaff.this, "Order added successfully!", Toast.LENGTH_SHORT).show();
 
