@@ -32,6 +32,7 @@ public class OrdersListActivity extends AppCompatActivity implements OrderAdapte
     private RecyclerView recyclerView;
     private OrderAdapter adapter;
     private String staffId;
+    private String fromActivity;  // Track where we came from
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -45,7 +46,11 @@ public class OrdersListActivity extends AppCompatActivity implements OrderAdapte
             Toast.makeText(this, "Staff ID not received! Please try again.", Toast.LENGTH_SHORT).show();
         }
 
+        // Retrieve origin page from Intent extras
+        fromActivity = getIntent().getStringExtra("fromActivity");
+
         Log.d("OrdersListActivity", "Retrieved Staff ID: " + staffId);
+        Log.d("OrdersListActivity", "Came from: " + fromActivity);
 
         // Setup RecyclerView and Adapter
         recyclerView = findViewById(R.id.rvOrdersCus);
@@ -72,10 +77,18 @@ public class OrdersListActivity extends AppCompatActivity implements OrderAdapte
             fetchOrdersForStaff(staffId);
         }
 
-        // Back button to go to previous screen
+        // Back button to go to previous screen based on origin
         Button btnOrderBack = findViewById(R.id.btnOrderBack);
         btnOrderBack.setOnClickListener(view -> {
-            Intent i = new Intent(OrdersListActivity.this, AddOrdersStaff.class);
+            Intent i;
+            if ("FirstStaffPage".equals(fromActivity)) {
+                i = new Intent(OrdersListActivity.this, FirstStaffPage.class);
+            } else if ("AddOrdersStaff".equals(fromActivity)) {
+                i = new Intent(OrdersListActivity.this, AddOrdersStaff.class);
+            } else {
+                // default fallback
+                i = new Intent(OrdersListActivity.this, FirstStaffPage.class);
+            }
             startActivity(i);
             finish(); // Close this activity so back stack is clean
         });

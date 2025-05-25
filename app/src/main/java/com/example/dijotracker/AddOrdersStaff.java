@@ -135,11 +135,12 @@ public class AddOrdersStaff extends AppCompatActivity {
         };
         timeHandler.post(timeUpdater);
 
-        // View orders button launches OrdersListActivity with Staff_Id passed
+        // View orders button launches OrdersListActivity with Staff_Id passed and origin info
         btnViewOrders.setOnClickListener(view -> {
             String currentStaffID = prefs.getString("staff_id", "unknown");
             Intent i = new Intent(AddOrdersStaff.this, OrdersListActivity.class);
             i.putExtra("Staff_Id", currentStaffID);
+            i.putExtra("fromActivity", "AddOrdersStaff");  // <-- Important for back navigation
             startActivity(i);
         });
 

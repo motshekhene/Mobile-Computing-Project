@@ -60,6 +60,7 @@ public class FirstStaffPage extends AppCompatActivity {
     private void openOrdersList() {
         Intent intent = new Intent(FirstStaffPage.this, OrdersListActivity.class);
         intent.putExtra("Staff_Id", staffId);
+        intent.putExtra("fromActivity", "FirstStaffPage");  // <-- Added this line
         Log.d("FirstStaffPage", "Navigating to OrdersListActivity with Staff ID: " + staffId);
         startActivity(intent);
     }
