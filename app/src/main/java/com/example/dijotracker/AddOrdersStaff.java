@@ -8,7 +8,6 @@ import android.os.Handler;
 import android.os.Looper;
 import android.text.SpannableString;
 import android.text.style.StyleSpan;
-import android.view.Gravity;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
@@ -50,10 +49,9 @@ public class AddOrdersStaff extends AppCompatActivity {
     private List<Integer> imageList;
 
     private EditText edtCustomerName, edtCustomerID, edtOrderType;
-    private TextView tvStaffID;
+    private TextView tvStaffID, orderTimeTextView;
     private Button btnAddOrder, btnViewOrders;
 
-    private TextView orderTimeTextView;
     private Handler timeHandler;
     private Runnable timeUpdater;
 
@@ -119,7 +117,7 @@ public class AddOrdersStaff extends AppCompatActivity {
         // Initialize SharedPreferences
         prefs = getSharedPreferences("MyPrefs", MODE_PRIVATE);
 
-        // Get Staff ID
+        // Get Staff ID from Intent or SharedPreferences fallback
         String staffId = getIntent().getStringExtra("Staff_Id");
         if (staffId == null || staffId.isEmpty()) {
             staffId = prefs.getString("staff_id", "unknown");
@@ -128,7 +126,7 @@ public class AddOrdersStaff extends AppCompatActivity {
         }
         tvStaffID.setText("Staff ID: " + staffId);
 
-        // Order time updater
+        // Order time updater (updates every second)
         timeHandler = new Handler(Looper.getMainLooper());
         timeUpdater = () -> {
             String currentTime = new SimpleDateFormat("dd-MM-yyyy HH:mm:ss", Locale.getDefault()).format(new Date());
@@ -137,7 +135,7 @@ public class AddOrdersStaff extends AppCompatActivity {
         };
         timeHandler.post(timeUpdater);
 
-        // ✅ Fixed: View orders button now passes Staff_Id like in FirstStaffPage
+        // View orders button launches OrdersListActivity with Staff_Id passed
         btnViewOrders.setOnClickListener(view -> {
             String currentStaffID = prefs.getString("staff_id", "unknown");
             Intent i = new Intent(AddOrdersStaff.this, OrdersListActivity.class);
@@ -145,7 +143,7 @@ public class AddOrdersStaff extends AppCompatActivity {
             startActivity(i);
         });
 
-        // Add order button
+        // Add order button listener
         btnAddOrder.setOnClickListener(v -> {
             String customerName = edtCustomerName.getText().toString().trim();
             String customerID = edtCustomerID.getText().toString().trim();
@@ -175,12 +173,16 @@ public class AddOrdersStaff extends AppCompatActivity {
                         .setTitle("Confirm Order")
                         .setMessage(spannableMessage)
                         .setPositiveButton("Confirm", (dialog, which) -> {
+                            // Send order data to server
                             sendOrderToServer(customerName, customerID, orderType, currentStaffID);
-                            Order newOrder = new Order(customerName, customerID, orderType, orderTime, currentStaffID );
+
+                            // Add order locally to OrderStorage
+                            Order newOrder = new Order(customerName, customerID, orderType, orderTime, currentStaffID);
                             OrderStorage.addOrder(newOrder);
 
                             Toast.makeText(AddOrdersStaff.this, "Order added successfully!", Toast.LENGTH_SHORT).show();
 
+                            // Clear input fields
                             edtCustomerName.setText("");
                             edtCustomerID.setText("");
                             edtOrderType.setText("");
@@ -190,7 +192,7 @@ public class AddOrdersStaff extends AppCompatActivity {
             }
         });
 
-        // Image slider
+        // Image slider setup
         imageSlider = findViewById(R.id.imageSlider);
         imageList = Arrays.asList(
                 R.drawable.debonairs,
