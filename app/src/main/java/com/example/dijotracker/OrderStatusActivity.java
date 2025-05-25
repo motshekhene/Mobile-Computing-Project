@@ -93,10 +93,8 @@ public class OrderStatusActivity extends AppCompatActivity {
                 currentStatus = newStatus;
                 updateOrderInfoText();
 
-                // ✅ Update in database
+                // Update in database and show PHP response in Toast
                 updateStatusInDatabase(customerID, newStatus);
-
-                Toast.makeText(this, "Status updated to: " + newStatus, Toast.LENGTH_SHORT).show();
 
                 if ("Collected".equals(newStatus)) {
                     disableStatusControls();
@@ -123,14 +121,18 @@ public class OrderStatusActivity extends AppCompatActivity {
         btnUpdateStatus.setEnabled(false);
     }
 
-    // ✅ Add this method outside onCreate()
     private void updateStatusInDatabase(String customerID, String newStatus) {
-        String url = "https://lamp.ms.wits.ac.za/home/s2840850/update_order_status.php"; // 🔁 Replace with your actual server URL
+        String url = "https://lamp.ms.wits.ac.za/home/s2840850/update_order_status.php"; // Your actual URL
 
         RequestQueue queue = Volley.newRequestQueue(this);
         StringRequest postRequest = new StringRequest(Request.Method.POST, url,
-                response -> Toast.makeText(OrderStatusActivity.this, "Database updated successfully", Toast.LENGTH_SHORT).show(),
-                error -> Toast.makeText(OrderStatusActivity.this, "Failed to update database", Toast.LENGTH_SHORT).show()
+                response -> {
+                    // Show exact response from PHP in Toast
+                    Toast.makeText(OrderStatusActivity.this, response.trim(), Toast.LENGTH_LONG).show();
+                },
+                error -> {
+                    Toast.makeText(OrderStatusActivity.this, "Failed to update database: " + error.getMessage(), Toast.LENGTH_LONG).show();
+                }
         ) {
             @Override
             protected Map<String, String> getParams() {
