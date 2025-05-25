@@ -146,6 +146,13 @@ public class SignUp extends AppCompatActivity {
 
             String role = (selectedRoleId == R.id.rbCustomer) ? "Customer" : "Staff";
 
+            // Get restaurantId if staff
+            int restaurantId = -1;
+            if (role.equals("Staff")) {
+                String selectedRestaurant = spRestuarant.getSelectedItem().toString();
+                restaurantId = getRestaurantIdByName(selectedRestaurant);
+            }
+
             // Proceed to PasswordCreation
             Intent intent = new Intent(SignUp.this, PasswordCreation.class);
             intent.putExtra("fname", firstName);
@@ -154,6 +161,11 @@ public class SignUp extends AppCompatActivity {
             intent.putExtra("gender", gender);
             intent.putExtra("phone", phone);
             intent.putExtra("role", role);
+
+            if (role.equals("Staff")) {
+                intent.putExtra("restaurantId", restaurantId);
+            }
+
             startActivity(intent);
 
             Deactivate();
@@ -205,6 +217,18 @@ public class SignUp extends AppCompatActivity {
             spRestuarant.setVisibility(View.GONE);
         } else if (rdRole.getCheckedRadioButtonId() == R.id.rbStaff) {
             spRestuarant.setVisibility(View.VISIBLE);
+        }
+    }
+
+    private int getRestaurantIdByName(String restaurantName) {
+        switch (restaurantName) {
+            case "KFC": return 2;
+            case "Yamampela": return 4;
+            case "Kotalicious": return 5;
+            case "McDonald's": return 3;
+            case "Galitos": return 6;
+            case "Debonairs": return 1;
+            default: return -1; // unknown restaurant
         }
     }
 }

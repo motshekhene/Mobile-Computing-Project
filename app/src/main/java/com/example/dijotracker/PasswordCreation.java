@@ -142,6 +142,7 @@ public class PasswordCreation extends AppCompatActivity {
                     .add("email", email).add("password", password).build();
 
             Request request = new Request.Builder().url(url).post(formBody).build();
+
             try (Response response = client.newCall(request).execute()) {
                 String result = response.body().string();
 
@@ -177,6 +178,7 @@ public class PasswordCreation extends AppCompatActivity {
                     .add("email", email).add("password", password).build();
 
             Request request = new Request.Builder().url(url).post(formBody).build();
+
             try (Response response = client.newCall(request).execute()) {
                 String result = response.body().string();
 
