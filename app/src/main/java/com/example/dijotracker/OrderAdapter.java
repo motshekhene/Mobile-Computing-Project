@@ -4,10 +4,8 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
-
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
-
 import java.util.List;
 
 public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.OrderViewHolder> {
@@ -15,12 +13,12 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.OrderViewHol
     private List<Order> orderList;
     private OnOrderClickListener listener;
 
-
+    // ✅ Interface for handling clicks
     public interface OnOrderClickListener {
         void onOrderClick(Order order);
     }
 
-
+    // ✅ Correct constructor with dependency injection
     public OrderAdapter(List<Order> orderList, OnOrderClickListener listener) {
         this.orderList = orderList;
         this.listener = listener;
@@ -39,12 +37,13 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.OrderViewHol
         Order currentOrder = orderList.get(position);
         holder.customerNameTextView.setText(currentOrder.getCustomerName());
 
-        String details = "Staff ID: " +currentOrder.getStaffID() + " | Type: " + currentOrder.getOrderType();
+        // ✅ Improved details format
+        String details = String.format("Staff ID: %s | Type: %s | Status: %s",
+                currentOrder.getStaffID(), currentOrder.getOrderType(), currentOrder.getStatus());
         holder.orderDetailsTextView.setText(details);
-
         holder.orderTimeTextView.setText(currentOrder.getOrderTime());
 
-        // Set click listener on item view
+        // ✅ Safe click listener setup
         holder.itemView.setOnClickListener(v -> {
             if (listener != null) {
                 listener.onOrderClick(currentOrder);
@@ -54,8 +53,9 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.OrderViewHol
 
     @Override
     public int getItemCount() {
-        return orderList.size();
+        return orderList != null ? orderList.size() : 0;
     }
+
 
     static class OrderViewHolder extends RecyclerView.ViewHolder {
         TextView customerNameTextView, orderDetailsTextView, orderTimeTextView;

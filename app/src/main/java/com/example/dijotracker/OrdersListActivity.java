@@ -2,40 +2,83 @@ package com.example.dijotracker;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.widget.Button;
-
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
-
+import com.android.volley.Request;
+import com.android.volley.RequestQueue;
+import com.android.volley.toolbox.JsonArrayRequest;
+import com.android.volley.toolbox.Volley;
+import org.json.JSONException;
+import org.json.JSONObject;
+import java.util.ArrayList;
 import java.util.List;
 
 public class OrdersListActivity extends AppCompatActivity implements OrderAdapter.OnOrderClickListener {
 
-    private List<Order> ordersList;
+    private List<Order> ordersList = new ArrayList<>();
     private RecyclerView recyclerView;
     private OrderAdapter adapter;
+    private String staffId;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_orders_list);
 
-        // Use your static OrderStorage directly
-        ordersList = OrderStorage.getOrders();
+        // Retrieve Staff ID from the Intent
+        staffId = getIntent().getStringExtra("Staff_Id");
+        if (staffId == null || staffId.isEmpty()) {
+            staffId = "Unknown"; // Default value to prevent errors
+        }
 
+        // Initialize RecyclerView
         recyclerView = findViewById(R.id.rvOrdersCus);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
 
         adapter = new OrderAdapter(ordersList, this);
         recyclerView.setAdapter(adapter);
 
+        // Fetch orders from the server
+        fetchOrdersForStaff(staffId);
+
+        // Back button functionality
         Button btnOrderBack = findViewById(R.id.btnOrderBack);
         btnOrderBack.setOnClickListener(view -> {
             Intent i = new Intent(OrdersListActivity.this, AddOrdersStaff.class);
             startActivity(i);
         });
+    }
+
+    private void fetchOrdersForStaff(String staffId) {
+        String url = "https://lamp.ms.wits.ac.za/home/s2840850/view_orders_by_staff.php?staff_id=" + staffId;
+        JsonArrayRequest jsonArrayRequest = new JsonArrayRequest(Request.Method.GET, url, null,
+                response -> {
+                    ordersList.clear();
+                    for (int i = 0; i < response.length(); i++) {
+                        try {
+                            JSONObject orderJson = response.getJSONObject(i);
+                            Order order = new Order(
+                                    orderJson.getString("customerID"),
+                                    orderJson.getString("customerName"),
+                                    orderJson.getString("orderType"),
+                                    orderJson.getString("orderTime"),
+                                    staffId // ✅ Ensuring correct Staff ID handling
+                            );
+                            ordersList.add(order);
+                        } catch (JSONException e) {
+                            Log.e("JSONError", "Error parsing order JSON: " + e.getMessage());
+                        }
+                    }
+                    adapter.notifyDataSetChanged();
+                },
+                error -> Log.e("APIError", "Error fetching orders: " + error.getMessage()));
+
+        RequestQueue queue = Volley.newRequestQueue(this);
+        queue.add(jsonArrayRequest);
     }
 
     @Override
@@ -45,7 +88,7 @@ public class OrdersListActivity extends AppCompatActivity implements OrderAdapte
         intent.putExtra("orderCustomerID", order.getCustomerID());
         intent.putExtra("orderType", order.getOrderType());
         intent.putExtra("orderTime", order.getOrderTime());
-        // Pass status later if added
+        intent.putExtra("staffID", order.getStaffID());
 
         startActivity(intent);
     }

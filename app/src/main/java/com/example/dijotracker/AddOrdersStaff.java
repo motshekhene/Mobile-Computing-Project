@@ -174,8 +174,8 @@ public class AddOrdersStaff extends AppCompatActivity {
                         .setMessage(spannableMessage)
                         .setPositiveButton("Confirm", (dialog, which) -> {
                             sendOrderToServer(customerName, customerID, orderType, currentStaffID);
-                            Order newOrder = new Order(customerName, customerID, orderType, orderTime, currentStaffID);
-                            OrderStorage.addOrder(newOrder);
+                            Order newOrder = new Order(customerName, customerID, orderType, orderTime, currentStaffID );
+                             OrderStorage.addOrder(newOrder);
 
                             Toast.makeText(AddOrdersStaff.this, "Order added successfully!", Toast.LENGTH_SHORT).show();
 
