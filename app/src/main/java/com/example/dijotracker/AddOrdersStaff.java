@@ -47,6 +47,7 @@ public class AddOrdersStaff extends AppCompatActivity {
     private Handler sliderHandler;
     private Runnable sliderRunnable;
     private List<Integer> imageList;
+    private List<String> restaurantNames;
 
     private EditText edtCustomerName, edtCustomerID, edtOrderType;
     private TextView tvStaffID, orderTimeTextView;
@@ -117,7 +118,7 @@ public class AddOrdersStaff extends AppCompatActivity {
         // Initialize SharedPreferences
         prefs = getSharedPreferences("MyPrefs", MODE_PRIVATE);
 
-        // Get Staff ID from Intent or SharedPreferences fallback
+        // Get Staff ID
         String staffId = getIntent().getStringExtra("Staff_Id");
         if (staffId == null || staffId.isEmpty()) {
             staffId = prefs.getString("staff_id", "unknown");
@@ -126,25 +127,26 @@ public class AddOrdersStaff extends AppCompatActivity {
         }
         tvStaffID.setText("Staff ID: " + staffId);
 
-        // Order time updater (updates every second)
+        // Time updater
         timeHandler = new Handler(Looper.getMainLooper());
-        timeUpdater = () -> {
-            String currentTime = new SimpleDateFormat("dd-MM-yyyy HH:mm:ss", Locale.getDefault()).format(new Date());
-            orderTimeTextView.setText("Order Time: " + currentTime);
-            timeHandler.postDelayed(timeUpdater, 1000);
+        timeUpdater = new Runnable() {
+            @Override
+            public void run() {
+                String currentTime = new SimpleDateFormat("dd-MM-yyyy HH:mm:ss", Locale.getDefault()).format(new Date());
+                orderTimeTextView.setText("Order Time: " + currentTime);
+                timeHandler.postDelayed(this, 1000);
+            }
         };
         timeHandler.post(timeUpdater);
 
-        // View orders button launches OrdersListActivity with Staff_Id passed and origin info
         btnViewOrders.setOnClickListener(view -> {
             String currentStaffID = prefs.getString("staff_id", "unknown");
             Intent i = new Intent(AddOrdersStaff.this, OrdersListActivity.class);
             i.putExtra("Staff_Id", currentStaffID);
-            i.putExtra("fromActivity", "AddOrdersStaff");  // <-- Important for back navigation
+            i.putExtra("fromActivity", "AddOrdersStaff");
             startActivity(i);
         });
 
-        // Add order button listener
         btnAddOrder.setOnClickListener(v -> {
             String customerName = edtCustomerName.getText().toString().trim();
             String customerID = edtCustomerID.getText().toString().trim();
@@ -163,30 +165,17 @@ public class AddOrdersStaff extends AppCompatActivity {
                         "\nOrder Time: " + orderTime;
 
                 SpannableString spannableMessage = new SpannableString(message);
-                spannableMessage.setSpan(
-                        new StyleSpan(android.graphics.Typeface.BOLD),
-                        0,
-                        message.length(),
-                        0
-                );
+                spannableMessage.setSpan(new StyleSpan(android.graphics.Typeface.BOLD), 0, message.length(), 0);
 
                 new android.app.AlertDialog.Builder(AddOrdersStaff.this)
                         .setTitle("Confirm Order")
                         .setMessage(spannableMessage)
                         .setPositiveButton("Confirm", (dialog, which) -> {
-                            // Send order data to server
                             sendOrderToServer(customerName, customerID, orderType, currentStaffID);
-
-                            // Add order locally to OrderStorage
-                            String orderStatus = "Pending";  // or whatever status applies
+                            String orderStatus = "Pending";
                             Order newOrder = new Order(customerName, customerID, orderType, orderTime, orderStatus, currentStaffID);
-
-
                             OrderStorage.addOrder(newOrder);
-
                             Toast.makeText(AddOrdersStaff.this, "Order added successfully!", Toast.LENGTH_SHORT).show();
-
-                            // Clear input fields
                             edtCustomerName.setText("");
                             edtCustomerID.setText("");
                             edtOrderType.setText("");
@@ -207,6 +196,15 @@ public class AddOrdersStaff extends AppCompatActivity {
                 R.drawable.galitos
         );
 
+        restaurantNames = Arrays.asList(
+                "Debonairs",     // ID 1
+                "KFC",           // ID 2
+                "McDonald's",    // ID 3
+                "Yamampela",     // ID 4
+                "Kotalicious",   // ID 5
+                "Galitos"        // ID 6
+        );
+
         ImageSliderAdapter adapter = new ImageSliderAdapter(imageList);
         imageSlider.setAdapter(adapter);
 
@@ -224,11 +222,19 @@ public class AddOrdersStaff extends AppCompatActivity {
 
     private void sendOrderToServer(String customerName, String customerID, String orderType, String staffId) {
         String url = "https://lamp.ms.wits.ac.za/home/s2840850/orderasstaff.php";
-
         OkHttpClient client = new OkHttpClient();
 
+        int currentImagePosition = imageSlider.getCurrentItem();
+        String selectedRestaurantName = restaurantNames.get(currentImagePosition);
+        int restaurantId = getRestaurantIdByName(selectedRestaurantName);
+
+        if (restaurantId == -1) {
+            runOnUiThread(() -> Toast.makeText(this, "Unknown restaurant selected.", Toast.LENGTH_SHORT).show());
+            return;
+        }
+
         RequestBody formBody = new FormBody.Builder()
-                .add("Res_id", "1") // Hardcoded for now
+                .add("Res_id", String.valueOf(restaurantId))
                 .add("Cus_id", customerID)
                 .add("Order_type", orderType)
                 .add("Staff_id", staffId)
@@ -242,8 +248,7 @@ public class AddOrdersStaff extends AppCompatActivity {
         client.newCall(request).enqueue(new Callback() {
             @Override
             public void onFailure(Call call, IOException e) {
-                runOnUiThread(() -> Toast.makeText(AddOrdersStaff.this,
-                        "Failed to send order: " + e.getMessage(), Toast.LENGTH_LONG).show());
+                runOnUiThread(() -> Toast.makeText(AddOrdersStaff.this, "Failed to send order: " + e.getMessage(), Toast.LENGTH_LONG).show());
             }
 
             @Override
@@ -258,6 +263,25 @@ public class AddOrdersStaff extends AppCompatActivity {
                 });
             }
         });
+    }
+
+    private int getRestaurantIdByName(String name) {
+        switch (name) {
+            case "Debonairs":
+                return 1;
+            case "KFC":
+                return 2;
+            case "McDonald's":
+                return 3;
+            case "Yamampela":
+                return 4;
+            case "Kotalicious":
+                return 5;
+            case "Galitos":
+                return 6;
+            default:
+                return -1;
+        }
     }
 
     @Override
