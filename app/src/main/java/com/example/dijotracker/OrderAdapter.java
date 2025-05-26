@@ -46,7 +46,7 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.OrderViewHol
         String details = String.format("Staff ID: %s | Type: %s | Status: %s",
                 currentOrder.getStaffID() != null ? currentOrder.getStaffID() : "N/A",
                 currentOrder.getOrderType() != null ? currentOrder.getOrderType() : "Unknown",
-                currentOrder.getStatus() != null ? currentOrder.getStatus() : "Pending");
+                currentOrder.getOrderStatus() != null ? currentOrder.getOrderStatus() : "Pending");
 
         holder.orderDetailsTextView.setText(details);
         holder.orderTimeTextView.setText(currentOrder.getOrderTime() != null ? currentOrder.getOrderTime() : "Time Unavailable");
