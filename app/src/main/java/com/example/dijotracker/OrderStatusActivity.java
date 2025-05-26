@@ -1,5 +1,6 @@
 package com.example.dijotracker;
 
+import android.graphics.Color;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.RadioButton;
@@ -93,7 +94,6 @@ public class OrderStatusActivity extends AppCompatActivity {
                 currentStatus = newStatus;
                 updateOrderInfoText();
 
-                // Update in database and show PHP response in Toast
                 updateStatusInDatabase(customerID, newStatus);
 
                 if ("Collected".equals(newStatus)) {
@@ -106,19 +106,17 @@ public class OrderStatusActivity extends AppCompatActivity {
     }
 
     private void updateOrderInfoText() {
-        String infoText =
+        tvOrderInfo.setText(
                 "Customer: " + (customerName != null ? customerName : "Unknown") + "\n" +
                         "Order Type: " + (orderType != null ? orderType : "Unknown") + "\n" +
                         "Order Time: " + (orderTime != null ? orderTime : "Unknown") + "\n" +
-                        "Current Status: " + currentStatus;
+                        "Current Status: " + currentStatus
+        );
 
-        tvOrderInfo.setText(infoText);
-
-        // If collected, change text color to grey
         if ("Collected".equals(currentStatus)) {
-            tvOrderInfo.setTextColor(getResources().getColor(android.R.color.darker_gray));
+            tvOrderInfo.setTextColor(Color.GRAY);
         } else {
-            tvOrderInfo.setTextColor(getResources().getColor(android.R.color.black));
+            tvOrderInfo.setTextColor(Color.BLACK);
         }
     }
 
@@ -127,11 +125,7 @@ public class OrderStatusActivity extends AppCompatActivity {
         radioReady.setEnabled(false);
         radioCollected.setEnabled(false);
         btnUpdateStatus.setEnabled(false);
-
-        // Set radio button text to grey
-        radioPending.setTextColor(getResources().getColor(android.R.color.darker_gray));
-        radioReady.setTextColor(getResources().getColor(android.R.color.darker_gray));
-        radioCollected.setTextColor(getResources().getColor(android.R.color.darker_gray));
+        tvOrderInfo.setTextColor(Color.GRAY); // Optional: enforce again here
     }
 
     private void updateStatusInDatabase(String customerID, String newStatus) {
@@ -140,7 +134,6 @@ public class OrderStatusActivity extends AppCompatActivity {
         RequestQueue queue = Volley.newRequestQueue(this);
         StringRequest postRequest = new StringRequest(Request.Method.POST, url,
                 response -> {
-                    // Show exact response from PHP in Toast
                     Toast.makeText(OrderStatusActivity.this, response.trim(), Toast.LENGTH_LONG).show();
                 },
                 error -> {

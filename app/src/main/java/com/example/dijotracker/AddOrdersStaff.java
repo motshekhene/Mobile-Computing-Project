@@ -177,7 +177,10 @@ public class AddOrdersStaff extends AppCompatActivity {
                             sendOrderToServer(customerName, customerID, orderType, currentStaffID);
 
                             // Add order locally to OrderStorage
-                            Order newOrder = new Order(customerName, customerID, orderType, orderTime, currentStaffID);
+                            String orderStatus = "Pending";  // or whatever status applies
+                            Order newOrder = new Order(customerName, customerID, orderType, orderTime, orderStatus, currentStaffID);
+
+
                             OrderStorage.addOrder(newOrder);
 
                             Toast.makeText(AddOrdersStaff.this, "Order added successfully!", Toast.LENGTH_SHORT).show();

@@ -38,23 +38,20 @@ public class OrdersListActivity extends AppCompatActivity implements OrderAdapte
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_orders_list);
 
-        // Retrieve Staff ID from Intent extras
         staffId = getIntent().getStringExtra("Staff_Id");
         if (staffId == null || staffId.isEmpty()) {
-            staffId = "Unknown"; // Prevent null pointer errors later
+            staffId = "Unknown";
             Toast.makeText(this, "Staff ID not received! Please try again.", Toast.LENGTH_SHORT).show();
         }
 
         Log.d("OrdersListActivity", "Retrieved Staff ID: " + staffId);
 
-        // Setup RecyclerView and Adapter
         recyclerView = findViewById(R.id.rvOrdersCus);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
         adapter = new OrderAdapter(this, ordersList, this);
         recyclerView.setAdapter(adapter);
         recyclerView.setVisibility(View.VISIBLE);
 
-        // Add bold divider between items
         DividerItemDecoration divider = new DividerItemDecoration(this, DividerItemDecoration.VERTICAL);
         Drawable dividerDrawable = ContextCompat.getDrawable(this, R.drawable.recycler_divider);
         if (dividerDrawable != null) {
@@ -62,22 +59,19 @@ public class OrdersListActivity extends AppCompatActivity implements OrderAdapte
             recyclerView.addItemDecoration(divider);
         }
 
-        // Load local orders first (optional)
         ordersList.clear();
         ordersList.addAll(OrderStorage.getOrders());
         adapter.notifyDataSetChanged();
 
-        // Only fetch orders if Staff ID is valid
         if (!staffId.equals("Unknown")) {
             fetchOrdersForStaff(staffId);
         }
 
-        // Back button to go to previous screen
         Button btnOrderBack = findViewById(R.id.btnOrderBack);
         btnOrderBack.setOnClickListener(view -> {
             Intent i = new Intent(OrdersListActivity.this, AddOrdersStaff.class);
             startActivity(i);
-            finish(); // Close this activity so back stack is clean
+            finish();
         });
     }
 
@@ -99,8 +93,8 @@ public class OrdersListActivity extends AppCompatActivity implements OrderAdapte
                             String orderType = orderJson.optString("Order_type", "Unknown");
                             String orderTime = orderJson.optString("Ord_Time", "Unknown");
                             String staffIDFromJson = orderJson.optString("Staff_id", "Unknown");
+                            String orderStatus = orderJson.optString("Ord_Status", "Pending");
 
-                            // Display Customer ID with prefix
                             String customerName = "Customer ID: " + customerID;
 
                             Order order = new Order(
@@ -108,7 +102,8 @@ public class OrdersListActivity extends AppCompatActivity implements OrderAdapte
                                     customerID,
                                     orderType,
                                     orderTime,
-                                    staffIDFromJson
+                                    staffIDFromJson,
+                                    orderStatus
                             );
                             ordersList.add(order);
                         } catch (JSONException e) {
@@ -134,21 +129,15 @@ public class OrdersListActivity extends AppCompatActivity implements OrderAdapte
         queue.add(jsonArrayRequest);
     }
 
-    @Override    //f
+    @Override
     public void onOrderClick(Order order) {
-        Log.d("OrdersListActivity", "Clicked Order Details:");
-        Log.d("OrdersListActivity", "CustomerID: " + order.getCustomerID());
-        Log.d("OrdersListActivity", "CustomerName: " + order.getCustomerName());
-        Log.d("OrdersListActivity", "OrderType: " + order.getOrderType());
-        Log.d("OrdersListActivity", "OrderTime: " + order.getOrderTime());
-        Log.d("OrdersListActivity", "StaffID: " + order.getStaffID());
-
         Intent intent = new Intent(this, OrderStatusActivity.class);
         intent.putExtra("orderCustomerName", order.getCustomerName());
         intent.putExtra("orderCustomerID", order.getCustomerID());
         intent.putExtra("orderType", order.getOrderType());
         intent.putExtra("orderTime", order.getOrderTime());
         intent.putExtra("staffID", order.getStaffID());
+        intent.putExtra("orderStatus", order.getOrderStatus()); // NEW LINE
         startActivity(intent);
     }
 }
