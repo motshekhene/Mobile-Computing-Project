@@ -1,53 +1,51 @@
-//package com.example.dijotracker;
-//import com.example.dijotracker.customer_profile;
-//
-//import android.content.Intent;
-//import android.os.Bundle;
-//import android.widget.Button;
-//
-//import androidx.annotation.Nullable;
-//import androidx.appcompat.app.AppCompatActivity;
-//import androidx.recyclerview.widget.LinearLayoutManager;
-//import androidx.recyclerview.widget.RecyclerView;
-//
-//import java.util.List;
-//
-//public class MyOrdersCustomer extends AppCompatActivity implements OrderAdapter.OnOrderClickListener {
-//
-//    private List<Order> ordersListCus;
-//    private RecyclerView recyclerViewCus;
-//    private OrderAdapter adapterCus;
-//
-//    @Override
-//    protected void onCreate(@Nullable Bundle savedInstanceState) {
-//        super.onCreate(savedInstanceState);
-//        setContentView(R.layout.activity_order_history_customer);
-//
-//        // Use your static OrderStorage directly
-//        ordersListCus = OrderStorage.getOrders();
-//
-//        recyclerViewCus = findViewById(R.id.rvCusOrders);
-//        recyclerViewCus.setLayoutManager(new LinearLayoutManager(this));
-//
-//        adapterCus = new OrderAdapter(ordersListCus, this);
-//        recyclerViewCus.setAdapter(adapterCus);
-//
-//        Button btnOrderBack = findViewById(R.id.btnBackCus);
-//        btnOrderBack.setOnClickListener(view -> {
-//            Intent i = new Intent(MyOrdersCustomer.this, FirstCustomerPage.class);
-//            startActivity(i);
-//        });
-//    }
-//
-//    @Override
-//    public void onOrderClick(Order order) {
-//        Intent intent = new Intent(this, MyOrdersCustomer.class);
-//        intent.putExtra("orderCustomerName", order.getCustomerName());
-//        intent.putExtra("orderCustomerID", order.getCustomerID());
-//        intent.putExtra("orderType", order.getOrderType());
-//        intent.putExtra("orderTime", order.getOrderTime());
-//        // Pass status later if added
-//
-//        startActivity(intent);
-//    }
-//}
+package com.example.dijotracker;
+
+import android.os.Bundle;
+
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class MyOrdersCustomer extends AppCompatActivity {
+
+    private RecyclerView rvCusOrders;
+    private CustomerOrdersAdapter adapter;
+    private List<CustomerOrder> orderList;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_order_history_customer);
+        rvCusOrders = findViewById(R.id.rvCusOrders);
+        rvCusOrders.setLayoutManager(new LinearLayoutManager(this));
+
+        // Sample test data
+        orderList = new ArrayList<>();
+        orderList.add(new CustomerOrder(
+                "001",
+                "Lebo",
+                "Spur",
+                "Burger & Chips",
+                "2025-05-26 12:30",
+                "Ready",
+                "STF001",
+                4
+        ));
+        orderList.add(new CustomerOrder(
+                "002",
+                "Lebo",
+                "KFC",
+                "Zinger Box Meal",
+                "2025-05-26 13:10",
+                "Collected",
+                "STF002",
+                3
+        ));
+
+        adapter = new CustomerOrdersAdapter(this, orderList);
+        rvCusOrders.setAdapter(adapter);
+    }
+}

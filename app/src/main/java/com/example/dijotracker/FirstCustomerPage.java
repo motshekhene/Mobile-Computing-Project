@@ -64,7 +64,7 @@ public class FirstCustomerPage extends AppCompatActivity {
 
         Button btnOrder3 = findViewById(R.id.btnOrders3);
         btnOrder3.setOnClickListener(view -> {
-            Intent i = new Intent(FirstCustomerPage.this, Welcome.class);
+            Intent i = new Intent(FirstCustomerPage.this, MyOrdersCustomer.class);
             startActivity(i);
         });
 
