@@ -1,57 +1,74 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:padding="16dp">
+    android:layout_height="match_parent">
 
-    <LinearLayout
+    <!-- Scrollable content -->
+    <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical">
+        android:layout_height="match_parent"
+        android:padding="16dp">
 
-        <!-- Order Info -->
-        <TextView
-            android:id="@+id/tvOrderInfo"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp"
-            android:text="Order Details"
-            android:textSize="18sp"
-            android:textStyle="bold" />
-
-        <!-- Radio Group for Status -->
-        <RadioGroup
-            android:id="@+id/radioGroupStatus"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <RadioButton
-                android:id="@+id/radioPending"
+            <!-- Order Info -->
+            <TextView
+                android:id="@+id/tvOrderInfo"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Pending" />
+                android:layout_marginBottom="16dp"
+                android:text="Order Details"
+                android:textSize="18sp"
+                android:textStyle="bold" />
 
-            <RadioButton
-                android:id="@+id/radioReady"
+            <!-- Radio Group for Status -->
+            <RadioGroup
+                android:id="@+id/radioGroupStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <RadioButton
+                    android:id="@+id/radioPending"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Pending" />
+
+                <RadioButton
+                    android:id="@+id/radioReady"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Ready" />
+
+                <RadioButton
+                    android:id="@+id/radioCollected"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Collected" />
+            </RadioGroup>
+
+            <!-- Update Button -->
+            <Button
+                android:id="@+id/btnUpdateStatus"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Ready" />
+                android:layout_marginTop="20dp"
+                android:backgroundTint="#7398A9"
+                android:text="Update Status" />
+        </LinearLayout>
+    </ScrollView>
 
-            <RadioButton
-                android:id="@+id/radioCollected"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Collected" />
-        </RadioGroup>
+    <!-- Back Button fixed at bottom-left -->
+    <Button
+        android:id="@+id/button_back"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|start"
+        android:layout_margin="16dp"
+        android:backgroundTint="#7398A9"
+        android:text="Back" />
 
-        <!-- Update Button -->
-        <Button
-            android:id="@+id/btnUpdateStatus"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:backgroundTint="@color/design_default_color_secondary"
-            android:text="Update Status" />
-    </LinearLayout>
-</ScrollView>
+</FrameLayout>

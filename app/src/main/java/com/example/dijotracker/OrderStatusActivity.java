@@ -1,5 +1,6 @@
 package com.example.dijotracker;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.RadioButton;
@@ -102,6 +103,13 @@ public class OrderStatusActivity extends AppCompatActivity {
             } else {
                 Toast.makeText(this, "Please select a status", Toast.LENGTH_SHORT).show();
             }
+        });
+
+        Button button_back= findViewById(R.id.button_back);
+        button_back.setOnClickListener(view -> {
+            Intent i = new Intent(OrderStatusActivity.this, OrdersListActivity.class);
+            startActivity(i);
+            finish();
         });
     }
 
