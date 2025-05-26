@@ -158,7 +158,7 @@ public class OrderStatusActivity extends AppCompatActivity {
                 params.put("customerID", customerID);
                 params.put("status", newStatus);
                 return params;
-            }
+            }//j
         };
 
         queue.add(postRequest);
