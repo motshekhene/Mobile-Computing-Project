@@ -1,5 +1,6 @@
 package com.example.dijotracker;
 
+import android.graphics.Color;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.RadioButton;
@@ -24,7 +25,10 @@ public class OrderStatusActivity extends AppCompatActivity {
     private RadioButton radioPending, radioReady, radioCollected;
     private Button btnUpdateStatus;
 
+    // Store status locally
     private String currentStatus;
+
+    // Order info variables
     private String customerName, orderType, orderTime, customerID;
 
     @Override
@@ -40,22 +44,22 @@ public class OrderStatusActivity extends AppCompatActivity {
         radioCollected = findViewById(R.id.radioCollected);
         btnUpdateStatus = findViewById(R.id.btnUpdateStatus);
 
-        // Retrieve order details from intent extras
+        // Get order data from Intent extras
         customerName = getIntent().getStringExtra("orderCustomerName");
         customerID = getIntent().getStringExtra("orderCustomerID");
         orderType = getIntent().getStringExtra("orderType");
         orderTime = getIntent().getStringExtra("orderTime");
         currentStatus = getIntent().getStringExtra("orderStatus");
 
-        // Default status to "Pending" if missing
+        // Default status if none provided
         if (currentStatus == null || currentStatus.isEmpty()) {
             currentStatus = "Pending";
         }
 
-        // Display order info with current status
+        // Display order info
         updateOrderInfoText();
 
-        // Pre-select the radio button corresponding to current status
+        // Pre-select radio button based on current status
         switch (currentStatus) {
             case "Pending":
                 radioPending.setChecked(true);
@@ -66,23 +70,18 @@ public class OrderStatusActivity extends AppCompatActivity {
             case "Collected":
                 radioCollected.setChecked(true);
                 break;
-            default:
-                // If status is unexpected, default to Pending
-                radioPending.setChecked(true);
-                currentStatus = "Pending";
-                break;
         }
 
-        // If order already collected, disable controls to prevent updates
+        // Disable controls if already collected
         if ("Collected".equals(currentStatus)) {
             disableStatusControls();
         }
 
-        // Set up button click listener to update status
+        // Handle update button click
         btnUpdateStatus.setOnClickListener(v -> {
             int selectedId = radioGroupStatus.getCheckedRadioButtonId();
+            String newStatus = "";
 
-            String newStatus = null;
             if (selectedId == R.id.radioPending) {
                 newStatus = "Pending";
             } else if (selectedId == R.id.radioReady) {
@@ -91,42 +90,34 @@ public class OrderStatusActivity extends AppCompatActivity {
                 newStatus = "Collected";
             }
 
-            if (newStatus == null || newStatus.isEmpty()) {
+            if (!newStatus.isEmpty()) {
+                currentStatus = newStatus;
+                updateOrderInfoText();
+
+                updateStatusInDatabase(customerID, newStatus);
+
+                if ("Collected".equals(newStatus)) {
+                    disableStatusControls();
+                }
+            } else {
                 Toast.makeText(this, "Please select a status", Toast.LENGTH_SHORT).show();
-                return;
-            }
-
-            if (newStatus.equals(currentStatus)) {
-                Toast.makeText(this, "Status is already " + currentStatus, Toast.LENGTH_SHORT).show();
-                return;
-            }
-
-            currentStatus = newStatus;
-            updateOrderInfoText();
-            updateStatusInDatabase(customerID, newStatus);
-
-            if ("Collected".equals(newStatus)) {
-                disableStatusControls();
             }
         });
-
-        // Back button just finishes the activity
-        Button buttonBack = findViewById(R.id.button_back);
-        buttonBack.setOnClickListener(view -> finish());
     }
 
     private void updateOrderInfoText() {
-        String infoText = String.format(
-                "Customer: %s\nOrder Type: %s\nOrder Time: %s\nCurrent Status: %s",
-                customerName != null ? customerName : "Unknown",
-                orderType != null ? orderType : "Unknown",
-                orderTime != null ? orderTime : "Unknown",
-                currentStatus
+        tvOrderInfo.setText(
+                "Customer: " + (customerName != null ? customerName : "Unknown") + "\n" +
+                        "Order Type: " + (orderType != null ? orderType : "Unknown") + "\n" +
+                        "Order Time: " + (orderTime != null ? orderTime : "Unknown") + "\n" +
+                        "Current Status: " + currentStatus
         );
-        tvOrderInfo.setText(infoText);
 
-        int textColorRes = "Collected".equals(currentStatus) ? android.R.color.darker_gray : android.R.color.black;
-        tvOrderInfo.setTextColor(getResources().getColor(textColorRes));
+        if ("Collected".equals(currentStatus)) {
+            tvOrderInfo.setTextColor(Color.GRAY);
+        } else {
+            tvOrderInfo.setTextColor(Color.BLACK);
+        }
     }
 
     private void disableStatusControls() {
@@ -134,11 +125,7 @@ public class OrderStatusActivity extends AppCompatActivity {
         radioReady.setEnabled(false);
         radioCollected.setEnabled(false);
         btnUpdateStatus.setEnabled(false);
-
-        int greyColor = getResources().getColor(android.R.color.darker_gray);
-        radioPending.setTextColor(greyColor);
-        radioReady.setTextColor(greyColor);
-        radioCollected.setTextColor(greyColor);
+        tvOrderInfo.setTextColor(Color.GRAY); // Optional: enforce again here
     }
 
     private void updateStatusInDatabase(String customerID, String newStatus) {
@@ -150,15 +137,16 @@ public class OrderStatusActivity extends AppCompatActivity {
                     Toast.makeText(OrderStatusActivity.this, response.trim(), Toast.LENGTH_LONG).show();
                 },
                 error -> {
-                    Toast.makeText(OrderStatusActivity.this, "Failed to update status: " + error.getMessage(), Toast.LENGTH_LONG).show();
-                }) {
+                    Toast.makeText(OrderStatusActivity.this, "Failed to update database: " + error.getMessage(), Toast.LENGTH_LONG).show();
+                }
+        ) {
             @Override
             protected Map<String, String> getParams() {
                 Map<String, String> params = new HashMap<>();
                 params.put("customerID", customerID);
                 params.put("status", newStatus);
                 return params;
-            }//j
+            }
         };
 
         queue.add(postRequest);
