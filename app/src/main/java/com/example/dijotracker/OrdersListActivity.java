@@ -1,5 +1,8 @@
 package com.example.dijotracker;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
+
 import android.content.Intent;
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
@@ -8,7 +11,6 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.Toast;
 
-import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.DividerItemDecoration;
@@ -28,38 +30,38 @@ import java.util.List;
 
 public class OrdersListActivity extends AppCompatActivity implements OrderAdapter.OnOrderClickListener {
 
+    private ActivityResultLauncher<Intent> orderStatusLauncher;
+
     private List<Order> ordersList = new ArrayList<>();
     private RecyclerView recyclerView;
     private OrderAdapter adapter;
     private String staffId;
-    private String fromActivity;  // Track where we came from
+    private String fromActivity;
 
     @Override
-    protected void onCreate(@Nullable Bundle savedInstanceState) {
+    protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_orders_list);
 
-        // Retrieve Staff ID from Intent extras
+        // Get Staff ID
         staffId = getIntent().getStringExtra("Staff_Id");
         if (staffId == null || staffId.isEmpty()) {
-            staffId = "Unknown"; // Prevent null pointer errors later
+            staffId = "Unknown";
             Toast.makeText(this, "Staff ID not received! Please try again.", Toast.LENGTH_SHORT).show();
         }
 
-        // Retrieve origin page from Intent extras
         fromActivity = getIntent().getStringExtra("fromActivity");
-
         Log.d("OrdersListActivity", "Retrieved Staff ID: " + staffId);
         Log.d("OrdersListActivity", "Came from: " + fromActivity);
 
-        // Setup RecyclerView and Adapter
+        // Setup RecyclerView
         recyclerView = findViewById(R.id.rvOrdersCus);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
         adapter = new OrderAdapter(this, ordersList, this);
         recyclerView.setAdapter(adapter);
         recyclerView.setVisibility(View.VISIBLE);
 
-        // Add bold divider between items
+        // Add divider
         DividerItemDecoration divider = new DividerItemDecoration(this, DividerItemDecoration.VERTICAL);
         Drawable dividerDrawable = ContextCompat.getDrawable(this, R.drawable.recycler_divider);
         if (dividerDrawable != null) {
@@ -67,17 +69,25 @@ public class OrdersListActivity extends AppCompatActivity implements OrderAdapte
             recyclerView.addItemDecoration(divider);
         }
 
-        // Load local orders first (optional)
+        // Load local orders initially (optional)
         ordersList.clear();
         ordersList.addAll(OrderStorage.getOrders());
         adapter.notifyDataSetChanged();
 
-        // Only fetch orders if Staff ID is valid
-        if (!staffId.equals("Unknown")) {
-            fetchOrdersForStaff(staffId);
-        }
+        // Setup ActivityResultLauncher for OrderStatusActivity
+        orderStatusLauncher = registerForActivityResult(
+                new ActivityResultContracts.StartActivityForResult(),
+                result -> {
+                    if (result.getResultCode() == RESULT_OK) {
+                        // Refresh the orders list when returning from OrderStatusActivity
+                        if (!staffId.equals("Unknown")) {
+                            fetchOrdersForStaff(staffId);
+                        }
+                    }
+                }
+        );
 
-        // Back button to go to previous screen based on origin
+        // Back button logic
         Button btnOrderBack = findViewById(R.id.btnOrderBack);
         btnOrderBack.setOnClickListener(view -> {
             Intent i;
@@ -86,12 +96,19 @@ public class OrdersListActivity extends AppCompatActivity implements OrderAdapte
             } else if ("AddOrdersStaff".equals(fromActivity)) {
                 i = new Intent(OrdersListActivity.this, AddOrdersStaff.class);
             } else {
-                // default fallback
                 i = new Intent(OrdersListActivity.this, FirstStaffPage.class);
             }
             startActivity(i);
-            finish(); // Close this activity so back stack is clean
+            finish();
         });
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (!staffId.equals("Unknown")) {
+            fetchOrdersForStaff(staffId);
+        }
     }
 
     private void fetchOrdersForStaff(String staffId) {
@@ -113,7 +130,6 @@ public class OrdersListActivity extends AppCompatActivity implements OrderAdapte
                             String orderTime = orderJson.optString("Ord_Time", "Unknown");
                             String staffIDFromJson = orderJson.optString("Staff_id", "Unknown");
 
-                            // Display Customer ID with prefix
                             String customerName = "Customer ID: " + customerID;
 
                             Order order = new Order(
@@ -149,19 +165,17 @@ public class OrdersListActivity extends AppCompatActivity implements OrderAdapte
 
     @Override
     public void onOrderClick(Order order) {
-        Log.d("OrdersListActivity", "Clicked Order Details:");
-        Log.d("OrdersListActivity", "CustomerID: " + order.getCustomerID());
-        Log.d("OrdersListActivity", "CustomerName: " + order.getCustomerName());
-        Log.d("OrdersListActivity", "OrderType: " + order.getOrderType());
-        Log.d("OrdersListActivity", "OrderTime: " + order.getOrderTime());
-        Log.d("OrdersListActivity", "StaffID: " + order.getStaffID());
+        Log.d("OrdersListActivity", "Clicked Order: " + order.getCustomerID());
 
         Intent intent = new Intent(this, OrderStatusActivity.class);
         intent.putExtra("orderCustomerName", order.getCustomerName());
         intent.putExtra("orderCustomerID", order.getCustomerID());
         intent.putExtra("orderType", order.getOrderType());
         intent.putExtra("orderTime", order.getOrderTime());
+        intent.putExtra("orderStatus", ""); // Optional: send status if available
         intent.putExtra("staffID", order.getStaffID());
-        startActivity(intent);
+
+        // Use launcher to start activity for result
+        orderStatusLauncher.launch(intent);
     }
 }
