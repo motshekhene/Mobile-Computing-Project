@@ -46,7 +46,7 @@ public class OrderStatusActivity extends AppCompatActivity {
 
         // Get order data from Intent extras
         customerName = getIntent().getStringExtra("orderCustomerName");
-        customerID = getIntent().getStringExtra("orderCustomerID"); // now accessible in whole class
+        customerID = getIntent().getStringExtra("orderCustomerID");
         orderType = getIntent().getStringExtra("orderType");
         orderTime = getIntent().getStringExtra("orderTime");
         currentStatus = getIntent().getStringExtra("orderStatus");
@@ -114,12 +114,20 @@ public class OrderStatusActivity extends AppCompatActivity {
     }
 
     private void updateOrderInfoText() {
-        tvOrderInfo.setText(
+        String infoText =
                 "Customer: " + (customerName != null ? customerName : "Unknown") + "\n" +
                         "Order Type: " + (orderType != null ? orderType : "Unknown") + "\n" +
                         "Order Time: " + (orderTime != null ? orderTime : "Unknown") + "\n" +
-                        "Current Status: " + currentStatus
-        );
+                        "Current Status: " + currentStatus;
+
+        tvOrderInfo.setText(infoText);
+
+        // If collected, change text color to grey
+        if ("Collected".equals(currentStatus)) {
+            tvOrderInfo.setTextColor(getResources().getColor(android.R.color.darker_gray));
+        } else {
+            tvOrderInfo.setTextColor(getResources().getColor(android.R.color.black));
+        }
     }
 
     private void disableStatusControls() {
@@ -127,10 +135,15 @@ public class OrderStatusActivity extends AppCompatActivity {
         radioReady.setEnabled(false);
         radioCollected.setEnabled(false);
         btnUpdateStatus.setEnabled(false);
+
+        // Set radio button text to grey
+        radioPending.setTextColor(getResources().getColor(android.R.color.darker_gray));
+        radioReady.setTextColor(getResources().getColor(android.R.color.darker_gray));
+        radioCollected.setTextColor(getResources().getColor(android.R.color.darker_gray));
     }
 
     private void updateStatusInDatabase(String customerID, String newStatus) {
-        String url = "https://lamp.ms.wits.ac.za/home/s2840850/update_order_status.php"; // Your actual URL
+        String url = "https://lamp.ms.wits.ac.za/home/s2840850/update_order_status.php";
 
         RequestQueue queue = Volley.newRequestQueue(this);
         StringRequest postRequest = new StringRequest(Request.Method.POST, url,
