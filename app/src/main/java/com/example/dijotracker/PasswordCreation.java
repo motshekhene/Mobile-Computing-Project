@@ -8,9 +8,6 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 
-import org.json.JSONException;
-import org.json.JSONObject;
-
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -18,6 +15,9 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.google.android.material.snackbar.Snackbar;
+
+import org.json.JSONException;
+import org.json.JSONObject;
 
 import java.io.IOException;
 import java.util.Random;
@@ -40,10 +40,7 @@ public class PasswordCreation extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
 
-        //Creating an OTP
-        Random num = new Random();
-        int iOTP = num.nextInt(100000);
-        String sOTP = String.format("%05d", iOTP);
+
 
 
 
@@ -66,12 +63,12 @@ public class PasswordCreation extends AppCompatActivity {
         role = intent.getStringExtra("role");
         restaurantId = intent.getIntExtra("restaurantId", -1);
 
+        edtOTP =
         edtEmail = findViewById(R.id.edtEmail1);
         edtPassword1 = findViewById(R.id.edtPassword1);
         edtPassword2 = findViewById(R.id.edtPassword2);
         txtPassFeedback = findViewById(R.id.txtPassFeedback);
 
-        Button btnBack3 = findViewById(R.id.btnBack3);
         Button btnSignUp = findViewById(R.id.btnCreate);
 
         edtPassword1.addTextChangedListener(new TextWatcher() {
@@ -89,10 +86,6 @@ public class PasswordCreation extends AppCompatActivity {
             @Override public void afterTextChanged(Editable s) {}
         });
 
-        btnBack3.setOnClickListener(view -> {
-            startActivity(new Intent(PasswordCreation.this, SignUp.class));
-        });
-
         btnSignUp.setOnClickListener(view -> {
             String email = edtEmail.getText().toString().trim();
             String password1 = edtPassword1.getText().toString().trim();
@@ -108,6 +101,34 @@ public class PasswordCreation extends AppCompatActivity {
                 Snackbar.make(findViewById(R.id.main), "Unknown user role", Snackbar.LENGTH_LONG).show();
             }
         });
+
+        //Creating an OTP
+        Random num = new Random();
+        int iOTP = num.nextInt(100000);
+        String sOTP = String.format("%05d", iOTP);
+
+        //Making edits invisible
+        edtPassword1.setVisibility(EditText.GONE);
+        edtPassword2.setVisibility(EditText.GONE);
+
+        //Confirming OTP
+        if (sOTP.equals(edtOTP.getText())){
+            edtPassword2.setVisibility(EditText.VISIBLE);
+            edtPassword1.setVisibility(EditText.VISIBLE);
+        }
+
+        btnSendOTP.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+
+                Toast.makeText(getApplicationContext(), "OTP Sent!", Toast.LENGTH_SHORT).show();
+            }
+        }
+
+        edtPassword1.setVisibility(TextView.GONE);
+        edtPassword2.setVisibility(TextView.GONE);
+        sendOtpEmail(sOTP);  // Sends the OTP to the email entered later
+
     }
 
     private boolean validateInputs(String email, String pass1, String pass2) {
@@ -229,4 +250,31 @@ public class PasswordCreation extends AppCompatActivity {
             }
         }).start();
     }
+
+    private void sendOtpEmail(String otp) {
+        new Thread(() -> {
+            String email = edtEmail.getText().toString().trim();  // Get the email from EditText
+            if (email.isEmpty()) return;
+
+            OkHttpClient client = new OkHttpClient();
+
+            RequestBody formBody = new FormBody.Builder()
+                    .add("email", email)
+                    .add("message", "Your verification code is: " + otp)
+                    .build();
+
+            Request request = new Request.Builder()
+                    .url("https://lamp.ms.wits.ac.za/home/s2840850/send_otp.php")
+                    .post(formBody)
+                    .build();
+
+            try (Response response = client.newCall(request).execute()) {
+                // You can optionally log the result or handle errors
+            } catch (IOException e) {
+                e.printStackTrace();  // Consider logging properly
+            }
+        }).start();
+    }
+
+//k
 }

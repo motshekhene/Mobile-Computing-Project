@@ -171,7 +171,6 @@ public class SignUp extends AppCompatActivity {
             Deactivate();
         });
 
-      
     }
 
     private ArrayAdapter<String> getCustomSpinnerAdapter(String[] items) {
