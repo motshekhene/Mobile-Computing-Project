@@ -40,10 +40,7 @@ public class PasswordCreation extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
 
-        //Creating an OTP
-        Random num = new Random();
-        int iOTP = num.nextInt(100000);
-        String sOTP = String.format("%05d", iOTP);
+
 
 
 
@@ -71,7 +68,6 @@ public class PasswordCreation extends AppCompatActivity {
         edtPassword2 = findViewById(R.id.edtPassword2);
         txtPassFeedback = findViewById(R.id.txtPassFeedback);
 
-        Button btnBack3 = findViewById(R.id.btnBack3);
         Button btnSignUp = findViewById(R.id.btnCreate);
 
         edtPassword1.addTextChangedListener(new TextWatcher() {
@@ -89,10 +85,6 @@ public class PasswordCreation extends AppCompatActivity {
             @Override public void afterTextChanged(Editable s) {}
         });
 
-        btnBack3.setOnClickListener(view -> {
-            startActivity(new Intent(PasswordCreation.this, SignUp.class));
-        });
-
         btnSignUp.setOnClickListener(view -> {
             String email = edtEmail.getText().toString().trim();
             String password1 = edtPassword1.getText().toString().trim();
@@ -108,6 +100,15 @@ public class PasswordCreation extends AppCompatActivity {
                 Snackbar.make(findViewById(R.id.main), "Unknown user role", Snackbar.LENGTH_LONG).show();
             }
         });
+
+        //Creating an OTP
+        Random num = new Random();
+        int iOTP = num.nextInt(100000);
+        String sOTP = String.format("%05d", iOTP);
+
+        //Making edits invisible
+        edtPassword1.setVisibility(TextView.GONE);
+        edtPassword2.setVisibility(TextView.GONE);
     }
 
     private boolean validateInputs(String email, String pass1, String pass2) {
