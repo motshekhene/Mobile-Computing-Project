@@ -75,7 +75,7 @@ public class CustomerOrdersAdapter extends RecyclerView.Adapter<CustomerOrdersAd
             v.startAnimation(popAnim);
             Toast.makeText(context, "Disliked order from " + order.getRestaurantName(), Toast.LENGTH_SHORT).show();
             order.setRating(-1);
-            updateRestaurantRating(order.getRestaurantID(), -1);  // ✅ Thumbs down = -1
+            updateRestaurantRating(order.getRestaurantID(), -1);
         });
     }
 
@@ -84,7 +84,7 @@ public class CustomerOrdersAdapter extends RecyclerView.Adapter<CustomerOrdersAd
         return orderList.size();
     }
 
-    // ✅ POST rating update to server using resId
+
     private void updateRestaurantRating(String resId, int ratingChange) {
         String url = "https://lamp.ms.wits.ac.za/home/s2840850/update_rating.php";
 
