@@ -116,7 +116,7 @@ public class AddOrdersStaff extends AppCompatActivity {
             } else if (id == R.id.home) {
                 startActivity(new Intent(AddOrdersStaff.this, FirstStaffPage.class));
             }
-            else if(id==R.id.nav_order_history){
+            else if(id == R.id.nav_order_history){
                 String currentStaffID = prefs.getString("staff_id", "unknown");
                 Intent i = new Intent(AddOrdersStaff.this, OrdersListActivity.class);
                 i.putExtra("Staff_Id", currentStaffID);
@@ -203,7 +203,8 @@ public class AddOrdersStaff extends AppCompatActivity {
                         .setPositiveButton("Confirm", (dialog, which) -> {
                             sendOrderToServer(customerName, customerID, orderType, currentStaffID);
                             String orderStatus = "Pending";
-                            Order newOrder = new Order(customerName, customerID, orderType, orderTime, orderStatus, currentStaffID);
+                            Order newOrder = new Order(0, customerName, customerID, orderType, orderTime, orderStatus, currentStaffID);
+
                             OrderStorage.addOrder(newOrder);
                             Toast.makeText(AddOrdersStaff.this, "Order added successfully!", Toast.LENGTH_SHORT).show();
                             edtCustomerName.setText("");
