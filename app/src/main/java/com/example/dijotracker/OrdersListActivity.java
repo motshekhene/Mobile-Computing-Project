@@ -7,6 +7,7 @@ import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.ProgressBar;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -20,6 +21,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.android.volley.Request;
 import com.android.volley.RequestQueue;
 import com.android.volley.toolbox.JsonArrayRequest;
+import com.android.volley.toolbox.JsonObjectRequest;
 import com.android.volley.toolbox.Volley;
 
 import org.json.JSONException;
@@ -38,33 +40,29 @@ public class OrdersListActivity extends AppCompatActivity implements OrderAdapte
     private String staffId;
     private static final int REQUEST_CODE_ORDER_STATUS = 1001;
     private ProgressBar progressBar;
-
+    private TextView tvAverageRating;
     private boolean isLaunchingOrderStatus = false;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        Log.d(TAG, "onCreate() called");
         setContentView(R.layout.activity_orders_list);
 
         if (savedInstanceState != null) {
             isLaunchingOrderStatus = savedInstanceState.getBoolean("isLaunchingOrderStatus", false);
-            Log.d(TAG, "Restored isLaunchingOrderStatus = " + isLaunchingOrderStatus);
         }
 
         staffId = getIntent().getStringExtra("Staff_Id");
         if (staffId == null || staffId.isEmpty()) {
             staffId = "Unknown";
-            Log.w(TAG, "Staff ID not found in Intent extras.");
             Toast.makeText(this, "Staff ID not received! Please try again.", Toast.LENGTH_SHORT).show();
-        } else {
-            Log.d(TAG, "Retrieved Staff ID from Intent: " + staffId);
         }
 
         recyclerView = findViewById(R.id.rvOrdersCus);
         progressBar = findViewById(R.id.progressBar);
-        recyclerView.setLayoutManager(new LinearLayoutManager(this));
+        tvAverageRating = findViewById(R.id.tvAverageRating);
 
+        recyclerView.setLayoutManager(new LinearLayoutManager(this));
         adapter = new OrderAdapter(this, ordersList, this);
         recyclerView.setAdapter(adapter);
         recyclerView.setVisibility(View.VISIBLE);
@@ -74,52 +72,34 @@ public class OrdersListActivity extends AppCompatActivity implements OrderAdapte
         if (dividerDrawable != null) {
             divider.setDrawable(dividerDrawable);
             recyclerView.addItemDecoration(divider);
-        } else {
-            Log.w(TAG, "Divider drawable is null");
         }
 
         if (!staffId.equals("Unknown")) {
             fetchOrdersForStaff(staffId);
+            fetchAverageRating(staffId); // 🔥 Fetch average rating here
         }
 
-
         Button btnOrderBack = findViewById(R.id.btnOrderBack);
-        btnOrderBack.setOnClickListener(view -> {
-            Log.d(TAG, "Back button clicked. Finishing OrdersListActivity.");
-            finish(); // Go back to the previous activity
-        });
-
-    }
-
-    @Override
-    protected void onSaveInstanceState(@NonNull Bundle outState) {
-        super.onSaveInstanceState(outState);
-        outState.putBoolean("isLaunchingOrderStatus", isLaunchingOrderStatus);
-        Log.d(TAG, "Saved isLaunchingOrderStatus = " + isLaunchingOrderStatus);
+        btnOrderBack.setOnClickListener(view -> finish());
     }
 
     private void fetchOrdersForStaff(String staffId) {
         String url = "https://lamp.ms.wits.ac.za/home/s2840850/view_orders_by_staff.php?staff_id=" + staffId;
-        Log.d(TAG, "Fetching orders from: " + url);
 
         progressBar.setVisibility(View.VISIBLE);
         recyclerView.setVisibility(View.GONE);
 
         JsonArrayRequest jsonArrayRequest = new JsonArrayRequest(Request.Method.GET, url, null,
                 response -> {
-                    Log.d(TAG, "API response received. Length: " + response.length());
                     ordersList.clear();
-
                     for (int i = 0; i < response.length(); i++) {
                         try {
                             JSONObject orderJson = response.getJSONObject(i);
-                            Log.d(TAG, "Parsing order JSON at index " + i + ": " + orderJson.toString());
 
                             String customerID = orderJson.optString("Cus_id", "N/A");
                             String orderType = orderJson.optString("Order_type", "Unknown");
                             String orderTime = orderJson.optString("Ord_Time", "Unknown");
                             String staffIDFromJson = orderJson.optString("Staff_id", "Unknown");
-
                             String orderStatusRaw = orderJson.optString("Ord_Status");
                             String orderStatus = (orderStatusRaw == null || orderStatusRaw.isEmpty()) ? "Pending" : orderStatusRaw;
 
@@ -133,7 +113,7 @@ public class OrdersListActivity extends AppCompatActivity implements OrderAdapte
                             );
                             ordersList.add(order);
                         } catch (JSONException e) {
-                            Log.e(TAG, "JSON parsing error at index " + i + ": " + e.getMessage());
+                            Log.e(TAG, "JSON parsing error: " + e.getMessage());
                         }
                     }
 
@@ -142,36 +122,45 @@ public class OrdersListActivity extends AppCompatActivity implements OrderAdapte
 
                     if (!ordersList.isEmpty()) {
                         adapter.notifyDataSetChanged();
-                        recyclerView.invalidate();
-                        Log.d(TAG, "Orders loaded into adapter.");
                     } else {
-                        Log.w(TAG, "No orders found for staff ID: " + staffId);
                         Toast.makeText(this, "No orders found for this staff ID.", Toast.LENGTH_SHORT).show();
                     }
                 },
                 error -> {
                     progressBar.setVisibility(View.GONE);
                     recyclerView.setVisibility(View.VISIBLE);
-                    Log.e(TAG, "Volley error: " + error.getMessage(), error);
-                    Toast.makeText(this, "Failed to fetch orders. Please try again.", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, "Failed to fetch orders.", Toast.LENGTH_SHORT).show();
                 });
 
-        RequestQueue queue = Volley.newRequestQueue(this);
-        queue.add(jsonArrayRequest);
-        Log.d(TAG, "Volley request added to queue.");
+        Volley.newRequestQueue(this).add(jsonArrayRequest);
+    }
+
+    private void fetchAverageRating(String staffId) {
+        String url = "https://lamp.ms.wits.ac.za/home/s2840850/get_restaurant_rating_by_staff.php?staff_id=" + staffId;
+
+        JsonObjectRequest request = new JsonObjectRequest(Request.Method.GET, url, null,
+                response -> {
+                    try {
+                        if (response.has("average_rating")) {
+                            double avgRating = response.getDouble("average_rating");
+                            tvAverageRating.setText("Average Rating: " + avgRating);
+                        }
+                    } catch (JSONException e) {
+                        Log.e(TAG, "Rating JSON error: " + e.getMessage());
+                    }
+                },
+                error -> {
+                    Log.e(TAG, "Volley error fetching average rating: " + error.getMessage());
+                    Toast.makeText(this, "Could not load rating.", Toast.LENGTH_SHORT).show();
+                });
+
+        Volley.newRequestQueue(this).add(request);
     }
 
     @Override
     public void onOrderClick(Order order) {
-        Log.d(TAG, "Order clicked for customerID: " + order.getCustomerID());
+        if (isLaunchingOrderStatus) return;
 
-        // Prevent rapid double-taps
-        if (isLaunchingOrderStatus) {
-            Log.d(TAG, "OrderStatusActivity is already launching. Ignoring repeated click.");
-            return;
-        }
-
-        // Set flag and temporarily disable clickability
         isLaunchingOrderStatus = true;
         recyclerView.setEnabled(false);
 
@@ -189,23 +178,23 @@ public class OrdersListActivity extends AppCompatActivity implements OrderAdapte
     @Override
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-        Log.d(TAG, "onActivityResult: requestCode=" + requestCode + ", resultCode=" + resultCode);
-
-        // Reset control flags
         isLaunchingOrderStatus = false;
         recyclerView.setEnabled(true);
 
         if (requestCode == REQUEST_CODE_ORDER_STATUS) {
             if (resultCode == RESULT_OK) {
-                Log.d(TAG, "Order status updated. Refreshing list...");
-                if (!staffId.equals("Unknown")) {
-                    fetchOrdersForStaff(staffId);
-                }
-                Toast.makeText(this, "Order status updated successfully", Toast.LENGTH_SHORT).show();
-            } else if (resultCode == RESULT_CANCELED) {
-                Log.d(TAG, "Order status update canceled.");
-                Toast.makeText(this, "Order status update canceled", Toast.LENGTH_SHORT).show();
+                fetchOrdersForStaff(staffId);
+                fetchAverageRating(staffId);
+                Toast.makeText(this, "Order status updated", Toast.LENGTH_SHORT).show();
+            } else {
+                Toast.makeText(this, "Order update canceled", Toast.LENGTH_SHORT).show();
             }
         }
+    }
+
+    @Override
+    protected void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putBoolean("isLaunchingOrderStatus", isLaunchingOrderStatus);
     }
 }
