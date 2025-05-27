@@ -40,6 +40,10 @@ public class PasswordCreation extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
 
+
+
+
+
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_password_creation);
@@ -59,6 +63,7 @@ public class PasswordCreation extends AppCompatActivity {
         role = intent.getStringExtra("role");
         restaurantId = intent.getIntExtra("restaurantId", -1);
 
+        edtOTP =
         edtEmail = findViewById(R.id.edtEmail1);
         edtPassword1 = findViewById(R.id.edtPassword1);
         edtPassword2 = findViewById(R.id.edtPassword2);
@@ -103,6 +108,23 @@ public class PasswordCreation extends AppCompatActivity {
         String sOTP = String.format("%05d", iOTP);
 
         //Making edits invisible
+        edtPassword1.setVisibility(EditText.GONE);
+        edtPassword2.setVisibility(EditText.GONE);
+
+        //Confirming OTP
+        if (sOTP.equals(edtOTP.getText())){
+            edtPassword2.setVisibility(EditText.VISIBLE);
+            edtPassword1.setVisibility(EditText.VISIBLE);
+        }
+
+        btnSendOTP.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+
+                Toast.makeText(getApplicationContext(), "OTP Sent!", Toast.LENGTH_SHORT).show();
+            }
+        }
+
         edtPassword1.setVisibility(TextView.GONE);
         edtPassword2.setVisibility(TextView.GONE);
         sendOtpEmail(sOTP);  // Sends the OTP to the email entered later
