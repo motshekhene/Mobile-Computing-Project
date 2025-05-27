@@ -36,7 +36,7 @@
                 android:layout_width="0dp"
                 android:layout_height="0dp"
                 android:scaleType="fitXY"
-                android:src="@drawable/untitled_design"
+                android:src="@drawable/top"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintHeight_percent="0.25"
                 app:layout_constraintStart_toStartOf="parent"
@@ -257,11 +257,10 @@
 
             <!-- Bottom Image -->
             <ImageView
-                android:id="@+id/bottomImage"
                 android:layout_width="0dp"
                 android:layout_height="0dp"
                 android:scaleType="fitXY"
-                android:src="@drawable/bottombg"
+                android:src="@drawable/bttm"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintHeight_percent="0.25"
@@ -272,7 +271,7 @@
                 android:id="@+id/btnBack00"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:backgroundTint="@color/design_default_color_secondary"
+                android:backgroundTint="#0097A7"
                 android:text="Back"
                 tools:layout_editor_absoluteX="27dp"
                 tools:layout_editor_absoluteY="585dp" />
