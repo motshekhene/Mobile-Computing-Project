@@ -1,7 +1,9 @@
 package com.example.dijotracker;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
+import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -21,6 +23,7 @@ import java.util.Map;
 public class staff_profile extends AppCompatActivity {
 
     private TextView staffId, staffName, staffLastName, staffAge, staffGender, staffPhone, staffEmail;
+    private Button btnBack;
     private String staffIdValue;
 
     @Override
@@ -36,6 +39,12 @@ public class staff_profile extends AppCompatActivity {
         staffGender = findViewById(R.id.staffGender);
         staffPhone = findViewById(R.id.staffPhone);
         staffEmail = findViewById(R.id.staffEmail);
+
+        btnBack = findViewById(R.id.btnBackStaffPro);
+        btnBack.setOnClickListener(view -> {
+            Intent i = new Intent(staff_profile.this, FirstStaffPage.class);
+            startActivity(i);
+        });
 
 
         staffIdValue = getIntent().getStringExtra("Staff_Id");
