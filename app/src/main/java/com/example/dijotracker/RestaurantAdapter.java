@@ -15,8 +15,8 @@ import java.util.List;
 
 public class RestaurantAdapter extends RecyclerView.Adapter<RestaurantAdapter.RestaurantViewHolder> implements Filterable {
 
-    private List<Restaurant> restaurantList;
-    private final List<Restaurant> fullRestaurantList;
+    private List<Restaurant> restaurantList;       // current filtered list shown
+    private List<Restaurant> fullRestaurantList;   // full original list for filtering
     private OnFilterResultListener filterResultListener;
 
     public interface OnFilterResultListener {
@@ -28,8 +28,19 @@ public class RestaurantAdapter extends RecyclerView.Adapter<RestaurantAdapter.Re
     }
 
     public RestaurantAdapter(List<Restaurant> restaurantList) {
-        this.restaurantList = restaurantList;
+        this.restaurantList = new ArrayList<>(restaurantList);
         this.fullRestaurantList = new ArrayList<>(restaurantList);
+    }
+
+    public void updateFullList(List<Restaurant> newFullList) {
+        // Update both full and current lists
+        fullRestaurantList.clear();
+        fullRestaurantList.addAll(newFullList);
+
+        restaurantList.clear();
+        restaurantList.addAll(newFullList);
+
+        notifyDataSetChanged();
     }
 
     public static class RestaurantViewHolder extends RecyclerView.ViewHolder {
