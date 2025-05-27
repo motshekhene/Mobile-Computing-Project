@@ -8,9 +8,6 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 
-import org.json.JSONException;
-import org.json.JSONObject;
-
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -18,6 +15,9 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.google.android.material.snackbar.Snackbar;
+
+import org.json.JSONException;
+import org.json.JSONObject;
 
 import java.io.IOException;
 import java.util.Random;
@@ -44,6 +44,11 @@ public class PasswordCreation extends AppCompatActivity {
         Random num = new Random();
         int iOTP = num.nextInt(100000);
         String sOTP = String.format("%05d", iOTP);
+
+        sendOtpEmail(sOTP);  // Sends the OTP to the email entered later
+
+
+
 
 
 
@@ -229,4 +234,30 @@ public class PasswordCreation extends AppCompatActivity {
             }
         }).start();
     }
+
+    private void sendOtpEmail(String otp) {
+        new Thread(() -> {
+            String email = edtEmail.getText().toString().trim();  // Get the email from EditText
+            if (email.isEmpty()) return;
+
+            OkHttpClient client = new OkHttpClient();
+
+            RequestBody formBody = new FormBody.Builder()
+                    .add("email", email)
+                    .add("message", "Your verification code is: " + otp)
+                    .build();
+
+            Request request = new Request.Builder()
+                    .url("https://lamp.ms.wits.ac.za/home/s2840850/send_otp.php")
+                    .post(formBody)
+                    .build();
+
+            try (Response response = client.newCall(request).execute()) {
+                // You can optionally log the result or handle errors
+            } catch (IOException e) {
+                e.printStackTrace();  // Consider logging properly
+            }
+        }).start();
+    }
+
 }
