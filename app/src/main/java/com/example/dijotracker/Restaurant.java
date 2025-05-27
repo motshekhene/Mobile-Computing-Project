@@ -6,14 +6,12 @@ public class Restaurant {
     private float rating;
     private int imageResourceId;
 
-
     public Restaurant(String name, String description, float rating, int imageResourceId) {
         this.name = name;
         this.description = description;
         this.rating = rating;
         this.imageResourceId = imageResourceId;
     }
-
 
     public String getName() {
         return name;
@@ -31,4 +29,3 @@ public class Restaurant {
         return imageResourceId;
     }
 }
-

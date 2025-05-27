@@ -3,17 +3,21 @@ package com.example.dijotracker;
 public class CustomerOrder {
     private String id;
     private String customerID;
-    private String restaurantName;  // ✅ New field
+    private String restaurantID;
+    private String restaurantName;
     private String orderType;
     private String orderTime;
     private String orderStatus;
     private String staffID;
-    private int rating; // "liked", "disliked", or null
+    private int rating;
 
-    // Constructor
-    public CustomerOrder(String id, String customerID, String restaurantName, String orderType, String orderTime, String orderStatus, String staffID, int rating) {
+
+    public CustomerOrder(String id, String customerID, String restaurantID, String restaurantName,
+                         String orderType, String orderTime, String orderStatus,
+                         String staffID, int rating) {
         this.id = id;
-        this.customerID= customerID;
+        this.customerID = customerID;
+        this.restaurantID = restaurantID;
         this.restaurantName = restaurantName;
         this.orderType = orderType;
         this.orderTime = orderTime;
@@ -29,6 +33,10 @@ public class CustomerOrder {
 
     public String getCustomerID() {
         return customerID;
+    }
+
+    public String getRestaurantID() {
+        return restaurantID;
     }
 
     public String getRestaurantName() {
@@ -51,7 +59,7 @@ public class CustomerOrder {
         return staffID;
     }
 
-    public double getRating() {
+    public int getRating() {
         return rating;
     }
 
