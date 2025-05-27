@@ -1,6 +1,7 @@
 package com.example.dijotracker;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.util.Log;
 import android.widget.Button;
@@ -79,6 +80,18 @@ public class LogInPage extends AppCompatActivity {
                         } else if (json.has("status") && json.getString("status").equals("success")) {
                             String userId = json.getString("id");
 
+                            // Save role and ID to SharedPreferences
+                            SharedPreferences prefs = getSharedPreferences("MyPrefs", MODE_PRIVATE);
+                            SharedPreferences.Editor editor = prefs.edit();
+                            editor.putString("role", role.toLowerCase()); // "customer" or "staff"
+                            if (role.equalsIgnoreCase("Customer")) {
+                                editor.putString("customer_id", userId);
+                            } else {
+                                editor.putString("staff_id", userId);
+                            }
+                            editor.apply();
+
+                            // Navigate to appropriate home screen
                             Intent intent;
                             if (role.equalsIgnoreCase("Customer")) {
                                 intent = new Intent(LogInPage.this, FirstCustomerPage.class);

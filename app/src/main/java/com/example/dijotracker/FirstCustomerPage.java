@@ -5,8 +5,9 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
-
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.ActionBarDrawerToggle;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.core.graphics.Insets;
@@ -92,8 +93,27 @@ public class FirstCustomerPage extends AppCompatActivity {
                 startActivity(new Intent(FirstCustomerPage.this, Restaurants.class));
             } else if (id == R.id.nav_help_support) {
                 startActivity(new Intent(FirstCustomerPage.this, HelpPage.class));
-            } else if (id == R.id.home) {
-                startActivity(new Intent(FirstCustomerPage.this, Welcome.class));
+            } else if(id==R.id.nav_order_history){
+                Intent i = new Intent(FirstCustomerPage.this, MyOrdersCustomer.class);
+                i.putExtra("Cus_Id", cusId); // Pass the customer ID
+                startActivity(i);
+            }
+            else if (id == R.id.home) {
+                startActivity(new Intent(FirstCustomerPage.this, FirstCustomerPage.class));
+
+            }
+
+            else if(id==R.id.nav_logout){
+                new AlertDialog.Builder(FirstCustomerPage.this)
+                        .setTitle("Logout")
+                        .setMessage("Are you sure you want to log out?")
+                        .setPositiveButton("Yes", (dialog, which) -> {
+                            finishAffinity();  // Close all activities and exit app
+                        })
+                        .setNegativeButton("No", (dialog, which) -> {
+                            dialog.dismiss();   // Just dismiss the dialog
+                        })
+                        .show();
             }
 
             drawerLayout.closeDrawer(GravityCompat.START);

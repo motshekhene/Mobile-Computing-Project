@@ -1,6 +1,8 @@
 package com.example.dijotracker;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.widget.Button;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -43,6 +45,12 @@ public class MyOrdersCustomer extends AppCompatActivity {
         rvCusOrders.setAdapter(adapter);
 
         fetchOrders(cusId);  // Fetch orders from backend using customer ID
+
+        Button btnBackCus = findViewById(R.id.btnBackCus);
+        btnBackCus.setOnClickListener(view -> {
+            Intent i = new Intent(MyOrdersCustomer.this, FirstCustomerPage.class);
+            startActivity(i);
+        });
     }
 
     private void fetchOrders(String cusId) {

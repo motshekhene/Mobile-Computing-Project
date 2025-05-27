@@ -36,15 +36,6 @@
                 android:padding="24dp">
 
                 <!-- Back Button -->
-                <Button
-                    android:id="@+id/btnRestaurantBack1"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="12dp"
-                    android:backgroundTint="@color/design_default_color_secondary"
-                    android:drawableStart="@android:drawable/ic_media_previous"
-                    android:text="Back"
-                    android:textColor="@android:color/black" />
 
                 <!-- Title -->
                 <TextView

@@ -1,10 +1,14 @@
 package com.example.dijotracker;
 
+import androidx.appcompat.app.AlertDialog;
+
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
-import android.widget.Button;
+import android.view.Menu;
+import android.view.MenuItem;
 import android.widget.EditText;
 import android.widget.TextView;
 
@@ -26,6 +30,8 @@ public class Restaurants extends AppCompatActivity {
     private ActionBarDrawerToggle toggle;
     private RecyclerView recyclerView;
     public RestaurantAdapter adapter;
+    private SharedPreferences prefs;
+    private String cusId;  // Store customer ID
     public ArrayList<Restaurant> restaurantList;
     private EditText searchBar;
     private TextView emptyTextView;
@@ -34,6 +40,9 @@ public class Restaurants extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_restaurants);
+        cusId = getIntent().getStringExtra("Cus_Id");
+
+        prefs = getSharedPreferences("MyPrefs", MODE_PRIVATE);
 
         // Toolbar and drawer setup
         drawerLayout = findViewById(R.id.restaurant_drawer);
@@ -46,6 +55,16 @@ public class Restaurants extends AppCompatActivity {
         drawerLayout.addDrawerListener(toggle);
         toggle.syncState();
 
+        // Hide 'Restaurants' menu item for staff
+        String role = prefs.getString("role", "unknown");
+        Menu menu = navView.getMenu();
+        if ("staff".equals(role)) {
+            MenuItem restaurantsItem = menu.findItem(R.id.restaurants);
+            if (restaurantsItem != null) {
+                restaurantsItem.setVisible(false);
+            }
+        }
+
         navView.setNavigationItemSelectedListener(item -> {
             int id = item.getItemId();
 
@@ -56,7 +75,22 @@ public class Restaurants extends AppCompatActivity {
             } else if (id == R.id.nav_help_support) {
                 startActivity(new Intent(Restaurants.this, HelpPage.class));
             } else if (id == R.id.home) {
-                startActivity(new Intent(Restaurants.this, FirstCustomerPage.class));
+                startActivity(new Intent(Restaurants.this, FirstStaffPage.class));
+            } else if (id == R.id.nav_logout) {
+                new AlertDialog.Builder(Restaurants.this)
+                        .setTitle("Logout")
+                        .setMessage("Are you sure you want to log out?")
+                        .setPositiveButton("Yes", (dialog, which) -> {
+                            finishAffinity();  // Close all activities and exit app
+                        })
+                        .setNegativeButton("No", (dialog, which) -> {
+                            dialog.dismiss();   // Just dismiss the dialog
+                        })
+                        .show();
+            } else if (id == R.id.nav_order_history) {
+                Intent i = new Intent(Restaurants.this, MyOrdersCustomer.class);
+                i.putExtra("Cus_Id", cusId);
+                startActivity(i);
             }
 
             drawerLayout.closeDrawer(GravityCompat.START);
@@ -83,12 +117,11 @@ public class Restaurants extends AppCompatActivity {
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
         recyclerView.setAdapter(adapter);
 
-        // Search functionality - FIXED
+        // Search functionality
         searchBar.addTextChangedListener(new TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
             @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
                 adapter.getFilter().filter(s);
-                // Delay to let filter update the list before checking size
                 searchBar.postDelayed(() -> {
                     if (adapter.getFilteredListSize() == 0) {
                         emptyTextView.setVisibility(TextView.VISIBLE);
@@ -98,12 +131,6 @@ public class Restaurants extends AppCompatActivity {
                 }, 100);
             }
             @Override public void afterTextChanged(Editable s) {}
-        });
-
-        Button btnRestaurantBack1 = findViewById(R.id.btnRestaurantBack1);
-        btnRestaurantBack1.setOnClickListener(view -> {
-            Intent i = new Intent(Restaurants.this, FirstCustomerPage.class);
-            startActivity(i);
         });
     }
 

@@ -1,5 +1,16 @@
 package com.example.dijotracker;
 
+import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.app.ActionBarDrawerToggle;
+import androidx.appcompat.widget.Toolbar;
+import androidx.core.graphics.Insets;
+import androidx.core.view.GravityCompat;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.drawerlayout.widget.DrawerLayout;
+import androidx.viewpager2.widget.ViewPager2;
+
 import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -8,21 +19,12 @@ import android.os.Handler;
 import android.os.Looper;
 import android.text.SpannableString;
 import android.text.style.StyleSpan;
+import android.view.Menu;
+import android.view.MenuItem;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
-
-import androidx.activity.EdgeToEdge;
-import androidx.appcompat.app.ActionBarDrawerToggle;
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.appcompat.widget.Toolbar;
-import androidx.core.graphics.Insets;
-import androidx.core.view.GravityCompat;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
-import androidx.drawerlayout.widget.DrawerLayout;
-import androidx.viewpager2.widget.ViewPager2;
 
 import com.google.android.material.navigation.NavigationView;
 
@@ -66,7 +68,7 @@ public class AddOrdersStaff extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
+        androidx.activity.EdgeToEdge.enable(this);
         setContentView(R.layout.activity_addodder_staff);
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
@@ -89,6 +91,19 @@ public class AddOrdersStaff extends AppCompatActivity {
         drawerLayout.addDrawerListener(toggle);
         toggle.syncState();
 
+        // Initialize SharedPreferences
+        prefs = getSharedPreferences("MyPrefs", MODE_PRIVATE);
+
+        // Hide Restaurants menu item if user is staff
+        String staffIdForMenu = prefs.getString("staff_id", null);
+        if (staffIdForMenu != null && !staffIdForMenu.isEmpty()) {
+            Menu navMenu = navView.getMenu();
+            MenuItem restaurantsItem = navMenu.findItem(R.id.restaurants);
+            if (restaurantsItem != null) {
+                restaurantsItem.setVisible(false);
+            }
+        }
+
         navView.setNavigationItemSelectedListener(item -> {
             int id = item.getItemId();
 
@@ -99,9 +114,27 @@ public class AddOrdersStaff extends AppCompatActivity {
             } else if (id == R.id.nav_help_support) {
                 startActivity(new Intent(AddOrdersStaff.this, HelpPage.class));
             } else if (id == R.id.home) {
-                startActivity(new Intent(AddOrdersStaff.this, Welcome.class));
+                startActivity(new Intent(AddOrdersStaff.this, FirstStaffPage.class));
             }
-
+            else if(id==R.id.nav_order_history){
+                String currentStaffID = prefs.getString("staff_id", "unknown");
+                Intent i = new Intent(AddOrdersStaff.this, OrdersListActivity.class);
+                i.putExtra("Staff_Id", currentStaffID);
+                i.putExtra("fromActivity", "AddOrdersStaff");
+                startActivity(i);
+            }
+            else if (id == R.id.nav_logout) {
+                new AlertDialog.Builder(AddOrdersStaff.this)
+                        .setTitle("Logout")
+                        .setMessage("Are you sure you want to log out?")
+                        .setPositiveButton("Yes", (dialog, which) -> {
+                            finishAffinity();  // Close all activities and exit app
+                        })
+                        .setNegativeButton("No", (dialog, which) -> {
+                            dialog.dismiss();   // Just dismiss the dialog
+                        })
+                        .show();
+            }
             drawerLayout.closeDrawer(GravityCompat.START);
             return true;
         });
@@ -115,10 +148,7 @@ public class AddOrdersStaff extends AppCompatActivity {
         btnAddOrder = findViewById(R.id.btnAddOrder);
         btnViewOrders = findViewById(R.id.btnViewOrders);
 
-        // Initialize SharedPreferences
-        prefs = getSharedPreferences("MyPrefs", MODE_PRIVATE);
-
-        // Get Staff ID
+        // Get Staff ID from intent or prefs
         String staffId = getIntent().getStringExtra("Staff_Id");
         if (staffId == null || staffId.isEmpty()) {
             staffId = prefs.getString("staff_id", "unknown");

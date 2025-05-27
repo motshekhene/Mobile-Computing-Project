@@ -82,13 +82,13 @@ public class OrdersListActivity extends AppCompatActivity implements OrderAdapte
             fetchOrdersForStaff(staffId);
         }
 
+
         Button btnOrderBack = findViewById(R.id.btnOrderBack);
         btnOrderBack.setOnClickListener(view -> {
-            Log.d(TAG, "Back button clicked. Navigating to AddOrdersStaff");
-            Intent i = new Intent(OrdersListActivity.this, AddOrdersStaff.class);
-            startActivity(i);
-            finish();
+            Log.d(TAG, "Back button clicked. Finishing OrdersListActivity.");
+            finish(); // Go back to the previous activity
         });
+
     }
 
     @Override

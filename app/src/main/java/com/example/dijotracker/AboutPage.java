@@ -2,9 +2,12 @@ package com.example.dijotracker;
 
 import android.annotation.SuppressLint;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
+import androidx.appcompat.app.AlertDialog;
+import android.view.Menu;
+import android.view.MenuItem;
 import android.view.View;
-import android.widget.Button;
 
 import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.app.AppCompatActivity;
@@ -22,6 +25,7 @@ public class AboutPage extends AppCompatActivity {
     private DrawerLayout drawerLayout;
     private ActionBarDrawerToggle toggle;
     private NavigationView navView;
+    private SharedPreferences prefs;
 
     @SuppressLint("MissingInflatedId")
     @Override
@@ -50,12 +54,17 @@ public class AboutPage extends AppCompatActivity {
             return insets;
         });
 
-        // Existing Back Button
-        Button btnAboutBack = findViewById(R.id.btnAboutBack);
-        btnAboutBack.setOnClickListener(view -> {
-            Intent i = new Intent(AboutPage.this, customer_profile.class);
-            startActivity(i);
-        });
+        prefs = getSharedPreferences("MyPrefs", MODE_PRIVATE);
+
+        // Hide Restaurants menu item if user role is "staff"
+        String role = prefs.getString("role", "unknown");
+        Menu menu = navView.getMenu();
+        if ("staff".equals(role)) {
+            MenuItem restaurantsItem = menu.findItem(R.id.restaurants);
+            if (restaurantsItem != null) {
+                restaurantsItem.setVisible(false);
+            }
+        }
 
         // Handle navigation drawer item clicks
         navView.setNavigationItemSelectedListener(item -> {
@@ -68,7 +77,22 @@ public class AboutPage extends AppCompatActivity {
             } else if (id == R.id.nav_help_support) {
                 startActivity(new Intent(AboutPage.this, HelpPage.class));
             } else if (id == R.id.home) {
-                startActivity(new Intent(AboutPage.this, FirstCustomerPage.class));
+                startActivity(new Intent(AboutPage.this, FirstStaffPage.class));
+            } else if (id == R.id.nav_order_history) {
+                String currentStaffID = prefs.getString("staff_id", "unknown");
+                Intent i = new Intent(AboutPage.this, OrdersListActivity.class);
+                i.putExtra("Staff_Id", currentStaffID);
+                i.putExtra("fromActivity", "AboutPage");
+                startActivity(i);
+            } else if (id == R.id.nav_logout) {
+                new AlertDialog.Builder(AboutPage.this)
+                        .setTitle("Logout")
+                        .setMessage("Are you sure you want to log out?")
+                        .setPositiveButton("Yes", (dialog, which) -> {
+                            finishAffinity();  // Close all activities and exit app
+                        })
+                        .setNegativeButton("No", (dialog, which) -> dialog.dismiss())
+                        .show();
             }
 
             drawerLayout.closeDrawer(GravityCompat.START);
