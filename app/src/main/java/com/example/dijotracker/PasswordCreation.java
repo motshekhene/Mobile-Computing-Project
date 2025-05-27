@@ -21,6 +21,9 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.google.android.material.snackbar.Snackbar;
 
+import org.json.JSONException;
+import org.json.JSONObject;
+
 import java.io.IOException;
 import java.util.Random;
 import java.util.regex.Pattern;
@@ -33,13 +36,11 @@ import okhttp3.Response;
 
 public class PasswordCreation extends AppCompatActivity {
 
-    private EditText edtEmail, edtPassword1, edtPassword2,edtOTP;
+    private EditText edtEmail, edtPassword1, edtPassword2;
     private TextView txtPassFeedback;
     private String fname, lname, gender, phone, role;
     private int age;
     private int restaurantId = -1;
-
-    private Button btnSendOTP, btnConfirmOTP;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -128,6 +129,10 @@ public class PasswordCreation extends AppCompatActivity {
                 Toast.makeText(getApplicationContext(), "OTP Sent!", Toast.LENGTH_SHORT).show();
             }
         }
+
+        edtPassword1.setVisibility(TextView.GONE);
+        edtPassword2.setVisibility(TextView.GONE);
+        sendOtpEmail(sOTP);  // Sends the OTP to the email entered later
 
     }
 
