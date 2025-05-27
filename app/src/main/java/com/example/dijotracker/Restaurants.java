@@ -1,6 +1,7 @@
 package com.example.dijotracker;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -9,6 +10,7 @@ import android.widget.EditText;
 import android.widget.TextView;
 
 import androidx.appcompat.app.ActionBarDrawerToggle;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.core.view.GravityCompat;
@@ -35,6 +37,9 @@ public class Restaurants extends AppCompatActivity {
     private EditText searchBar;
     private TextView emptyTextView;
 
+    private NavigationView navView;
+    private SharedPreferences prefs;
+
     private static final String RESTAURANT_URL = "https://lamp.ms.wits.ac.za/home/s2840850/get_restaurants_ratings.php";
 
     @Override
@@ -42,9 +47,9 @@ public class Restaurants extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_restaurants);
 
-        // Toolbar and drawer setup
+        // Toolbar and Drawer setup
         drawerLayout = findViewById(R.id.restaurant_drawer);
-        NavigationView navView = findViewById(R.id.nav_view_restaurants);
+        navView = findViewById(R.id.nav_view_restaurants);
         Toolbar toolbar = findViewById(R.id.restaurant_toolbar);
         setSupportActionBar(toolbar);
 
@@ -64,6 +69,13 @@ public class Restaurants extends AppCompatActivity {
                 startActivity(new Intent(Restaurants.this, HelpPage.class));
             } else if (id == R.id.home) {
                 startActivity(new Intent(Restaurants.this, FirstCustomerPage.class));
+            } else if (id == R.id.nav_logout) {
+                new AlertDialog.Builder(Restaurants.this)
+                        .setTitle("Logout")
+                        .setMessage("Are you sure you want to log out?")
+                        .setPositiveButton("Yes", (dialog, which) -> finishAffinity())
+                        .setNegativeButton("No", (dialog, which) -> dialog.dismiss())
+                        .show();
             }
 
             drawerLayout.closeDrawer(GravityCompat.START);
@@ -96,12 +108,6 @@ public class Restaurants extends AppCompatActivity {
             }
             @Override public void afterTextChanged(Editable s) {}
         });
-
-        Button btnRestaurantBack1 = findViewById(R.id.btnRestaurantBack1);
-        btnRestaurantBack1.setOnClickListener(view -> {
-            Intent i = new Intent(Restaurants.this, FirstCustomerPage.class);
-            startActivity(i);
-        });
     }
 
     private void fetchRestaurantsFromServer() {
@@ -128,15 +134,12 @@ public class Restaurants extends AppCompatActivity {
                         e.printStackTrace();
                     }
                 },
-                error -> {
-                    error.printStackTrace();
-                }
+                error -> error.printStackTrace()
         );
 
         Volley.newRequestQueue(this).add(request);
     }
 
-    // Helper function to match restaurant names with drawable resources
     private int getImageForRestaurant(String name) {
         switch (name.toLowerCase()) {
             case "kotalicious": return R.drawable.kotalicious;
@@ -146,11 +149,10 @@ public class Restaurants extends AppCompatActivity {
             case "debonairs pizza": return R.drawable.debonairs;
             case "yamampela fast food": return R.drawable.yamampela1;
             case "chicken licken": return R.drawable.chickenlicken;
-            default: return R.drawable.debonairs; // Make sure this exists in drawable folder
+            default: return R.drawable.debonairs;
         }
     }
 
-    // Helper function to get slogans
     private String getSloganForRestaurant(String name) {
         switch (name.toLowerCase()) {
             case "kotalicious": return "Where flavor meets value!";

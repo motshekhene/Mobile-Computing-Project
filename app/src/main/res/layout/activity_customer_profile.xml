@@ -48,7 +48,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:gravity="center"
-                android:text="Customer Info"
+                android:text="Customer Details"
                 android:textColor="#7398A9"
                 android:textSize="28sp"
                 android:textStyle="bold"
