@@ -70,11 +70,7 @@ public class FirstCustomerPage extends AppCompatActivity {
             startActivity(i);
         });
 
-        Button btnBack0 = findViewById(R.id.btnBack0);
-        btnBack0.setOnClickListener(view -> {
-            Intent i = new Intent(FirstCustomerPage.this, LogInPage.class);
-            startActivity(i);
-        });
+
 
         Button btnView = findViewById(R.id.btnViewAccount);
         btnView.setOnClickListener(view -> {

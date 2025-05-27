@@ -15,12 +15,8 @@
         android:layout_height="731dp"
         android:background="@color/material_dynamic_neutral_variant99"
         android:orientation="vertical"
-        android:paddingStart="10dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
+        android:paddingStart="8dp"
+        app:layout_constraintStart_toStartOf="parent">
 
         <Button
             android:id="@+id/btnBack2"
@@ -108,7 +104,7 @@
         <EditText
             android:id="@+id/edtFName"
             android:layout_width="307dp"
-            android:layout_height="46dp"
+            android:layout_height="40dp"
             android:background="@drawable/edit_box_edits"
             android:drawableStart="@drawable/sharp_account_circle_24"
             android:drawableTint="@color/design_default_color_secondary"
@@ -121,7 +117,7 @@
         <EditText
             android:id="@+id/edtSurname"
             android:layout_width="307dp"
-            android:layout_height="46dp"
+            android:layout_height="40dp"
             android:background="@drawable/edit_box_edits"
             android:drawableStart="@drawable/sharp_account_circle_24"
             android:drawableTint="#4CAF50"
@@ -135,7 +131,7 @@
         <EditText
             android:id="@+id/edtPhone"
             android:layout_width="307dp"
-            android:layout_height="46dp"
+            android:layout_height="33dp"
             android:background="@drawable/edit_box_edits"
             android:drawableStart="@drawable/outline_call_24"
             android:drawableTint="#4CAF50"

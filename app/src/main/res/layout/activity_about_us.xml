@@ -17,7 +17,7 @@
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            android:background="#668EA0"
+            android:background="#00BCD4"
             android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar" />
 
         <!-- Your original ScrollView content -->
@@ -76,7 +76,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="32dp"
                     android:gravity="center"
-                    android:text="\nContact us:\nsupport@trackabite@gmail.com"
+                    android:text="\nContact us:\nsupport.trackabite@gmail.com"
                     android:textColor="@color/black"
                     android:textSize="14sp" />
 
@@ -97,7 +97,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="24dp"
                     android:background="#f0f0f0"
-                    android:backgroundTint="#668EA0"
+                    android:backgroundTint="#4CAF50"
                     android:orientation="vertical"
                     android:padding="8dp">
 
