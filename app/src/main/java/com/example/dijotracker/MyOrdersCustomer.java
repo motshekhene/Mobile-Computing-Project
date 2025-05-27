@@ -63,16 +63,17 @@ public class MyOrdersCustomer extends AppCompatActivity {
                         for (int i = 0; i < jsonArray.length(); i++) {
                             JSONObject obj = jsonArray.getJSONObject(i);
                             CustomerOrder order = new CustomerOrder(
-                                    obj.getString("id"),
-                                    obj.getString("customerID"),
-                                    obj.getString("restaurantID"),
-                                    obj.getString("restaurantName"),
-                                    obj.getString("orderType"),
-                                    obj.getString("orderTime"),
-                                    obj.getString("orderStatus"),
-                                    obj.getString("staffID"),
-                                    obj.getInt("rating")
+                                    obj.getString("Ord_id"),           // orderID first
+                                    obj.getString("Cus_id"),           // customerID
+                                    obj.getString("Res_name"),         // restaurantName
+                                    obj.getString("Order_type"),       // orderType
+                                    obj.getString("Ord_Time"),         // orderTime
+                                    obj.getString("Ord_Status"),       // orderStatus
+                                    obj.getString("Res_id"),           // restaurantID
+                                    obj.getString("Staff_id"),         // staffID
+                                    obj.getInt("rating")                // rating
                             );
+
 
 
                             orderList.add(order);

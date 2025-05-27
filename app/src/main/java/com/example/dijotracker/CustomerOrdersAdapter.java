@@ -63,20 +63,24 @@ public class CustomerOrdersAdapter extends RecyclerView.Adapter<CustomerOrdersAd
         holder.tvOrderStatus.setText("Status: " + order.getOrderStatus());
 
         Animation popAnim = AnimationUtils.loadAnimation(context, R.anim.thumb_pop);
-
         holder.btnThumbsUp.setOnClickListener(v -> {
             v.startAnimation(popAnim);
             Toast.makeText(context, "Liked order from " + order.getRestaurantName(), Toast.LENGTH_SHORT).show();
             order.setRating(1);
-            updateRestaurantRating(order.getRestaurantID(), 1);  // ✅ Thumbs up = +1
+            updateRestaurantRating(order.getRestaurantID(), 1);  // Thumbs up = +1
+            updateOrderRating(order.getOrderID(), 1);            // Update order rating too
         });
 
         holder.btnThumbsDown.setOnClickListener(v -> {
             v.startAnimation(popAnim);
             Toast.makeText(context, "Disliked order from " + order.getRestaurantName(), Toast.LENGTH_SHORT).show();
             order.setRating(-1);
-            updateRestaurantRating(order.getRestaurantID(), -1);
+            updateRestaurantRating(order.getRestaurantID(), -1); // Thumbs down = -1
+            updateOrderRating(order.getOrderID(), -1);           // Update order rating too
         });
+
+
+
     }
 
     @Override
@@ -84,12 +88,12 @@ public class CustomerOrdersAdapter extends RecyclerView.Adapter<CustomerOrdersAd
         return orderList.size();
     }
 
-
+    // Inside CustomerOrdersAdapter.java
     private void updateRestaurantRating(String resId, int ratingChange) {
         String url = "https://lamp.ms.wits.ac.za/home/s2840850/update_rating.php";
 
         StringRequest stringRequest = new StringRequest(Request.Method.POST, url,
-                response -> Toast.makeText(context, "Rating updated!", Toast.LENGTH_SHORT).show(),
+                response -> Toast.makeText(context, "Restaurant rating updated!", Toast.LENGTH_SHORT).show(),
                 error -> {
                     String errMsg = (error.networkResponse != null)
                             ? "HTTP status code: " + error.networkResponse.statusCode
@@ -108,6 +112,31 @@ public class CustomerOrdersAdapter extends RecyclerView.Adapter<CustomerOrdersAd
         RequestQueue queue = Volley.newRequestQueue(context);
         queue.add(stringRequest);
     }
+
+    private void updateOrderRating(String orderId, int ratingValue) {
+        String url = "https://lamp.ms.wits.ac.za/home/s2840850/update_order_rating.php";
+
+        StringRequest stringRequest = new StringRequest(Request.Method.POST, url,
+                response -> Toast.makeText(context, "Order rating updated!", Toast.LENGTH_SHORT).show(),
+                error -> {
+                    String errMsg = (error.networkResponse != null)
+                            ? "HTTP status code: " + error.networkResponse.statusCode
+                            : "Error: " + error.getMessage();
+                    Toast.makeText(context, "Order rating failed: " + errMsg, Toast.LENGTH_LONG).show();
+                }) {
+            @Override
+            protected Map<String, String> getParams() {
+                Map<String, String> params = new HashMap<>();
+                params.put("orderId", orderId);
+                params.put("rating", String.valueOf(ratingValue));
+                return params;
+            }
+        };
+
+        RequestQueue queue = Volley.newRequestQueue(context);
+        queue.add(stringRequest);
+    }
+
 
     static class OrderViewHolder extends RecyclerView.ViewHolder {
         TextView tvOrderDetails, tvOrderStatus;
