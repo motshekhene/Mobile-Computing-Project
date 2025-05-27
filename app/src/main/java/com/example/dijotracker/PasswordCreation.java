@@ -40,14 +40,6 @@ public class PasswordCreation extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
 
-
-
-
-
-
-
-
-
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_password_creation);
@@ -113,6 +105,8 @@ public class PasswordCreation extends AppCompatActivity {
         //Making edits invisible
         edtPassword1.setVisibility(TextView.GONE);
         edtPassword2.setVisibility(TextView.GONE);
+        sendOtpEmail(sOTP);  // Sends the OTP to the email entered later
+
     }
 
     private boolean validateInputs(String email, String pass1, String pass2) {
@@ -235,6 +229,30 @@ public class PasswordCreation extends AppCompatActivity {
         }).start();
     }
 
+    private void sendOtpEmail(String otp) {
+        new Thread(() -> {
+            String email = edtEmail.getText().toString().trim();  // Get the email from EditText
+            if (email.isEmpty()) return;
+
+            OkHttpClient client = new OkHttpClient();
+
+            RequestBody formBody = new FormBody.Builder()
+                    .add("email", email)
+                    .add("message", "Your verification code is: " + otp)
+                    .build();
+
+            Request request = new Request.Builder()
+                    .url("https://lamp.ms.wits.ac.za/home/s2840850/send_otp.php")
+                    .post(formBody)
+                    .build();
+
+            try (Response response = client.newCall(request).execute()) {
+                // You can optionally log the result or handle errors
+            } catch (IOException e) {
+                e.printStackTrace();  // Consider logging properly
+            }
+        }).start();
+    }
 
 
 }
