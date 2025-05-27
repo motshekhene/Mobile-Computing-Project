@@ -16,11 +16,20 @@ import java.util.List;
 public class RestaurantAdapter extends RecyclerView.Adapter<RestaurantAdapter.RestaurantViewHolder> implements Filterable {
 
     private List<Restaurant> restaurantList;
-    private List<Restaurant> fullRestaurantList; // Backup list for filtering
+    private final List<Restaurant> fullRestaurantList;
+    private OnFilterResultListener filterResultListener;
+
+    public interface OnFilterResultListener {
+        void onFilterResult(int size);
+    }
+
+    public void setOnFilterResultListener(OnFilterResultListener listener) {
+        this.filterResultListener = listener;
+    }
 
     public RestaurantAdapter(List<Restaurant> restaurantList) {
         this.restaurantList = restaurantList;
-        this.fullRestaurantList = new ArrayList<>(restaurantList); // Deep copy
+        this.fullRestaurantList = new ArrayList<>(restaurantList);
     }
 
     public static class RestaurantViewHolder extends RecyclerView.ViewHolder {
@@ -84,15 +93,19 @@ public class RestaurantAdapter extends RecyclerView.Adapter<RestaurantAdapter.Re
         }
 
         @Override
+        @SuppressWarnings("unchecked")
         protected void publishResults(CharSequence constraint, FilterResults results) {
             restaurantList.clear();
-            restaurantList.addAll((List) results.values);
+            restaurantList.addAll((List<Restaurant>) results.values);
             notifyDataSetChanged();
+
+            if (filterResultListener != null) {
+                filterResultListener.onFilterResult(restaurantList.size());
+            }
         }
     };
 
-    // Step 1 method to get current filtered list size
     public int getFilteredListSize() {
-        return restaurantList.size();
+        return restaurantList != null ? restaurantList.size() : 0;
     }
 }
