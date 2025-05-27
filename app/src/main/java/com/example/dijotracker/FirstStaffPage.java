@@ -99,16 +99,17 @@ public class FirstStaffPage extends AppCompatActivity {
             else if(id==R.id.restaurants){
                 startActivity(new Intent(FirstStaffPage.this, Restaurants.class));
             }
-            else if(id==R.id.nav_logout){
+            else if (id == R.id.nav_logout) {
                 new AlertDialog.Builder(FirstStaffPage.this)
                         .setTitle("Logout")
                         .setMessage("Are you sure you want to log out?")
                         .setPositiveButton("Yes", (dialog, which) -> {
-                            finishAffinity();  // Close all activities and exit app
+                            Intent intent = new Intent(FirstStaffPage.this, LogInPage.class);
+                            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                            startActivity(intent);
+                            finish();
                         })
-                        .setNegativeButton("No", (dialog, which) -> {
-                            dialog.dismiss();   // Just dismiss the dialog
-                        })
+                        .setNegativeButton("No", (dialog, which) -> dialog.dismiss())
                         .show();
             }
         //gg

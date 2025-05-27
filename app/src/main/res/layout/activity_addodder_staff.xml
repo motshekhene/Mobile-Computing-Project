@@ -16,7 +16,7 @@
             android:id="@+id/staff_toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            android:background="#678794"
+            android:background="#00BCD4"
             android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
             app:title="TrackaBite"
             app:titleTextColor="@android:color/white" />
@@ -142,7 +142,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginEnd="12dp"
                         android:layout_weight="1"
-                        android:backgroundTint="#678794"
+                        android:backgroundTint="#4CAF50"
                         android:text="View Orders" />
 
                     <Button
@@ -151,7 +151,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="12dp"
                         android:layout_weight="1"
-                        android:backgroundTint="#678794"
+                        android:backgroundTint="#4CAF50"
                         android:text="Add Order" />
 
                 </LinearLayout>

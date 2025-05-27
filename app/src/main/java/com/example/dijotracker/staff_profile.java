@@ -88,16 +88,17 @@ public class staff_profile extends AppCompatActivity {
                 i.putExtra("Staff_Id", currentStaffID);
                 i.putExtra("fromActivity", "staff_profile");
                 startActivity(i);
-            } else if(id == R.id.nav_logout) {
+            } else if (id == R.id.nav_logout) {
                 new AlertDialog.Builder(staff_profile.this)
                         .setTitle("Logout")
                         .setMessage("Are you sure you want to log out?")
                         .setPositiveButton("Yes", (dialog, which) -> {
-                            finishAffinity();  // Close all activities and exit app
+                            Intent intent = new Intent(staff_profile.this, LogInPage.class);
+                            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                            startActivity(intent);
+                            finish();
                         })
-                        .setNegativeButton("No", (dialog, which) -> {
-                            dialog.dismiss();   // Just dismiss the dialog
-                        })
+                        .setNegativeButton("No", (dialog, which) -> dialog.dismiss())
                         .show();
             }
 

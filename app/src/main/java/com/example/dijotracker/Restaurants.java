@@ -72,7 +72,12 @@ public class Restaurants extends AppCompatActivity {
                 new AlertDialog.Builder(Restaurants.this)
                         .setTitle("Logout")
                         .setMessage("Are you sure you want to log out?")
-                        .setPositiveButton("Yes", (dialog, which) -> finishAffinity())
+                        .setPositiveButton("Yes", (dialog, which) -> {
+                            Intent intent = new Intent(Restaurants.this, LogInPage.class);
+                            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                            startActivity(intent);
+                            finish();
+                        })
                         .setNegativeButton("No", (dialog, which) -> dialog.dismiss())
                         .show();
             }
@@ -130,7 +135,9 @@ public class Restaurants extends AppCompatActivity {
                             restaurantList.add(new Restaurant(name, slogan, rating, imageResId));
                         }
 
-                        adapter.notifyDataSetChanged();
+                        // Update adapter's full list and notify
+                        adapter.updateFullList(restaurantList);
+
                     } catch (Exception e) {
                         e.printStackTrace();
                     }

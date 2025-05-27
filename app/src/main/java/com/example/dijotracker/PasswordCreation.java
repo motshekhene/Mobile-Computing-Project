@@ -20,6 +20,7 @@ import androidx.core.view.WindowInsetsCompat;
 import com.google.android.material.snackbar.Snackbar;
 
 import java.io.IOException;
+import java.util.Random;
 import java.util.regex.Pattern;
 
 import okhttp3.FormBody;
@@ -38,6 +39,14 @@ public class PasswordCreation extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+
+        //Creating an OTP
+        Random num = new Random();
+        int iOTP = num.nextInt(100000);
+        String sOTP = String.format("%05d", iOTP);
+
+
+
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_password_creation);
