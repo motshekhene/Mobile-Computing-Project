@@ -4,9 +4,11 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -31,11 +33,13 @@ import okhttp3.Response;
 
 public class PasswordCreation extends AppCompatActivity {
 
-    private EditText edtEmail, edtPassword1, edtPassword2;
+    private EditText edtEmail, edtPassword1, edtPassword2,edtOTP;
     private TextView txtPassFeedback;
     private String fname, lname, gender, phone, role;
     private int age;
     private int restaurantId = -1;
+
+    private Button btnSendOTP, btnConfirmOTP;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -63,6 +67,7 @@ public class PasswordCreation extends AppCompatActivity {
         role = intent.getStringExtra("role");
         restaurantId = intent.getIntExtra("restaurantId", -1);
 
+        edtOTP =
         edtEmail = findViewById(R.id.edtEmail1);
         edtPassword1 = findViewById(R.id.edtPassword1);
         edtPassword2 = findViewById(R.id.edtPassword2);
@@ -107,8 +112,23 @@ public class PasswordCreation extends AppCompatActivity {
         String sOTP = String.format("%05d", iOTP);
 
         //Making edits invisible
-        edtPassword1.setVisibility(TextView.GONE);
-        edtPassword2.setVisibility(TextView.GONE);
+        edtPassword1.setVisibility(EditText.GONE);
+        edtPassword2.setVisibility(EditText.GONE);
+
+        //Confirming OTP
+        if (sOTP.equals(edtOTP.getText())){
+            edtPassword2.setVisibility(EditText.VISIBLE);
+            edtPassword1.setVisibility(EditText.VISIBLE);
+        }
+
+        btnSendOTP.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+
+                Toast.makeText(getApplicationContext(), "OTP Sent!", Toast.LENGTH_SHORT).show();
+            }
+        }
+
     }
 
     private boolean validateInputs(String email, String pass1, String pass2) {
