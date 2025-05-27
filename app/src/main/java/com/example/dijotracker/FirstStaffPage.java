@@ -111,7 +111,7 @@ public class FirstStaffPage extends AppCompatActivity {
                         })
                         .show();
             }
-
+        //g
             drawerLayout.closeDrawer(GravityCompat.START);
             return true;
         });
