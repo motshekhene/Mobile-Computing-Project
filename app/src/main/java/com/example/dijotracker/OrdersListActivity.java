@@ -19,7 +19,6 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.android.volley.Request;
-import com.android.volley.RequestQueue;
 import com.android.volley.toolbox.JsonArrayRequest;
 import com.android.volley.toolbox.JsonObjectRequest;
 import com.android.volley.toolbox.Volley;
@@ -76,7 +75,7 @@ public class OrdersListActivity extends AppCompatActivity implements OrderAdapte
 
         if (!staffId.equals("Unknown")) {
             fetchOrdersForStaff(staffId);
-            fetchAverageRating(staffId); // 🔥 Fetch average rating here
+            fetchAverageRating(staffId);
         }
 
         Button btnOrderBack = findViewById(R.id.btnOrderBack);
@@ -96,6 +95,7 @@ public class OrdersListActivity extends AppCompatActivity implements OrderAdapte
                         try {
                             JSONObject orderJson = response.getJSONObject(i);
 
+                            int orderId = orderJson.optInt("Ord_id", 0);  // ✅ added
                             String customerID = orderJson.optString("Cus_id", "N/A");
                             String orderType = orderJson.optString("Order_type", "Unknown");
                             String orderTime = orderJson.optString("Ord_Time", "Unknown");
@@ -103,7 +103,9 @@ public class OrdersListActivity extends AppCompatActivity implements OrderAdapte
                             String orderStatusRaw = orderJson.optString("Ord_Status");
                             String orderStatus = (orderStatusRaw == null || orderStatusRaw.isEmpty()) ? "Pending" : orderStatusRaw;
 
+                            // ✅ Use new constructor with orderId
                             Order order = new Order(
+                                    orderId,
                                     customerID,
                                     customerID,
                                     orderType,
@@ -165,6 +167,7 @@ public class OrdersListActivity extends AppCompatActivity implements OrderAdapte
         recyclerView.setEnabled(false);
 
         Intent intent = new Intent(this, OrderStatusActivity.class);
+        intent.putExtra("orderId", order.getOrderId());  // ✅ include orderId
         intent.putExtra("orderCustomerName", order.getCustomerName());
         intent.putExtra("orderCustomerID", order.getCustomerID());
         intent.putExtra("orderType", order.getOrderType());

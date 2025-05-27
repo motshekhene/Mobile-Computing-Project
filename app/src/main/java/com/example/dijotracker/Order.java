@@ -1,15 +1,17 @@
 package com.example.dijotracker;
 
 public class Order {
+    private int orderId;               // Added for identifying the order
     private String customerName;
     private String customerID;
     private String orderType;
     private String orderTime;
-    private String orderStatus;  // new field added
+    private String orderStatus;
     private String staffID;
 
-    // Constructor
-    public Order(String customerName, String customerID, String orderType, String orderTime, String orderStatus, String staffID) {
+    // Updated constructor with orderId
+    public Order(int orderId, String customerName, String customerID, String orderType, String orderTime, String orderStatus, String staffID) {
+        this.orderId = orderId;
         this.customerName = customerName;
         this.customerID = customerID;
         this.orderType = orderType;
@@ -19,6 +21,10 @@ public class Order {
     }
 
     // Getters
+    public int getOrderId() {
+        return orderId;
+    }
+
     public String getCustomerName() {
         return customerName;
     }
@@ -43,7 +49,7 @@ public class Order {
         return staffID;
     }
 
-    // Setters if needed
+    // Setter
     public void setOrderStatus(String orderStatus) {
         this.orderStatus = orderStatus;
     }

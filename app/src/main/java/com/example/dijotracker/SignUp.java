@@ -171,11 +171,7 @@ public class SignUp extends AppCompatActivity {
             Deactivate();
         });
 
-        Button btnBack2 = findViewById(R.id.btnBack2);
-        btnBack2.setOnClickListener(view -> {
-            Intent i = new Intent(SignUp.this, LogInPage.class);
-            startActivity(i);
-        });
+      
     }
 
     private ArrayAdapter<String> getCustomSpinnerAdapter(String[] items) {
