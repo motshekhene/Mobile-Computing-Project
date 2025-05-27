@@ -33,7 +33,7 @@ public class PasswordCreation extends AppCompatActivity {
     private EditText edtEmail, edtPassword1, edtPassword2;
     private TextView txtPassFeedback;
     private String fname, lname, gender, phone, role;
-    private int age;  // Changed to int
+    private int age;
     private int restaurantId = -1;
 
     @Override
@@ -51,7 +51,7 @@ public class PasswordCreation extends AppCompatActivity {
         Intent intent = getIntent();
         fname = intent.getStringExtra("fname");
         lname = intent.getStringExtra("lname");
-        age = intent.getIntExtra("age", -1);  // Get age as int
+        age = intent.getIntExtra("age", -1);
         gender = intent.getStringExtra("gender");
         phone = intent.getStringExtra("phone");
         role = intent.getStringExtra("role");
@@ -143,7 +143,7 @@ public class PasswordCreation extends AppCompatActivity {
             FormBody.Builder formBuilder = new FormBody.Builder()
                     .add("fname", fname)
                     .add("lname", lname)
-                    .add("age", String.valueOf(age))  // Convert int to String
+                    .add("age", String.valueOf(age))
                     .add("gender", gender)
                     .add("phone", phone)
                     .add("email", email)
@@ -165,7 +165,7 @@ public class PasswordCreation extends AppCompatActivity {
                         JSONObject json = new JSONObject(result);
                         if (json.optBoolean("success", false)) {
                             Snackbar.make(findViewById(R.id.main), json.optString("message", "Success"), Snackbar.LENGTH_LONG).show();
-                            Intent intent = new Intent(PasswordCreation.this, FirstStaffPage.class);
+                            Intent intent = new Intent(PasswordCreation.this, LogInPage.class);
                             startActivity(intent);
                             finish();
                         } else {
@@ -205,7 +205,7 @@ public class PasswordCreation extends AppCompatActivity {
                         JSONObject json = new JSONObject(result);
                         if (json.optBoolean("success", false)) {
                             Snackbar.make(findViewById(R.id.main), json.optString("message", "Success"), Snackbar.LENGTH_LONG).show();
-                            Intent intent = new Intent(PasswordCreation.this, FirstCustomerPage.class);
+                            Intent intent = new Intent(PasswordCreation.this, LogInPage.class);
                             startActivity(intent);
                             finish();
                         } else {
