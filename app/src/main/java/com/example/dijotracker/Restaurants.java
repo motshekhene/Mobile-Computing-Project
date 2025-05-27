@@ -133,7 +133,7 @@ public class Restaurants extends AppCompatActivity {
             @Override public void afterTextChanged(Editable s) {}
         });
     }
-
+ //v
     @Override
     public void onBackPressed() {
         if (drawerLayout.isDrawerOpen(GravityCompat.START)) {
