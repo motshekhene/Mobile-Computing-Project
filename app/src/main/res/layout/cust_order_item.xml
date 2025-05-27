@@ -13,8 +13,8 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="16dp"
-        android:background="@drawable/order_item_background">
+        android:background="@color/material_dynamic_neutral90"
+        android:padding="16dp">
 
 
         <!-- Order Status Text -->
@@ -22,39 +22,39 @@
             android:id="@+id/tvOrderStatus"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
             android:text="Delivered"
+            android:textColor="#4CAF50"
             android:textSize="14sp"
             android:textStyle="bold"
-            android:textColor="#4CAF50"
-            app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            android:layout_marginEnd="8dp" />
+            app:layout_constraintTop_toTopOf="parent" />
 
         <!-- Order Details -->
         <TextView
             android:id="@+id/tvOrderDetails"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:ellipsize="end"
+            android:maxLines="3"
             android:text="Order details: Type and time"
             android:textColor="#555555"
             android:textSize="16sp"
-            android:maxLines="3"
-            android:ellipsize="end"
-            app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            android:layout_marginTop="8dp" />
+            app:layout_constraintStart_toStartOf="parent" />
 
         <!-- Thumbs Up Button -->
         <ImageButton
             android:id="@+id/btnThumbsUp"
             android:layout_width="40dp"
             android:layout_height="40dp"
+            android:layout_marginTop="12dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="Thumbs Up"
             android:src="@drawable/thumbs_up"
-            app:layout_constraintTop_toBottomOf="@id/tvOrderDetails"
             app:layout_constraintStart_toStartOf="parent"
-            android:layout_marginTop="12dp" />
+            app:layout_constraintTop_toBottomOf="@id/tvOrderDetails" />
 
         <!-- Thumbs Down Button -->
         <ImageButton
@@ -62,12 +62,12 @@
             android:layout_width="40dp"
             android:layout_height="40dp"
             android:layout_marginStart="24dp"
+            android:layout_marginTop="12dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="Thumbs Down"
             android:src="@drawable/thumbs_down"
-            app:layout_constraintTop_toBottomOf="@id/tvOrderDetails"
             app:layout_constraintStart_toEndOf="@id/btnThumbsUp"
-            android:layout_marginTop="12dp" />
+            app:layout_constraintTop_toBottomOf="@id/tvOrderDetails" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </androidx.cardview.widget.CardView>
