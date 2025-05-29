@@ -169,7 +169,6 @@ public class PasswordCreation extends AppCompatActivity {
             edtPassword1.setError("Please fix password issues.");
             return false;
         }
-
         return true;
     }
 
