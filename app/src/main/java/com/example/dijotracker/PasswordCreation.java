@@ -22,7 +22,6 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.IOException;
-import java.util.Random;
 import java.util.regex.Pattern;
 
 import okhttp3.FormBody;
@@ -84,11 +83,11 @@ public class PasswordCreation extends AppCompatActivity {
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
                 String feedback = getPasswordFeedback(s.toString());
-                txtPassFeedback.setTextColor(getResources().getColor(
-                        feedback.equals("Password meets all requirements") ?
-                                android.R.color.holo_green_dark :
-                                android.R.color.holo_red_dark
-                ));
+                if (feedback.equals("Password meets all requirements")) {
+                    txtPassFeedback.setTextColor(getResources().getColor(android.R.color.holo_green_dark));
+                } else {
+                    txtPassFeedback.setTextColor(getResources().getColor(android.R.color.holo_red_dark));
+                }
                 txtPassFeedback.setText(feedback);
             }
             @Override public void afterTextChanged(Editable s) {}
@@ -234,7 +233,8 @@ public class PasswordCreation extends AppCompatActivity {
                         JSONObject json = new JSONObject(result);
                         if (json.optBoolean("success", false)) {
                             Snackbar.make(findViewById(R.id.main), json.optString("message", "Success"), Snackbar.LENGTH_LONG).show();
-                            startActivity(new Intent(PasswordCreation.this, LogInPage.class));
+                            Intent intent = new Intent(PasswordCreation.this, LogInPage.class);
+                            startActivity(intent);
                             finish();
                         } else {
                             Snackbar.make(findViewById(R.id.main), "Failed: " + json.optString("message", "Error"), Snackbar.LENGTH_LONG).show();

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/orderCard"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_margin="8dp"
@@ -15,7 +16,6 @@
         android:layout_height="wrap_content"
         android:background="@color/material_dynamic_neutral90"
         android:padding="16dp">
-
 
         <!-- Order Status Text -->
         <TextView
@@ -41,8 +41,9 @@
             android:text="Order details: Type and time"
             android:textColor="#555555"
             android:textSize="16sp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent" />
+            app:layout_constraintTop_toBottomOf="@id/tvOrderStatus"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
 
         <!-- Thumbs Up Button -->
         <ImageButton
@@ -53,6 +54,7 @@
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="Thumbs Up"
             android:src="@drawable/thumbs_up"
+            android:enabled="true"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tvOrderDetails" />
 
@@ -66,6 +68,7 @@
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="Thumbs Down"
             android:src="@drawable/thumbs_down"
+            android:enabled="true"
             app:layout_constraintStart_toEndOf="@id/btnThumbsUp"
             app:layout_constraintTop_toBottomOf="@id/tvOrderDetails" />
 
