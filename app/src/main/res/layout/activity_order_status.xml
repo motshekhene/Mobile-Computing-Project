@@ -56,7 +56,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
-                android:backgroundTint="#7398A9"
+                android:backgroundTint="#0097A7"
                 android:text="Update Status" />
         </LinearLayout>
     </ScrollView>
@@ -68,7 +68,7 @@
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|start"
         android:layout_margin="16dp"
-        android:backgroundTint="#7398A9"
+        android:backgroundTint="#0097A7"
         android:text="Back" />
 
 </FrameLayout>

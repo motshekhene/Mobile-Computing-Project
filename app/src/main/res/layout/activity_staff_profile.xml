@@ -48,7 +48,7 @@
             android:layout_marginTop="16dp"
             android:gravity="center"
             android:text="Staff Details"
-            android:textColor="#7398A9"
+            android:textColor="#0097A7"
             android:textSize="28sp"
             android:textStyle="bold"
             app:layout_constraintEnd_toEndOf="parent"
@@ -82,6 +82,7 @@
                     android:layout_marginBottom="8dp">
                     <TextView
                         android:text="Staff ID:"
+                        android:textStyle="bold"
                         android:textSize="16sp"
                         android:textColor="#555"
                         android:layout_width="wrap_content"
@@ -91,6 +92,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text=""
+                        android:textStyle="bold"
                         android:textSize="16sp"
                         android:textColor="#000"
                         android:layout_marginStart="8dp" />
@@ -105,6 +107,7 @@
                         android:text="First Name:"
                         android:textSize="16sp"
                         android:textColor="#555"
+                        android:textStyle="bold"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content" />
                     <TextView
@@ -112,6 +115,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text=""
+                        android:textStyle="bold"
                         android:textSize="16sp"
                         android:textColor="#000"
                         android:layout_marginStart="8dp" />
@@ -126,6 +130,7 @@
                         android:text="Last Name:"
                         android:textSize="16sp"
                         android:textColor="#555"
+                        android:textStyle="bold"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content" />
                     <TextView
@@ -133,6 +138,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text=""
+                        android:textStyle="bold"
                         android:textSize="16sp"
                         android:textColor="#000"
                         android:layout_marginStart="8dp" />
@@ -147,6 +153,7 @@
                         android:text="Age:"
                         android:textSize="16sp"
                         android:textColor="#555"
+                        android:textStyle="bold"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content" />
                     <TextView
@@ -154,6 +161,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text=""
+                        android:textStyle="bold"
                         android:textSize="16sp"
                         android:textColor="#000"
                         android:layout_marginStart="8dp" />
@@ -168,6 +176,7 @@
                         android:text="Gender:"
                         android:textSize="16sp"
                         android:textColor="#555"
+                        android:textStyle="bold"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content" />
                     <TextView
@@ -175,6 +184,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text=""
+                        android:textStyle="bold"
                         android:textSize="16sp"
                         android:textColor="#000"
                         android:layout_marginStart="8dp" />
@@ -189,6 +199,7 @@
                         android:text="Phone:"
                         android:textSize="16sp"
                         android:textColor="#555"
+                        android:textStyle="bold"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content" />
                     <TextView
@@ -196,6 +207,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text=""
+                        android:textStyle="bold"
                         android:textSize="16sp"
                         android:textColor="#000"
                         android:layout_marginStart="8dp" />
@@ -208,6 +220,7 @@
                     <TextView
                         android:text="Email:"
                         android:textSize="16sp"
+                        android:textStyle="bold"
                         android:textColor="#555"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content" />
@@ -216,6 +229,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text=""
+                        android:textStyle="bold"
                         android:textSize="16sp"
                         android:textColor="#000"
                         android:layout_marginStart="8dp" />

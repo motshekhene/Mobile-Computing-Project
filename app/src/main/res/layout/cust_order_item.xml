@@ -14,7 +14,7 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/material_dynamic_neutral90"
+        android:background="@android:color/system_text_secondary_and_tertiary_inverse_disabled_light"
         android:padding="16dp">
 
         <!-- Order Status Text -->
@@ -41,9 +41,9 @@
             android:text="Order details: Type and time"
             android:textColor="#555555"
             android:textSize="16sp"
-            app:layout_constraintTop_toBottomOf="@id/tvOrderStatus"
+            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
+            app:layout_constraintTop_toBottomOf="@id/tvOrderStatus" />
 
         <!-- Thumbs Up Button -->
         <ImageButton
@@ -53,8 +53,8 @@
             android:layout_marginTop="12dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="Thumbs Up"
-            android:src="@drawable/thumbs_up"
             android:enabled="true"
+            android:src="@drawable/thumbs_up"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tvOrderDetails" />
 
@@ -67,8 +67,8 @@
             android:layout_marginTop="12dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="Thumbs Down"
-            android:src="@drawable/thumbs_down"
             android:enabled="true"
+            android:src="@drawable/thumbs_down"
             app:layout_constraintStart_toEndOf="@id/btnThumbsUp"
             app:layout_constraintTop_toBottomOf="@id/tvOrderDetails" />
 
