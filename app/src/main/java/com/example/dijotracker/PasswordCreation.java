@@ -85,6 +85,7 @@ public class PasswordCreation extends AppCompatActivity {
         edtPassword1.setVisibility(View.GONE);
         edtPassword2.setVisibility(View.GONE);
         edtOTP.setVisibility(View.GONE);
+        edtEmail.setVisibility(View.VISIBLE);
         btnConfirmOTP.setVisibility(View.GONE);
 
         // Password feedback logic
@@ -115,6 +116,8 @@ public class PasswordCreation extends AppCompatActivity {
             generatedOTP = sOTP;
             sendOtpEmail(email, generatedOTP);
             edtOTP.setVisibility(View.VISIBLE);
+            btnConfirmOTP.setVisibility(View.VISIBLE);
+            btnSendOTP.setVisibility(View.GONE);
             Toast.makeText(getApplicationContext(), "OTP sent to your email!", Toast.LENGTH_SHORT).show();
         });
 
