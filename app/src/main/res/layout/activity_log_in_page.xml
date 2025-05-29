@@ -150,7 +150,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Sign Up"
-                android:textColor="@android:color/holo_blue_light"
+                android:textColor="#0097A7"
                 android:textStyle="bold" />
         </LinearLayout>
 

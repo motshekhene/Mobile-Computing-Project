@@ -23,7 +23,7 @@
                 android:id="@+id/toolbar"
                 android:layout_width="match_parent"
                 android:layout_height="?attr/actionBarSize"
-                android:background="#7398A9"
+                android:background="#52D6E6"
                 android:titleTextColor="@android:color/white"
                 app:title="TrackABite" />
         </com.google.android.material.appbar.AppBarLayout>

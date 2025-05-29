@@ -19,7 +19,7 @@
             android:id="@+id/toolbar"
             android:layout_width="0dp"
             android:layout_height="?attr/actionBarSize"
-            android:background="#3F51B5"
+            android:background="#52D6E6"
             android:title="First Customer Page"
             android:titleTextColor="@android:color/white"
             app:layout_constraintEnd_toEndOf="parent"
