@@ -62,13 +62,5 @@
     </ScrollView>
 
     <!-- Back Button fixed at bottom-left -->
-    <Button
-        android:id="@+id/button_back"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="bottom|start"
-        android:layout_margin="16dp"
-        android:backgroundTint="#0097A7"
-        android:text="Back" />
 
 </FrameLayout>

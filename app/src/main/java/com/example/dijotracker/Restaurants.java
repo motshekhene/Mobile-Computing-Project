@@ -81,6 +81,13 @@ public class Restaurants extends AppCompatActivity {
                         .setNegativeButton("No", (dialog, which) -> dialog.dismiss())
                         .show();
             }
+            else if (id == R.id.nav_order_history) {
+                String currentStaffID = prefs.getString("staff_id", "unknown");
+                Intent i = new Intent(Restaurants.this, OrdersListActivity.class);
+                i.putExtra("Staff_Id", currentStaffID);
+                i.putExtra("fromActivity", "Restaurants");
+                startActivity(i);
+            }
 
             drawerLayout.closeDrawer(GravityCompat.START);
             return true;

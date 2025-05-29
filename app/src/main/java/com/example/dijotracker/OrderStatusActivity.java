@@ -56,7 +56,7 @@ public class OrderStatusActivity extends AppCompatActivity {
         radioReady = findViewById(R.id.radioReady);
         radioCollected = findViewById(R.id.radioCollected);
         btnUpdateStatus = findViewById(R.id.btnUpdateStatus);
-        Button button_back = findViewById(R.id.button_back);
+
 
         if (currentStatus == null || currentStatus.isEmpty()) {
             currentStatus = "Pending";
@@ -147,12 +147,7 @@ public class OrderStatusActivity extends AppCompatActivity {
             }
         });
 
-        button_back.setOnClickListener(v -> {
-            Log.d(TAG, "Back button pressed. Going to OrdersListActivity.");
-            Intent intent = new Intent(OrderStatusActivity.this, OrdersListActivity.class);
-            startActivity(intent);
-            finish(); // Optional: closes the current activity so it doesn't stay in the back stack
-        });
+
 
     }
 
