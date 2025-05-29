@@ -29,7 +29,7 @@ public class MyOrdersCustomer extends AppCompatActivity {
     //Orders for customers
     private CustomerOrdersAdapter adapter;
     private List<CustomerOrder> orderList;
-    private static final String URL = "https://lamp.ms.wits.ac.za/home/s2840850/get_customer_orders.php"; // Replace with your real PHP URL
+    private static final String URL = "https://lamp.ms.wits.ac.za/home/s2840850/get_customer_order.php"; // Replace with your real PHP URL
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
