@@ -1,5 +1,6 @@
 package com.example.dijotracker;
 
+import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.util.Log;
@@ -147,9 +148,12 @@ public class OrderStatusActivity extends AppCompatActivity {
         });
 
         button_back.setOnClickListener(v -> {
-            Log.d(TAG, "Back button pressed. Finishing activity.");
-            finish();
+            Log.d(TAG, "Back button pressed. Going to OrdersListActivity.");
+            Intent intent = new Intent(OrderStatusActivity.this, OrdersListActivity.class);
+            startActivity(intent);
+            finish(); // Optional: closes the current activity so it doesn't stay in the back stack
         });
+
     }
 
     private void updateOrderInfoText() {
