@@ -25,19 +25,16 @@ import java.util.Map;
 public class MyOrdersCustomer extends AppCompatActivity {
 
     private RecyclerView rvCusOrders;
-
-    //Orders for customers
     private CustomerOrdersAdapter adapter;
     private List<CustomerOrder> orderList;
-    private static final String URL = "https://lamp.ms.wits.ac.za/home/s2840850/get_customer_order.php"; // Replace with your real PHP URL
+
+    // Replace with your actual PHP endpoint
+    private static final String URL = "https://lamp.ms.wits.ac.za/home/s2840850/get_customer_orders.php";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_order_history_customer);
-
-        // Get customer ID from intent
-        String cusId = getIntent().getStringExtra("Cus_Id");
 
         rvCusOrders = findViewById(R.id.rvCusOrders);
         rvCusOrders.setLayoutManager(new LinearLayoutManager(this));
@@ -46,12 +43,19 @@ public class MyOrdersCustomer extends AppCompatActivity {
         adapter = new CustomerOrdersAdapter(this, orderList);
         rvCusOrders.setAdapter(adapter);
 
-        fetchOrders(cusId);  // Fetch orders from backend using customer ID
+        // Get customer ID from intent
+        String cusId = getIntent().getStringExtra("Cus_Id");
+        if (cusId != null && !cusId.isEmpty()) {
+            fetchOrders(cusId); // Fetch orders from backend using customer ID
+        } else {
+            Toast.makeText(this, "No customer ID provided", Toast.LENGTH_SHORT).show();
+        }
 
         Button btnBackCus = findViewById(R.id.btnBackCus);
         btnBackCus.setOnClickListener(view -> {
             Intent i = new Intent(MyOrdersCustomer.this, FirstCustomerPage.class);
             startActivity(i);
+            finish();
         });
     }
 
@@ -60,28 +64,25 @@ public class MyOrdersCustomer extends AppCompatActivity {
                 response -> {
                     try {
                         JSONArray jsonArray = new JSONArray(response);
-                        orderList.clear(); // clear any existing orders
+                        orderList.clear(); // Clear any existing orders
 
                         for (int i = 0; i < jsonArray.length(); i++) {
                             JSONObject obj = jsonArray.getJSONObject(i);
                             CustomerOrder order = new CustomerOrder(
-                                    obj.getString("Ord_id"),           // orderID first
-                                    obj.getString("Cus_id"),           // customerID
-                                    obj.getString("Res_name"),         // restaurantName
-                                    obj.getString("Order_type"),       // orderType
-                                    obj.getString("Ord_Time"),         // orderTime
-                                    obj.getString("Ord_Status"),       // orderStatus
-                                    obj.getString("Res_id"),           // restaurantID
-                                    obj.getString("Staff_id"),         // staffID
-                                    obj.getInt("rating")                // rating
+                                    obj.getString("Ord_id"),
+                                    obj.getString("Cus_id"),
+                                    obj.getString("Res_name"),
+                                    obj.getString("Order_type"),
+                                    obj.getString("Ord_Time"),
+                                    obj.getString("Ord_Status"),
+                                    obj.getString("Res_id"),
+                                    obj.getString("Staff_id"),
+                                    obj.optInt("rating", 0)
                             );
-
-
-
                             orderList.add(order);
                         }
 
-                        adapter.notifyDataSetChanged(); // refresh the RecyclerView
+                        adapter.notifyDataSetChanged();
                     } catch (Exception e) {
                         e.printStackTrace();
                         Toast.makeText(MyOrdersCustomer.this, "Error parsing orders", Toast.LENGTH_SHORT).show();
@@ -92,7 +93,7 @@ public class MyOrdersCustomer extends AppCompatActivity {
             @Override
             protected Map<String, String> getParams() {
                 Map<String, String> params = new HashMap<>();
-                params.put("cusId", cusId);  // Send customer ID to PHP
+                params.put("cusId", cusId); // Send customer ID to PHP
                 return params;
             }
         };
