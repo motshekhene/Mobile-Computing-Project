@@ -21,6 +21,10 @@
             android:value="ca-app-pub-3940256099942544~3347511713" />
 
         <!-- Activities -->
+        <activity
+            android:name=".MainActivity"
+            android:theme="@android:style/Theme.NoTitleBar.Fullscreen">
+        </activity>
 
         <activity android:name=".SignUp" android:exported="false" />
         <activity android:name=".Restaurants" android:exported="true"/>

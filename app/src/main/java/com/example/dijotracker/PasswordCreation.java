@@ -4,9 +4,11 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -31,19 +33,16 @@ import okhttp3.Response;
 
 public class PasswordCreation extends AppCompatActivity {
 
-    private EditText edtEmail, edtPassword1, edtPassword2;
+    private EditText edtEmail, edtPassword1, edtPassword2, edtOTP;
     private TextView txtPassFeedback;
     private String fname, lname, gender, phone, role;
     private int age;
     private int restaurantId = -1;
+    private Button btnSendOTP, btnConfirmOTP;
+    private String sOTP = "";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-
-
-
-
-
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_password_creation);
@@ -54,6 +53,7 @@ public class PasswordCreation extends AppCompatActivity {
             return insets;
         });
 
+        // Get Intent extras
         Intent intent = getIntent();
         fname = intent.getStringExtra("fname");
         lname = intent.getStringExtra("lname");
@@ -63,29 +63,38 @@ public class PasswordCreation extends AppCompatActivity {
         role = intent.getStringExtra("role");
         restaurantId = intent.getIntExtra("restaurantId", -1);
 
-        edtOTP =
+        // Bind UI elements
         edtEmail = findViewById(R.id.edtEmail1);
         edtPassword1 = findViewById(R.id.edtPassword1);
         edtPassword2 = findViewById(R.id.edtPassword2);
+        edtOTP = findViewById(R.id.edtOTP);
         txtPassFeedback = findViewById(R.id.txtPassFeedback);
-
+        btnSendOTP = findViewById(R.id.btnSendOTP);
+        btnConfirmOTP = findViewById(R.id.btnConirmOTP);
         Button btnSignUp = findViewById(R.id.btnCreate);
 
+        // Hide password fields and confirm button initially
+        edtPassword1.setVisibility(View.GONE);
+        edtPassword2.setVisibility(View.GONE);
+        btnConfirmOTP.setVisibility(View.GONE);
+
+        // Password feedback logic
         edtPassword1.addTextChangedListener(new TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
                 String feedback = getPasswordFeedback(s.toString());
-                if (feedback.equals("Password meets all requirements")) {
-                    txtPassFeedback.setTextColor(getResources().getColor(android.R.color.holo_green_dark));
-                } else {
-                    txtPassFeedback.setTextColor(getResources().getColor(android.R.color.holo_red_dark));
-                }
+                txtPassFeedback.setTextColor(getResources().getColor(
+                        feedback.equals("Password meets all requirements") ?
+                                android.R.color.holo_green_dark :
+                                android.R.color.holo_red_dark
+                ));
                 txtPassFeedback.setText(feedback);
             }
             @Override public void afterTextChanged(Editable s) {}
         });
 
+        // Sign Up
         btnSignUp.setOnClickListener(view -> {
             String email = edtEmail.getText().toString().trim();
             String password1 = edtPassword1.getText().toString().trim();
@@ -102,33 +111,26 @@ public class PasswordCreation extends AppCompatActivity {
             }
         });
 
-        //Creating an OTP
-        Random num = new Random();
-        int iOTP = num.nextInt(100000);
-        String sOTP = String.format("%05d", iOTP);
+        // Generate OTP on Send button
+        btnSendOTP.setOnClickListener(v -> {
+            sOTP = String.format("%05d", new Random().nextInt(100000));
+            sendOtpEmail(sOTP);
+            btnConfirmOTP.setVisibility(View.VISIBLE);
+            Toast.makeText(getApplicationContext(), "OTP Sent!", Toast.LENGTH_SHORT).show();
+        });
 
-        //Making edits invisible
-        edtPassword1.setVisibility(EditText.GONE);
-        edtPassword2.setVisibility(EditText.GONE);
-
-        //Confirming OTP
-        if (sOTP.equals(edtOTP.getText())){
-            edtPassword2.setVisibility(EditText.VISIBLE);
-            edtPassword1.setVisibility(EditText.VISIBLE);
-        }
-
-        btnSendOTP.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-
-                Toast.makeText(getApplicationContext(), "OTP Sent!", Toast.LENGTH_SHORT).show();
+        // Confirm OTP
+        btnConfirmOTP.setOnClickListener(v -> {
+            String enteredOtp = edtOTP.getText().toString().trim();
+            if (enteredOtp.equals(sOTP)) {
+                edtPassword1.setVisibility(View.VISIBLE);
+                edtPassword2.setVisibility(View.VISIBLE);
+                btnConfirmOTP.setVisibility(View.GONE);
+                Toast.makeText(getApplicationContext(), "OTP Verified", Toast.LENGTH_SHORT).show();
+            } else {
+                Toast.makeText(getApplicationContext(), "Incorrect OTP", Toast.LENGTH_SHORT).show();
             }
-        }
-
-        edtPassword1.setVisibility(TextView.GONE);
-        edtPassword2.setVisibility(TextView.GONE);
-        sendOtpEmail(sOTP);  // Sends the OTP to the email entered later
-
+        });
     }
 
     private boolean validateInputs(String email, String pass1, String pass2) {
@@ -153,7 +155,6 @@ public class PasswordCreation extends AppCompatActivity {
 
     private String getPasswordFeedback(String password) {
         StringBuilder feedback = new StringBuilder();
-
         if (password.length() < 8) feedback.append("• At least 8 characters\n");
         if (!Pattern.compile("[A-Z]").matcher(password).find()) feedback.append("• At least one uppercase letter\n");
         if (!Pattern.compile("[a-z]").matcher(password).find()) feedback.append("• At least one lowercase letter\n");
@@ -184,7 +185,6 @@ public class PasswordCreation extends AppCompatActivity {
             }
 
             RequestBody formBody = formBuilder.build();
-
             Request request = new Request.Builder().url(url).post(formBody).build();
 
             try (Response response = client.newCall(request).execute()) {
@@ -195,8 +195,7 @@ public class PasswordCreation extends AppCompatActivity {
                         JSONObject json = new JSONObject(result);
                         if (json.optBoolean("success", false)) {
                             Snackbar.make(findViewById(R.id.main), json.optString("message", "Success"), Snackbar.LENGTH_LONG).show();
-                            Intent intent = new Intent(PasswordCreation.this, LogInPage.class);
-                            startActivity(intent);
+                            startActivity(new Intent(PasswordCreation.this, LogInPage.class));
                             finish();
                         } else {
                             Snackbar.make(findViewById(R.id.main), "Failed: " + json.optString("message", "Error"), Snackbar.LENGTH_LONG).show();
@@ -235,8 +234,7 @@ public class PasswordCreation extends AppCompatActivity {
                         JSONObject json = new JSONObject(result);
                         if (json.optBoolean("success", false)) {
                             Snackbar.make(findViewById(R.id.main), json.optString("message", "Success"), Snackbar.LENGTH_LONG).show();
-                            Intent intent = new Intent(PasswordCreation.this, LogInPage.class);
-                            startActivity(intent);
+                            startActivity(new Intent(PasswordCreation.this, LogInPage.class));
                             finish();
                         } else {
                             Snackbar.make(findViewById(R.id.main), "Failed: " + json.optString("message", "Error"), Snackbar.LENGTH_LONG).show();
@@ -253,7 +251,7 @@ public class PasswordCreation extends AppCompatActivity {
 
     private void sendOtpEmail(String otp) {
         new Thread(() -> {
-            String email = edtEmail.getText().toString().trim();  // Get the email from EditText
+            String email = edtEmail.getText().toString().trim();
             if (email.isEmpty()) return;
 
             OkHttpClient client = new OkHttpClient();
@@ -269,12 +267,10 @@ public class PasswordCreation extends AppCompatActivity {
                     .build();
 
             try (Response response = client.newCall(request).execute()) {
-                // You can optionally log the result or handle errors
+                // Log if needed
             } catch (IOException e) {
-                e.printStackTrace();  // Consider logging properly
+                e.printStackTrace();
             }
         }).start();
     }
-
-//k
 }
