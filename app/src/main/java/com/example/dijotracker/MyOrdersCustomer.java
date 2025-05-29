@@ -2,6 +2,7 @@ package com.example.dijotracker;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.widget.Button;
 import android.widget.Toast;
 
@@ -15,6 +16,7 @@ import com.android.volley.toolbox.StringRequest;
 import com.android.volley.toolbox.Volley;
 
 import org.json.JSONArray;
+import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.util.ArrayList;
@@ -27,9 +29,8 @@ public class MyOrdersCustomer extends AppCompatActivity {
     private RecyclerView rvCusOrders;
     private CustomerOrdersAdapter adapter;
     private List<CustomerOrder> orderList;
-
-    // Replace with your actual PHP endpoint
     private static final String URL = "https://lamp.ms.wits.ac.za/home/s2840850/get_customer_orders.php";
+    private static final String TAG = "MyOrdersCustomer";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -45,10 +46,13 @@ public class MyOrdersCustomer extends AppCompatActivity {
 
         // Get customer ID from intent
         String cusId = getIntent().getStringExtra("Cus_Id");
+
         if (cusId != null && !cusId.isEmpty()) {
-            fetchOrders(cusId); // Fetch orders from backend using customer ID
+            Log.d(TAG, "Fetching orders for cusId: " + cusId);
+            fetchOrders(cusId);
         } else {
             Toast.makeText(this, "No customer ID provided", Toast.LENGTH_SHORT).show();
+            Log.e(TAG, "cusId is null or empty");
         }
 
         Button btnBackCus = findViewById(R.id.btnBackCus);
@@ -63,37 +67,41 @@ public class MyOrdersCustomer extends AppCompatActivity {
         StringRequest request = new StringRequest(Request.Method.POST, URL,
                 response -> {
                     try {
+                        Log.d(TAG, "Response received: " + response);
                         JSONArray jsonArray = new JSONArray(response);
-                        orderList.clear(); // Clear any existing orders
+                        orderList.clear();
 
                         for (int i = 0; i < jsonArray.length(); i++) {
                             JSONObject obj = jsonArray.getJSONObject(i);
                             CustomerOrder order = new CustomerOrder(
-                                    obj.getString("Ord_id"),
-                                    obj.getString("Cus_id"),
-                                    obj.getString("Res_name"),
-                                    obj.getString("Order_type"),
-                                    obj.getString("Ord_Time"),
-                                    obj.getString("Ord_Status"),
-                                    obj.getString("Res_id"),
-                                    obj.getString("Staff_id"),
+                                    obj.optString("Ord_id", ""),
+                                    obj.optString("Cus_id", ""),
+                                    obj.optString("Res_name", ""),
+                                    obj.optString("Order_type", ""),
+                                    obj.optString("Ord_Time", ""),
+                                    obj.optString("Ord_Status", ""),
+                                    obj.optString("Res_id", ""),
+                                    obj.optString("Staff_id", ""),
                                     obj.optInt("rating", 0)
                             );
                             orderList.add(order);
                         }
 
                         adapter.notifyDataSetChanged();
-                    } catch (Exception e) {
-                        e.printStackTrace();
+                    } catch (JSONException e) {
+                        Log.e(TAG, "JSON parsing error: ", e);
                         Toast.makeText(MyOrdersCustomer.this, "Error parsing orders", Toast.LENGTH_SHORT).show();
                     }
                 },
-                error -> Toast.makeText(MyOrdersCustomer.this, "Failed to fetch orders: " + error.getMessage(), Toast.LENGTH_LONG).show()
+                error -> {
+                    Log.e(TAG, "Volley error: ", error);
+                    Toast.makeText(MyOrdersCustomer.this, "Failed to fetch orders: " + error.getMessage(), Toast.LENGTH_LONG).show();
+                }
         ) {
             @Override
             protected Map<String, String> getParams() {
                 Map<String, String> params = new HashMap<>();
-                params.put("cusId", cusId); // Send customer ID to PHP
+                params.put("cusId", cusId);
                 return params;
             }
         };
