@@ -82,7 +82,7 @@
                     android:id="@+id/btnViewAcc"
                     android:layout_width="wrap_content"
                     android:layout_height="45dp"
-                    android:backgroundTint="#7398A9"
+                    android:backgroundTint="#0097A7"
                     android:text="View Profile" />
 
                 <Space
@@ -93,7 +93,7 @@
                     android:id="@+id/btnAddOrder4"
                     android:layout_width="144dp"
                     android:layout_height="45dp"
-                    android:backgroundTint="#7398A9"
+                    android:backgroundTint="#0097A7"
                     android:text="Add Order" />
 
                 <Space
@@ -104,7 +104,7 @@
                     android:id="@+id/btnView4"
                     android:layout_width="189dp"
                     android:layout_height="45dp"
-                    android:backgroundTint="#7398A9"
+                    android:backgroundTint="#0097A7"
                     android:text="View Orders" />
 
                 <Space

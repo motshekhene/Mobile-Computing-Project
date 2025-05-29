@@ -58,6 +58,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Version 1.0"
+                    android:textStyle="bold"
                     android:textSize="16sp"
                     android:textColor="@color/black"
                     android:layout_marginBottom="16dp" />
@@ -67,6 +68,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="This takeaway order tracking app serves both staff and customers. Staff can create and update orders, marking them as pending, ready, or collected, while monitoring the average ratings their orders receive. Customers can check the status of their orders from different restaurants and provide simple thumbs up or down ratings on the service. The app also displays the average rating for each takeaway, helping customers make informed decisions."
+                    android:textStyle="bold"
                     android:textColor="@color/black"
                     android:textSize="16sp" />
 
@@ -76,7 +78,8 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="32dp"
                     android:gravity="center"
-                    android:text="\nContact us:\nsupport.trackabite@gmail.com"
+                    android:text="\nContact us:\nsupporttrackabite@gmail.com"
+                    android:textStyle="bold"
                     android:textColor="@color/black"
                     android:textSize="14sp" />
 
@@ -97,7 +100,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="24dp"
                     android:background="#f0f0f0"
-                    android:backgroundTint="#4CAF50"
+                    android:backgroundTint="#00BCD4"
                     android:orientation="vertical"
                     android:padding="8dp">
 
