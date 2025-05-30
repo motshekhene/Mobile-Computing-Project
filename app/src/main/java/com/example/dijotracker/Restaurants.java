@@ -36,6 +36,7 @@ public class Restaurants extends AppCompatActivity {
     private EditText searchBar;
     private TextView emptyTextView;
 
+    private String cusId;
     private NavigationView navView;
     private SharedPreferences prefs;
 
@@ -56,6 +57,8 @@ public class Restaurants extends AppCompatActivity {
                 R.string.navigation_drawer_open, R.string.navigation_drawer_close);
         drawerLayout.addDrawerListener(toggle);
         toggle.syncState();
+        prefs = getSharedPreferences("MyPrefs", MODE_PRIVATE);
+        cusId = prefs.getString("customer_id", null);
 
         navView.setNavigationItemSelectedListener(item -> {
             int id = item.getItemId();
@@ -82,10 +85,8 @@ public class Restaurants extends AppCompatActivity {
                         .show();
             }
             else if (id == R.id.nav_order_history) {
-                String currentStaffID = prefs.getString("staff_id", "unknown");
-                Intent i = new Intent(Restaurants.this, OrdersListActivity.class);
-                i.putExtra("Staff_Id", currentStaffID);
-                i.putExtra("fromActivity", "Restaurants");
+                Intent i = new Intent(Restaurants.this, MyOrdersCustomer.class);
+                i.putExtra("Cus_Id", cusId);
                 startActivity(i);
             }
 

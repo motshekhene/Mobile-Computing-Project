@@ -95,7 +95,9 @@ public class FirstCustomerPage extends AppCompatActivity {
                 startActivity(i);
             }
             else if (id == R.id.home) {
-                startActivity(new Intent(FirstCustomerPage.this, FirstCustomerPage.class));
+                Intent i = new Intent(FirstCustomerPage.this, FirstCustomerPage.class);
+                i.putExtra("Cus_Id", cusId); // Pass the customer ID
+                startActivity(i);
 
             }
 

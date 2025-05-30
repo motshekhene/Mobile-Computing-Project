@@ -58,8 +58,9 @@ public class HelpPage extends AppCompatActivity {
             return insets;
         });
 
-        prefs = getSharedPreferences("MyPrefs", MODE_PRIVATE);
 
+        prefs = getSharedPreferences("MyPrefs", MODE_PRIVATE);
+        cusId = prefs.getString("customer_id", null);
         // HIDE "Restaurants" MENU ITEM IF USER IS STAFF
         String role = prefs.getString("role", "unknown");
         Menu menu = navView.getMenu();
@@ -69,7 +70,7 @@ public class HelpPage extends AppCompatActivity {
                 restaurantsItem.setVisible(false);
             }
         }
-        cusId = getIntent().getStringExtra("Cus_Id");
+
         // Handle navigation drawer item clicks
         navView.setNavigationItemSelectedListener(item -> {
             int id = item.getItemId();
