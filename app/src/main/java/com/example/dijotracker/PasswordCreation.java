@@ -133,6 +133,7 @@ public class PasswordCreation extends AppCompatActivity {
 
                 edtEmail.setVisibility(View.GONE);
                 edtOTP.setVisibility(View.GONE);
+                btnSignUp.setVisibility(View.VISIBLE);
                 btnConfirmOTP.setVisibility(View.GONE);
             } else {
                 Snackbar.make(findViewById(R.id.main), "Incorrect OTP. Try again.", Snackbar.LENGTH_LONG).show();
