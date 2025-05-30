@@ -69,6 +69,8 @@ public class CustomerOrdersAdapter extends RecyclerView.Adapter<CustomerOrdersAd
             order.setRating(1);
             updateRestaurantRating(order.getRestaurantID(), 1);  // Thumbs up = +1
             updateOrderRating(order.getOrderID(), 1);            // Update order rating too
+            holder.btnThumbsUp.setVisibility(View.GONE);
+            holder.btnThumbsDown.setVisibility(View.GONE);
         });
 
         holder.btnThumbsDown.setOnClickListener(v -> {
@@ -77,6 +79,8 @@ public class CustomerOrdersAdapter extends RecyclerView.Adapter<CustomerOrdersAd
             order.setRating(-1);
             updateRestaurantRating(order.getRestaurantID(), -1); // Thumbs down = -1
             updateOrderRating(order.getOrderID(), -1);           // Update order rating too
+            holder.btnThumbsUp.setVisibility(View.GONE);
+            holder.btnThumbsDown.setVisibility(View.GONE);
         });
 
 
