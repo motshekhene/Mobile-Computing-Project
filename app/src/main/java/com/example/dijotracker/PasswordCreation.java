@@ -87,7 +87,6 @@ public class PasswordCreation extends AppCompatActivity {
         edtOTP.setVisibility(View.GONE);
         edtEmail.setVisibility(View.VISIBLE);
         btnConfirmOTP.setVisibility(View.GONE);
-        btnSignUp.setVisibility(View.GONE);
 
         // Password feedback logic
         edtPassword1.addTextChangedListener(new TextWatcher() {
@@ -133,7 +132,6 @@ public class PasswordCreation extends AppCompatActivity {
 
                 edtEmail.setVisibility(View.GONE);
                 edtOTP.setVisibility(View.GONE);
-                btnSignUp.setVisibility(View.VISIBLE);
                 btnConfirmOTP.setVisibility(View.GONE);
             } else {
                 Snackbar.make(findViewById(R.id.main), "Incorrect OTP. Try again.", Snackbar.LENGTH_LONG).show();
