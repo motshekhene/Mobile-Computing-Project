@@ -78,8 +78,7 @@ public class OrdersListActivity extends AppCompatActivity implements OrderAdapte
             fetchAverageRating(staffId);
         }
 
-        Button btnOrderBack = findViewById(R.id.btnOrderBack);
-        btnOrderBack.setOnClickListener(view -> finish());
+
     }
 
     private void fetchOrdersForStaff(String staffId) {

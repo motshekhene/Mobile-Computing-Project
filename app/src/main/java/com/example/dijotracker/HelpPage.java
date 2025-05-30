@@ -25,6 +25,7 @@ public class HelpPage extends AppCompatActivity {
     private SharedPreferences prefs;
     private ActionBarDrawerToggle toggle;
     private NavigationView navView;
+    private String cusId;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -57,8 +58,9 @@ public class HelpPage extends AppCompatActivity {
             return insets;
         });
 
-        prefs = getSharedPreferences("MyPrefs", MODE_PRIVATE);
 
+        prefs = getSharedPreferences("MyPrefs", MODE_PRIVATE);
+        cusId = prefs.getString("customer_id", null);
         // HIDE "Restaurants" MENU ITEM IF USER IS STAFF
         String role = prefs.getString("role", "unknown");
         Menu menu = navView.getMenu();
@@ -79,15 +81,31 @@ public class HelpPage extends AppCompatActivity {
                 startActivity(new Intent(HelpPage.this, Restaurants.class));
             } else if (id == R.id.nav_help_support) {
                 // Already on HelpPage
-            } else if (id == R.id.home) {
-                startActivity(new Intent(HelpPage.this, FirstStaffPage.class));
-            } else if (id == R.id.nav_order_history) {
-                String currentStaffID = prefs.getString("staff_id", "unknown");
-                Intent i = new Intent(HelpPage.this, OrdersListActivity.class);
-                i.putExtra("Staff_Id", currentStaffID);
-                i.putExtra("fromActivity", "HelpPage");
-                startActivity(i);
-            } else if (id == R.id.nav_logout) {
+            }else if (id == R.id.home) {
+                if ("Customer".equalsIgnoreCase(role)) {
+                    Intent intent = new Intent(HelpPage.this, FirstCustomerPage.class);
+                    intent.putExtra("Cus_Id", cusId);
+                    startActivity(intent);
+                } else {
+                    startActivity(new Intent(HelpPage.this, FirstStaffPage.class));
+                }
+            }
+            else if (id == R.id.nav_order_history) {
+                if ("Customer".equalsIgnoreCase(role)) {
+                    Intent intent = new Intent(HelpPage.this, MyOrdersCustomer.class);
+                    intent.putExtra("Cus_Id", cusId); // pass customer ID
+                    startActivity(intent);
+                } else if ("Staff".equalsIgnoreCase(role)) {
+                    String currentStaffID = prefs.getString("staff_id", "unknown");
+                    Intent i = new Intent(HelpPage.this, OrdersListActivity.class);
+                    i.putExtra("Staff_Id", currentStaffID);
+                    i.putExtra("fromActivity", "HelpPage");
+                    startActivity(i);
+                }
+
+
+        }
+            else if (id == R.id.nav_logout) {
                 new AlertDialog.Builder(HelpPage.this)
                         .setTitle("Logout")
                         .setMessage("Are you sure you want to log out?")

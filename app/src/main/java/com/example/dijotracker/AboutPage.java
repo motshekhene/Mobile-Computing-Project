@@ -25,6 +25,8 @@ public class AboutPage extends AppCompatActivity {
     private DrawerLayout drawerLayout;
     private ActionBarDrawerToggle toggle;
     private NavigationView navView;
+
+    private String cusId;
     private SharedPreferences prefs;
 
     @SuppressLint("MissingInflatedId")
@@ -55,6 +57,7 @@ public class AboutPage extends AppCompatActivity {
         });
 
         prefs = getSharedPreferences("MyPrefs", MODE_PRIVATE);
+        cusId = prefs.getString("customer_id", null);
 
         // Hide Restaurants menu item if user role is "staff"
         String role = prefs.getString("role", "unknown");
@@ -79,11 +82,17 @@ public class AboutPage extends AppCompatActivity {
             } else if (id == R.id.home) {
                 startActivity(new Intent(AboutPage.this, FirstStaffPage.class));
             } else if (id == R.id.nav_order_history) {
-                String currentStaffID = prefs.getString("staff_id", "unknown");
-                Intent i = new Intent(AboutPage.this, OrdersListActivity.class);
-                i.putExtra("Staff_Id", currentStaffID);
-                i.putExtra("fromActivity", "AboutPage");
-                startActivity(i);
+                if ("Customer".equalsIgnoreCase(role)) {
+                    Intent intent = new Intent(AboutPage.this, MyOrdersCustomer.class);
+                    intent.putExtra("Cus_Id", cusId); // pass customer ID
+                    startActivity(intent);
+                } else if ("Staff".equalsIgnoreCase(role)) {
+                    String currentStaffID = prefs.getString("staff_id", "unknown");
+                    Intent i = new Intent(AboutPage.this, OrdersListActivity.class);
+                    i.putExtra("Staff_Id", currentStaffID);
+                    i.putExtra("fromActivity", "HelpPage");
+                    startActivity(i);
+                }
             } else if (id == R.id.nav_logout) {
                 new AlertDialog.Builder(AboutPage.this)
                         .setTitle("Logout")

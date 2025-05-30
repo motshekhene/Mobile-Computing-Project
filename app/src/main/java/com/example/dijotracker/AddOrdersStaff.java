@@ -128,11 +128,12 @@ public class AddOrdersStaff extends AppCompatActivity {
                         .setTitle("Logout")
                         .setMessage("Are you sure you want to log out?")
                         .setPositiveButton("Yes", (dialog, which) -> {
-                            finishAffinity();  // Close all activities and exit app
+                            Intent intent = new Intent(AddOrdersStaff.this, LogInPage.class);
+                            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                            startActivity(intent);
+                            finish();
                         })
-                        .setNegativeButton("No", (dialog, which) -> {
-                            dialog.dismiss();   // Just dismiss the dialog
-                        })
+                        .setNegativeButton("No", (dialog, which) -> dialog.dismiss())
                         .show();
             }
             drawerLayout.closeDrawer(GravityCompat.START);

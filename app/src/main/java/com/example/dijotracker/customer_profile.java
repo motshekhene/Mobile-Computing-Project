@@ -36,6 +36,9 @@ public class customer_profile extends AppCompatActivity {
     public TextView customerId, customerName, customerLastName, customerAge, customerGender, customerPhone, customerEmail;
     private String customerIdValue;
 
+    private String cusId;
+    private SharedPreferences prefs;
+
     private DrawerLayout drawerLayout;
     private NavigationView navigationView;
     private Toolbar toolbar;
@@ -66,6 +69,8 @@ public class customer_profile extends AppCompatActivity {
             return insets;
         });
 
+        prefs = getSharedPreferences("MyPrefs", MODE_PRIVATE);
+        cusId = prefs.getString("customer_id", null);
         // Handle navigation drawer clicks
         navigationView.setNavigationItemSelectedListener(item -> {
             int id = item.getItemId();
@@ -91,6 +96,11 @@ public class customer_profile extends AppCompatActivity {
                         })
                         .setNegativeButton("No", (dialog, which) -> dialog.dismiss())
                         .show();
+            }
+            else if(id==R.id.nav_order_history){
+                Intent i = new Intent(customer_profile.this, MyOrdersCustomer.class);
+                i.putExtra("Cus_Id", cusId); // Pass the customer ID
+                startActivity(i);
             }
 
             drawerLayout.closeDrawer(GravityCompat.START);
@@ -127,11 +137,7 @@ public class customer_profile extends AppCompatActivity {
 
         fetchCustomerProfile(customerIdValue);
 
-        Button btnBack00 = findViewById(R.id.btnBack00);
-        btnBack00.setOnClickListener(view -> {
-            Intent i = new Intent(customer_profile.this, FirstCustomerPage.class);
-            startActivity(i);
-        });
+
     }
 
     private void fetchCustomerProfile(String cusId) {

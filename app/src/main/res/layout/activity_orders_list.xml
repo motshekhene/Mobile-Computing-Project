@@ -10,27 +10,27 @@
     <!-- Title -->
     <TextView
         android:id="@+id/eit5"
-        android:layout_width="0dp"
+        android:layout_width="411dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
         android:gravity="center"
         android:text="ORDER HISTORY"
         android:textColor="@android:color/black"
         android:textSize="24sp"
         android:textStyle="bold"
-        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="24dp" />
 
     <!-- Underline below title -->
     <View
         android:layout_width="200dp"
         android:layout_height="2dp"
-        android:layout_marginTop="4dp"
         android:background="@android:color/black"
-        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/eit5"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/eit5" />
+        android:layout_marginStart="106dp"
+        android:layout_marginTop="5dp" />
 
     <!-- Average Rating TextView -->
     <TextView
@@ -38,25 +38,22 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Average Rating: 0.0"
+        android:textColor="@android:color/black"
         android:textSize="18sp"
         android:textStyle="bold"
-        android:textColor="@android:color/black"
-        android:layout_marginTop="16dp"
         app:layout_constraintTop_toBottomOf="@id/eit5"
+        android:layout_marginTop="48dp"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        android:layout_marginStart="127dp" />
 
     <!-- RecyclerView with swipe refresh -->
     <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
         android:id="@+id/swipeRefresh"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:layout_marginTop="12dp"
-        android:layout_marginBottom="12dp"
-        app:layout_constraintBottom_toTopOf="@id/btnOrderBack"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tvAverageRating">
+        android:layout_width="411dp"
+        android:layout_height="547dp"
+        app:layout_constraintTop_toBottomOf="@id/tvAverageRating"
+        android:layout_marginTop="37dp"
+        app:layout_constraintStart_toStartOf="parent">
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rvOrdersCus"
@@ -66,31 +63,15 @@
             tools:listitem="@layout/order_item" />
     </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 
-    <!-- Back Button (Material Style) -->
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btnOrderBack"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="16dp"
-        android:layout_marginBottom="16dp"
-        android:backgroundTint="#0F0E0E"
-        android:icon="@drawable/back_arrow"
-        app:iconPadding="8dp"
-        android:text="Back"
-        android:textColor="@android:color/white"
-        app:cornerRadius="20dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
-
     <!-- Centered Progress Bar -->
     <ProgressBar
         android:id="@+id/progressBar"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:visibility="gone"
+        app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintEnd_toEndOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
