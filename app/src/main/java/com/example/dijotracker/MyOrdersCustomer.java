@@ -55,12 +55,7 @@ public class MyOrdersCustomer extends AppCompatActivity {
             Log.e(TAG, "cusId is null or empty");
         }
 
-        Button btnBackCus = findViewById(R.id.btnBackCus);
-        btnBackCus.setOnClickListener(view -> {
-            Intent i = new Intent(MyOrdersCustomer.this, FirstCustomerPage.class);
-            startActivity(i);
-            finish();
-        });
+
     }
 
     private void fetchOrders(String cusId) {
